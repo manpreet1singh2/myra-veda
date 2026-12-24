@@ -86,6 +86,23 @@ def run(queue, now=None) -> int:
     return 1 if problems else 0        # a failed run makes GitHub email the repository owner
 
 
+def lifetime(now=None):
+    """(sentence, soon): how long Meta says the key lasts. Meta answers only for some kinds of key; no answer is not a failure.
+    This one question carries the key as a parameter, because that is how Meta defines it. Nothing of it is printed."""
+    try:
+        ends = int(call("GET", "debug_token", input_token=secret("IG_ACCESS_TOKEN"))["data"]["expires_at"])
+    except Exception:
+        return "Meta did not say when this key expires.", False
+    if ends == 0:
+        return "This key does not expire.", False
+    when, now = dt.datetime.fromtimestamp(ends, dt.timezone.utc), now or dt.datetime.now(dt.timezone.utc)
+    hours = int((when - now).total_seconds() // 3600)
+    if hours < 48:
+        return (f"This key expires in about {max(hours, 0)} hours. If it was made just now, it is the short-lived kind: extend it in "
+                "Meta's Access Token Tool. Put a long-lived one in the secret IG_ACCESS_TOKEN."), True
+    return f"This key expires on {when.day} {when:%B %Y}, in {hours // 24} days. Put a new one in the secret before then.", False
+
+
 def check() -> int:
     """A run started by hand asks Instagram whether the two secrets work. It publishes nothing."""
     missing = [k for k in ("IG_USER_ID", "IG_ACCESS_TOKEN") if not os.environ.get(k, "").strip()]
@@ -101,7 +118,9 @@ def check() -> int:
         print(f"The Instagram key does not work from here: {e}")
         return 1
     print(f"The Instagram key works: @{name}, {used['quota_usage']} of {used.get('config', {}).get('quota_total', '?')} posts used in the last 24 hours. Nothing was published.")
-    return 0
+    sentence, soon = lifetime()
+    print(sentence)
+    return 1 if soon else 0            # a key that dies within two days turns the run red, so it cannot be missed
 
 
 if __name__ == "__main__":
