@@ -1,0 +1,24 @@
+# One-time helper: puts the whole studio into this repository from the zip you uploaded to it.
+# Run it once from the Actions tab (Run workflow), after uploading myra-veda.zip to the top of the repository.
+name: install-code
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unpack the uploaded zip and commit it
+        run: |
+          test -f myra-veda.zip || { echo "Upload myra-veda.zip to the top of the repository first"; exit 1; }
+          mkdir ../unz
+          unzip -q myra-veda.zip -d ../unz
+          test -d ../unz/myra-veda || { echo "The zip does not hold a myra-veda folder"; exit 1; }
+          rsync -a --exclude='.git' --exclude='.github' ../unz/myra-veda/ ./
+          rm myra-veda.zip
+          git config user.name "Manpreet Singh"
+          git config user.email "manpreet@adquark.io"
+          git add -A
+          git commit -m "Add the whole studio from the uploaded zip"
+          git push
