@@ -116,3 +116,14 @@ The order of writers is in `config/settings.yaml` (`writer.order`). The second o
 ## Posting while the laptop sleeps
 
 Optional. See [GITHUB_PUBLISHING.md](GITHUB_PUBLISHING.md).
+
+## Kaggle's free GPU (optional, for real photos and moving shots)
+
+Kaggle's free tier gives a GPU for a limited number of hours a week, with no card. This studio does not need it if your Mac can run ComfyUI; use it when it cannot.
+
+1. Make a Kaggle account and verify your phone number there (only you can do that). Create an API token in Settings → API.
+2. On your Mac: `mkdir -p ~/.kaggle && chmod 700 ~/.kaggle`, put the token in `~/.kaggle/access_token` (`chmod 600`), and `.venv/bin/pip install kaggle`. Add `KAGGLE_USERNAME=your-name` to `.env`. Never paste the token in a chat; if you did, revoke it and make a new one.
+3. `.venv/bin/python -m myra kaggle check`, then `.venv/bin/python -m myra kaggle push --prompt "…" --prompt "…" --motion 3`.
+4. `… kaggle status` until it says complete, then `… kaggle pull`. Files land in `var/kaggle_in/`. They are not posts yet: check each with `python -m myra identity check <file>` and approve in the dashboard.
+
+What it does: a private Kaggle script clones ComfyUI v0.50.0 (stops if the commit differs), downloads the Apache-2.0 models and compares each with the SHA-256 in `generation/comfyui_models.yaml`, runs the same graphs as the studio, and leaves the files as output. Your approved face references are inside that private script. **Not tested on real Kaggle** (no token or GPU where this was built): expect to fix a first-run problem; the `kaggle status` text and the notebook log on kaggle.com say what.

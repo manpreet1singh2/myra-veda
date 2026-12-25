@@ -353,3 +353,47 @@ def test_the_instagram_token_is_typed_hidden_and_the_account_is_found_from_it(ho
     with pytest.raises(instagram.InstagramError, match="Invalid OAuth access token"):
         instagram.set_key(read=lambda prompt: "EAABother")
     assert "EAABother" not in (home / ".env").read_text(encoding="utf-8")
+
+
+def test_kaggle_script_is_private_checksum_pinned_and_never_holds_the_token(home, monkeypatch, tmp_path):
+    import base64, json, os
+    from myra import kaggle
+    monkeypatch.setenv("KAGGLE_USERNAME", "someone")
+    monkeypatch.setenv("KAGGLE_API_TOKEN", "KGAT_secret_value_for_test")
+    ref = tmp_path / "face.png"
+    ref.write_bytes(b"png-bytes")
+    d = kaggle.build(kaggle.jobs_from(["a cafe in Dubai"], motion=3), [ref])
+    meta = json.loads((d / "kernel-metadata.json").read_text())
+    assert meta["is_private"] and meta["enable_gpu"] and meta["id"] == "someone/myra-veda-generate"
+    code = (d / "run_myra.py").read_text()
+    assert "KGAT_secret_value_for_test" not in code and "KAGGLE" not in code
+    import re
+    payload = json.loads(base64.b64decode(re.search(r'b64decode\("([^"]+)"\)', code).group(1)))
+    assert [j["kind"] for j in payload["jobs"]] == ["image", "motion"]
+    assert all(f["sha256"] and f["bytes"] for s in payload["models"].values() for f in s["files"])
+    assert payload["comfy"]["commit"].startswith("908b255d")
+    compile(code, "run_myra.py", "exec")
+
+
+def test_kaggle_check_says_what_is_missing(home, monkeypatch):
+    from myra import kaggle
+    monkeypatch.setattr(kaggle, "tool", lambda: None)
+    monkeypatch.setattr(kaggle, "token_present", lambda: False)
+    c = kaggle.check()
+    assert not c["ready"] and len(c["problems"]) == 2
+
+
+def test_kaggle_cast_makes_twelve_faces_without_references(home, monkeypatch):
+    import json, base64, re
+    from myra import kaggle
+    monkeypatch.setenv("KAGGLE_USERNAME", "someone")
+    monkeypatch.setenv("KAGGLE_API_TOKEN", "x")
+    monkeypatch.setattr(kaggle, "tool", lambda: "/bin/true")
+    seen = {}
+    monkeypatch.setattr(kaggle, "_run", lambda args, timeout=300: seen.setdefault("args", args) and "ok")
+    r = kaggle.cast()
+    assert r["started"] and seen["args"][:2] == ["kernels", "push"]
+    code = (kaggle.workdir() / "run_myra.py").read_text()
+    payload = json.loads(base64.b64decode(re.search(r'b64decode\("([^"]+)"\)', code).group(1)))
+    assert [j["id"] for j in payload["jobs"]][:2] == ["candidate_2101", "candidate_2102"] and len(payload["jobs"]) == 12
+    assert payload["refs"] == {} and not any(k.startswith("ref") for g in payload["jobs"] for k in g["graph"])

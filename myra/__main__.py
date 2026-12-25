@@ -41,6 +41,12 @@ def main():
     p.add_argument("do", choices=["check", "start", "stop", "fetch", "use"])
     p.add_argument("what", nargs="?", choices=["photos", "motion", "both", "none"])
     p.add_argument("--force", action="store_true", help="fetch: download without asking, even if this computer looks too small")
+    p = s.add_parser("kaggle", help="make photos and moving shots on Kaggle's free GPU: check | push | status | pull")
+    p.add_argument("do", choices=["check", "push", "cast", "wait", "status", "pull"])
+    p.add_argument("--to", help="pull: put the files in this folder")
+    p.add_argument("--minutes", type=int, default=120, help="wait: give up after this long")
+    p.add_argument("--prompt", action="append", default=[], help="push: one photo per --prompt")
+    p.add_argument("--motion", type=float, default=0.0, help="push: also make this many seconds of motion from each photo")
     p = s.add_parser("audio", help="what Instagram's audio library offers for Reels now; add words to search it")
     p.add_argument("query", nargs="*")
     p = s.add_parser("key", help="store a key in .env without showing it or pasting it anywhere else")
@@ -101,6 +107,9 @@ def main():
     elif x.cmd == "audio":
         from . import igaudio
         r = igaudio.report(" ".join(x.query) or None)
+    elif x.cmd == "kaggle":
+        from . import kaggle
+        r = {"check": kaggle.check, "push": lambda: kaggle.push(x.prompt, x.motion), "cast": kaggle.cast, "wait": lambda: kaggle.wait(x.minutes), "status": kaggle.status, "pull": lambda: kaggle.pull(x.to)}[x.do]()
     elif x.cmd == "key":
         from . import writer
         r = writer.set_key() if x.service == "groq" else instagram.set_key()
