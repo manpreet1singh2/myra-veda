@@ -1,0 +1,60 @@
+# Stage 2: locks the face you chose as Myra's permanent master face. THIS CANNOT BE UNDONE.
+# Run it from the Actions tab and type LOCK in the box. It takes the picture from the `candidates` branch, checks that it is one
+# large front-facing face, saves identity/master_face.png and identity/identity_profile.json to main, and verifies the lock.
+name: lock-face
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: "Which candidate file (without .png)"
+        default: candidate_2112
+        required: true
+      confirm:
+        description: "Type LOCK to make this face permanent"
+        required: true
+permissions:
+  contents: write
+concurrency: lock-face
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Stop unless you typed LOCK
+        run: |
+          [ "${{ inputs.confirm }}" = "LOCK" ] || { echo "Nothing was locked: the confirmation box did not say LOCK."; exit 1; }
+          case "${{ inputs.candidate }}" in candidate_[0-9]*) ;; *) echo "Unexpected file name"; exit 1;; esac
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Refuse if a face is already locked
+        run: |
+          if python - <<'PY'
+          import json, sys
+          p = json.load(open("identity/identity_profile.json"))
+          sys.exit(0 if p.get("status") == "locked" else 1)
+          PY
+          then echo "A master face is already locked. Nothing was changed."; exit 1; fi
+      - name: Take the chosen picture from the candidates branch
+        run: |
+          git fetch origin candidates
+          mkdir -p identity/candidates
+          git show "origin/candidates:identity/candidates/${{ inputs.candidate }}.png" > "identity/candidates/${{ inputs.candidate }}.png"
+      - name: Fetch the face-check models
+        run: python -m myra models fetch
+      - name: Lock the face
+        run: python -m myra identity approve "identity/candidates/${{ inputs.candidate }}.png"
+      - name: Verify the lock
+        run: python -m myra identity verify
+      - name: Save the locked face to main
+        run: |
+          git config user.name "lock-face"
+          git config user.email "lock-face@users.noreply.github.com"
+          git add identity/master_face.png identity/identity_profile.json
+          git commit -m "Lock the master face: ${{ inputs.candidate }}"
+          git push origin HEAD:main
