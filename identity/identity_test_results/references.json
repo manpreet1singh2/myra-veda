@@ -1,0 +1,88 @@
+{
+  "front_reference": {
+    "ok": true,
+    "verdict": "pass",
+    "similarity": 0.9394,
+    "geometry": 0.0127,
+    "reasons": []
+  },
+  "side_left": {
+    "ok": true,
+    "verdict": "review",
+    "similarity": 0.6872,
+    "geometry": 0.0508,
+    "reasons": []
+  },
+  "side_right": {
+    "ok": true,
+    "verdict": "review",
+    "similarity": 0.654,
+    "geometry": 0.0808,
+    "reasons": []
+  },
+  "three_quarter": {
+    "ok": true,
+    "verdict": "pass",
+    "similarity": 0.7359,
+    "geometry": 0.0322,
+    "reasons": []
+  },
+  "full_body": {
+    "ok": true,
+    "verdict": "fail",
+    "similarity": 0.8391,
+    "geometry": 0.03,
+    "reasons": [
+      "face too small to verify (108 px)"
+    ]
+  },
+  "expressions/smile": {
+    "ok": true,
+    "verdict": "pass",
+    "similarity": 0.7784,
+    "geometry": 0.0579,
+    "reasons": []
+  },
+  "expressions/neutral": {
+    "ok": true,
+    "verdict": "pass",
+    "similarity": 0.9168,
+    "geometry": 0.0198,
+    "reasons": []
+  },
+  "expressions/laugh": {
+    "ok": true,
+    "verdict": "pass",
+    "similarity": 0.6896,
+    "geometry": 0.0603,
+    "reasons": []
+  },
+  "lighting/daylight": {
+    "ok": true,
+    "verdict": "pass",
+    "similarity": 0.7447,
+    "geometry": 0.0118,
+    "reasons": []
+  },
+  "lighting/golden_hour": {
+    "ok": true,
+    "verdict": "pass",
+    "similarity": 0.6274,
+    "geometry": 0.0455,
+    "reasons": []
+  },
+  "lighting/evening": {
+    "ok": true,
+    "verdict": "pass",
+    "similarity": 0.8236,
+    "geometry": 0.0235,
+    "reasons": []
+  },
+  "hair": {
+    "ok": true,
+    "verdict": "pass",
+    "similarity": 0.7186,
+    "geometry": 0.0239,
+    "reasons": []
+  }
+}

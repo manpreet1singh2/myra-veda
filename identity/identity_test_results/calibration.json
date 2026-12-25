@@ -1,0 +1,42 @@
+{
+  "references": [
+    "master_face.png",
+    "front_reference.png",
+    "three_quarter.png",
+    "expressions/smile.png",
+    "expressions/neutral.png",
+    "expressions/laugh.png",
+    "lighting/daylight.png",
+    "lighting/golden_hour.png",
+    "lighting/evening.png",
+    "hair.png"
+  ],
+  "similarities": [
+    0.8933,
+    0.8886,
+    0.7478,
+    0.8002,
+    0.8851,
+    0.7374,
+    0.7597,
+    0.6843,
+    0.8226,
+    0.7226
+  ],
+  "geometry": [
+    0.0118,
+    0.0199,
+    0.0321,
+    0.0579,
+    0.0096,
+    0.062,
+    0.0118,
+    0.0331,
+    0.0614,
+    0.036
+  ],
+  "set": {
+    "min_similarity": 0.65,
+    "max_geometry": 0.073
+  }
+}
