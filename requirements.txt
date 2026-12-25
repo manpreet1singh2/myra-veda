@@ -1,0 +1,11 @@
+# The full test run used exactly this set-up (Python 3.12 and 3.13, 24 Dec 2026).
+flask>=3.1,<4
+requests>=2.32,<3
+pyyaml>=6,<7
+feedparser>=6.0.11,<7
+numpy>=2,<3
+pillow>=11,<14
+opencv-contrib-python>=4.10,<6
+# Pinned on purpose. From 0.10.35 the published MediaPipe builds send usage statistics to Google
+# and have no switch for it. 0.10.32 does not. See docs/LIMITS_AND_COST.md before changing this.
+mediapipe==0.10.32

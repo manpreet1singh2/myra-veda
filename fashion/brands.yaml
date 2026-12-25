@@ -1,0 +1,25 @@
+# Product facts are accepted only from these official domains (or a retailer you add under licensed_retailers).
+# Being listed here is research only. It implies no partnership.
+max_age_days: 14
+brands:
+  Chanel: [chanel.com]
+  Dior: [dior.com]
+  Louis Vuitton: [louisvuitton.com]
+  Hermès: [hermes.com]
+  Prada: [prada.com]
+  Gucci: [gucci.com]
+  Cartier: [cartier.com]
+  Rolex: [rolex.com]
+  Bulgari: [bulgari.com]
+  Tiffany & Co.: [tiffany.com, tiffany.co.in]
+  Saint Laurent: [ysl.com]
+  Celine: [celine.com]
+  Valentino: [valentino.com, maisonvalentino.com]
+  Burberry: [burberry.com]
+  Bottega Veneta: [bottegaveneta.com]
+  Armani: [armani.com]
+  Versace: [versace.com]
+  Loewe: [loewe.com]
+  Rimowa: [rimowa.com]
+licensed_retailers: {}
+categories: [clothing, handbags, footwear, watches, fine jewellery, sunglasses, perfume, skincare, beauty, luggage, accessories, cars, interior design, technology, hotels and resorts, fine dining]

@@ -1,0 +1,47 @@
+# Every piece is generic and unbranded on purpose. hot/warm/mild/cool/cold match destination bands.
+outfits:
+  - {id: ivory-silk-shirt, description: "ivory silk shirt tucked into high-waisted camel wool trousers, slim leather belt", bands: [cool,mild], occasions: [day,study,business]}
+  - {id: camel-coat, description: "long camel wool coat over a cream fine-knit turtleneck and straight ivory trousers", bands: [cold,cool], occasions: [day,travel,business]}
+  - {id: espresso-suit, description: "espresso-brown tailored single-breasted suit with a champagne silk camisole fully covered by the jacket", bands: [cool,mild], occasions: [business,evening]}
+  - {id: black-column, description: "floor-length black crepe column dress with long sleeves and a boat neckline", bands: [cool,mild,warm], occasions: [evening]}
+  - {id: champagne-satin, description: "champagne bias-cut satin midi dress with a draped neckline and thin cardigan", bands: [mild,warm], occasions: [evening,dinner]}
+  - {id: ivory-sari, description: "ivory handloom silk sari with a narrow antique-gold border and an elbow-sleeve blouse", bands: [mild,warm,cool], occasions: [evening,festive]}
+  - {id: sage-chanderi, description: "sage-green chanderi kurta set with fine tonal embroidery and an organza dupatta", bands: [warm,hot,mild], occasions: [day,festive,study]}
+  - {id: white-chikankari, description: "white chikankari kurta with straight trousers and small gold hoops", bands: [warm,hot], occasions: [day,study,morning]}
+  - {id: linen-coord, description: "sand linen waistcoat and wide-leg trouser set", bands: [warm,hot], occasions: [day,travel,business]}
+  - {id: ivory-kaftan, description: "floor-length ivory cotton-silk kaftan with tonal cord detail", bands: [hot,warm], occasions: [resort,morning]}
+  - {id: white-poplin-dress, description: "crisp white poplin shirt dress, belted, calf length", bands: [warm,hot,mild], occasions: [day,resort,travel]}
+  - {id: terracotta-maxi, description: "terracotta pleated maxi dress with short sleeves", bands: [warm,hot], occasions: [day,resort,dinner]}
+  - {id: black-knit-set, description: "black ribbed knit top and matching long skirt, minimal gold cuff", bands: [cool,mild], occasions: [day,dinner]}
+  - {id: navy-blazer, description: "navy double-breasted blazer, white tee, straight ecru denim, leather loafers", bands: [cool,mild], occasions: [day,travel,study]}
+  - {id: grey-cashmere, description: "soft grey cashmere jumper and matching wide-leg knit trousers", bands: [cold,cool], occasions: [morning,travel,study]}
+  - {id: trench, description: "classic stone trench coat over a black polo-neck and slim black trousers", bands: [cool,mild], occasions: [day,travel]}
+  - {id: shearling, description: "cream shearling jacket, fine merino roll-neck, dark trousers and snow boots", bands: [cold], occasions: [day,travel]}
+  - {id: burgundy-velvet, description: "burgundy velvet blazer with black silk trousers", bands: [cold,cool], occasions: [evening,dinner]}
+  - {id: bandhgala, description: "ivory tailored bandhgala jacket with cigarette trousers", bands: [cool,mild], occasions: [business,festive]}
+  - {id: emerald-silk, description: "emerald silk midi dress with long sleeves and a soft tie neck", bands: [cool,mild], occasions: [dinner,evening]}
+  - {id: bandhani-sari, description: "deep maroon bandhani silk sari with a plain gold blouse", bands: [cool,mild,warm], occasions: [festive,evening]}
+  - {id: gym-neutral, description: "taupe long-sleeve training top and full-length matching leggings", bands: [cold,cool,mild,warm,hot], occasions: [fitness]}
+  - {id: gym-black, description: "black training tee and full-length black leggings with a cream zip jacket", bands: [cold,cool,mild,warm,hot], occasions: [fitness]}
+  - {id: silk-robe, description: "long ivory silk robe over matching full-length pyjamas", bands: [cold,cool,mild,warm,hot], occasions: [morning,night]}
+  - {id: cotton-pyjama, description: "pale blue piped cotton pyjama set", bands: [cold,cool,mild,warm,hot], occasions: [morning,night]}
+  - {id: beige-kurta-knit, description: "beige wool kurta with a hand-woven pashmina wrap", bands: [cold,cool], occasions: [day,study,morning]}
+  - {id: striped-shirt-skirt, description: "blue-and-white striped shirt with a camel A-line midi skirt", bands: [mild,warm], occasions: [day,study]}
+  - {id: ecru-jumpsuit, description: "ecru tailored jumpsuit with a tan belt", bands: [mild,warm,hot], occasions: [day,business,travel]}
+  - {id: gold-tissue-lehenga, description: "muted gold tissue lehenga with a full-length blouse and sheer dupatta", bands: [cool,mild,warm], occasions: [festive]}
+  - {id: black-abaya-coat, description: "flowing black open abaya-style coat over an ivory column dress", bands: [warm,hot,mild], occasions: [evening,day]}
+  - {id: peach-anarkali, description: "pale peach mul-cotton anarkali with a fine dupatta", bands: [warm,hot], occasions: [festive,day]}
+  - {id: charcoal-overcoat, description: "charcoal overcoat, ivory knit dress and knee-high leather boots", bands: [cold], occasions: [day,evening]}
+hair:
+  - loose natural waves
+  - low sleek chignon
+  - soft half-up twist
+  - long polished blowout
+  - relaxed low ponytail
+  - single loose braid
+jewellery:
+  - small gold hoops
+  - fine gold chain and bare wrists
+  - single pearl studs
+  - slim gold cuff
+  - antique gold jhumkas   # used only with Indian outfits

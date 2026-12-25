@@ -1,0 +1,13 @@
+# status: verified  = I fetched it and it parsed as RSS on 24 Dec 2026
+#         unverified = the publisher blocked or refused the automated check; OFF until you read its terms and run `myra feeds check`
+# Only title, link, date and publisher are stored. Article text and images are never saved.
+feeds:
+  - {id: fashionunited, name: FashionUnited, url: "https://fashionunited.info/rss-news", topics: [fashion, business], status: verified, enabled: true}
+  - {id: dezeen, name: Dezeen, url: "https://www.dezeen.com/feed/", topics: [architecture, interiors, technology, hospitality], status: verified, enabled: true}
+  - {id: luxurydaily, name: Luxury Daily, url: "https://www.luxurydaily.com/feed/", topics: [luxury, launches], status: unverified, enabled: false, note: "refused the check; a feed directory lists it as working"}
+  - {id: robbreport, name: Robb Report, url: "https://robbreport.com/feed/", topics: [luxury, watches, travel], status: unverified, enabled: false, note: "robots.txt could not be read"}
+  - {id: vogue, name: Vogue, url: "https://www.vogue.com/feed/rss", topics: [fashion, beauty], status: unverified, enabled: false, note: "blocks automated access from this workspace"}
+  - {id: cntraveler, name: Condé Nast Traveler, url: "https://www.cntraveler.com/feed/rss", topics: [travel, hotels], status: unverified, enabled: false, note: "blocks automated access from this workspace"}
+  - {id: harpersbazaar, name: "Harper's Bazaar", url: "https://www.harpersbazaar.com/rss/all.xml/", topics: [fashion], status: unverified, enabled: false, note: "blocks automated access from this workspace"}
+  - {id: elle, name: Elle, url: "https://www.elle.com/rss/all.xml/", topics: [fashion, beauty], status: unverified, enabled: false, note: "blocks automated access from this workspace"}
+  - {id: bof, name: Business of Fashion, url: "https://www.businessoffashion.com/arc/outboundfeeds/rss/?outputType=xml", topics: [business], status: unverified, enabled: false, note: "returned an error"}

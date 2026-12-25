@@ -1,0 +1,24 @@
+{
+ "faces": 50,
+ "same_person_pairs": 13,
+ "different_people_pairs": 1212,
+ "threshold": 0.58,
+ "same_accepted": 11,
+ "different_accepted": 3,
+ "highest_different": 0.6731,
+ "same_scores": [
+  0.2736,
+  0.3765,
+  0.7197,
+  0.7379,
+  0.7656,
+  0.7894,
+  0.8794,
+  0.8944,
+  0.9401,
+  0.9433,
+  0.953,
+  0.9826,
+  0.9875
+ ]
+}

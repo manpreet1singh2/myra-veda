@@ -1,0 +1,73 @@
+timezone: Asia/Kolkata
+daily: {reels: 5, stories: 5, carousels: 1, shorts: 1, weekly: 1}   # weekly = Sunday long-form compilation for YouTube
+# Posting times. Each one falls just after the moments that slot shows, so nothing goes out before it happens in her day.
+# Change them freely: the planner only picks moments that are already over, and moves a post later if a slot is too early.
+reel_times: ["08:10", "12:05", "16:20", "18:55", "22:00"]
+story_times: ["08:40", "13:20", "17:35", "19:30", "22:50"]
+carousel_time: "20:00"
+short_time: "19:00"
+# A single photo on the hour, all through her waking day (16 a day with these times). Each shows the latest moment that is
+# already over; a moment is shown at most twice, from a different angle. hourly: false turns them off.
+photos: {hourly: true, first: "08:00", last: "23:00", max_per_moment: 2}
+approval_mode: manual          # manual = you approve every post. auto = only allowed after you go live
+grace_hours: 6                 # an approved post more than this late is marked missed, never dumped in a burst
+max_attempts_image: 4          # new seeds tried before a shot is rejected
+max_publish_retries: 3
+ig_daily_cap: 40               # own cap, below Meta's published limit (27 Instagram posts a day are planned)
+golive: {images: 10, videos: 3, outfits: 3, lights: 2, settings: 2}   # samples must also span this much variety
+image:
+  backend: mflux               # mflux (Apple Silicon) | comfyui (./setup_comfyui.sh, then: python -m myra comfy use photos) | placeholder (tests only)
+  model: flux2-klein-4b
+  quantize: 8
+  low_ram: auto                # auto = mflux's low-memory mode on Macs with less than 24 GB | true | false
+  steps: 4
+  width: 896
+  height: 1600
+  ai_tag: true                 # small "AI-generated character" mark on every photo post and carousel slide
+video:
+  backend: stills              # stills = camera moves on photos, works everywhere | wan = real motion through ComfyUI (python -m myra comfy use motion)
+  wan_shots_per_reel: 1        # the opening shot moves; the rest of the reel uses photos, so five reels a day stay possible. Raise it on a fast GPU
+  wan_max_minutes: 45          # a moving shot that takes longer is cancelled and its photo is used; real motion then rests for wan_rest_hours
+  wan_rest_hours: 6
+  wan_steps: 20
+  fps: 30
+  shot_seconds: 3.0
+  shots_per_reel: 4
+  on_screen_hook: true
+  ai_tag: true                 # small "AI-generated" mark on every film, visible the whole time
+# ComfyUI is installed by ./setup_comfyui.sh into ./comfyui. The studio starts it when a job needs it: this computer only,
+# paid partner nodes off, no custom nodes. To use one you run yourself, set its address and autostart: false.
+comfyui: {url: "http://127.0.0.1:8188", dir: comfyui, autostart: true, timeout_minutes: 120}
+# Reels get a track from Instagram's own audio library, attached by Instagram when the Reel is created (its Audio API).
+# No music file passes through this computer; the film keeps its own soft sound, which is what YouTube and Stories get.
+# Searches are tried in order and the first track not used on the last `avoid_last` Reels wins; `trending: true` then falls
+# back to whatever Instagram lists as trending. If Instagram offers nothing or will not take the track, the Reel goes out
+# with its own sound. See what is on offer with: python -m myra audio
+audio:
+  instagram:
+    enabled: true
+    kind: music                # music = the catalogue Meta licenses for tools like this one | original_sound = sounds from other people's Reels (not vetted)
+    search: ["punjabi", "bhangra", "punjabi beat"]
+    trending: true
+    avoid_last: 12
+    volume: 100                # the track, 0 to 100
+    own_volume: 0              # the film's own sound under it
+    with_voice: {volume: 30, own_volume: 100}    # used instead when the Reel carries a voice-over
+    skip_words: []             # a track whose title or artist contains one of these is never used
+# Optional caption writers. The written library always makes the caption; a writer may then reword its one line for the next posts.
+# They are asked in this order. If one cannot answer, the next is asked; if none can, the library's line stays.
+writer: {order: [groq, ollama], hours_ahead: 36}
+groq: {enabled: true, model: auto, max_per_day: 80}     # used only when GROQ_API_KEY is in .env. One key, Free plan (docs/CONNECT_ACCOUNTS.md)
+ollama: {enabled: false, url: "http://127.0.0.1:11434", model: "qwen3:8b"}   # a model on this computer: free, no limits, no account
+voice: {enabled: false}        # turn on after `myra models fetch --voice`
+identity:
+  min_similarity: 0.58         # replaced by `myra identity calibrate`; see docs/TEST_RESULTS.md for how this number was chosen
+  max_geometry: 0.075
+  min_face_px: 110
+  min_sharpness: 25
+trends: {enabled: true, days_ahead: 7, min_headlines: 3}   # RSS themes steer the coming week's plan; nothing further ahead claims to be "this week"
+publishing:
+  mode: local                  # local = this computer publishes at each time. github = it uploads ahead and GitHub Actions publishes (docs/GITHUB_PUBLISHING.md)
+  stage_hours: 20              # github mode: how far ahead posts are uploaded. Instagram keeps an upload for 24 hours
+  graph_version: v25.0
+  youtube_privacy: private

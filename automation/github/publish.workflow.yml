@@ -1,0 +1,48 @@
+# The publish workflow. Its source is automation/github/publish.workflow.yml; `python -m myra github setup` rewrites
+# .github/workflows/publish.yml from it whenever the posting times in config/settings.yaml change.
+# It presses "publish" on Instagram posts that the studio uploaded earlier. It holds no media and keeps no state.
+# Until the studio has handed a post over there is no publish-queue branch, and each run ends at once, in green.
+# A run started by hand (Actions, publish, Run workflow) first asks Instagram whether the two secrets work.
+name: publish
+on:
+  schedule:
+__CRONS__
+  workflow_dispatch:
+concurrency:
+  group: publish
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: automation/github
+      - name: Check the Instagram key (only when the run was started by hand)
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 automation/github/publish_due.py --check
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GRAPH_VERSION: __GRAPH_VERSION__
+      - id: queue
+        run: |
+          if git ls-remote --exit-code --heads origin publish-queue >/dev/null; then
+            echo "found=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "No publish-queue branch yet: the studio has not handed any post over. Nothing to do."
+          fi
+      - uses: actions/checkout@v7
+        if: steps.queue.outputs.found == 'yes'
+        with:
+          ref: publish-queue
+          path: queue
+      - if: steps.queue.outputs.found == 'yes'
+        run: python3 automation/github/publish_due.py queue/queue.json
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GRAPH_VERSION: __GRAPH_VERSION__

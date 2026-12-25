@@ -1,0 +1,618 @@
+# bands = typical daytime feel for [Dec-Feb, Mar-May, Jun-Aug, Sep-Nov]: cold | cool | mild | warm | hot  (broad climate, not a forecast)
+# visual = generic scene language for prompts. Scenes are AI concepts, never evidence of a visit.
+# info_url = the official tourism body to re-check travel facts before writing a guide.
+- id: chandigarh
+  name: Chandigarh
+  country: India
+  country_code: IN
+  region: india
+  lat: 30.73
+  lon: 76.78
+  timezone: Asia/Kolkata
+  gateway_airport: IXC
+  bands: [cool,warm,hot,mild]
+  best_months: [10,11,12,1,2,3]
+  visual: "modernist concrete architecture, wide tree-lined avenues, a calm lakeside promenade"
+  concepts: ["lakeside walk at sunrise", "brutalist concrete and an ivory coat", "rose garden in winter light", "quiet cafe by a tree-lined avenue", "modernist plaza in white", "lake promenade in linen", "sculpture garden of broken ceramics", "leafy sector walk under old trees", "museum ramp and concrete light", "bougainvillea wall in a white kurta", "golden light on a modernist facade", "lakeside boardwalk at dusk"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://chandigarhtourism.gov.in
+- id: new-delhi
+  name: New Delhi
+  country: India
+  country_code: IN
+  region: india
+  lat: 28.61
+  lon: 77.21
+  timezone: Asia/Kolkata
+  gateway_airport: DEL
+  bands: [cool,hot,hot,warm]
+  best_months: [10,11,12,2,3]
+  visual: "Mughal garden tombs in red sandstone, broad ceremonial avenues, leafy bungalows"
+  concepts: ["garden tomb at golden hour", "art gallery afternoon", "winter coat on a colonnaded arcade", "old bookshop corner", "sandstone colonnade in ivory", "stepwell symmetry", "handloom textile study", "ruins and lawns at dusk"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://delhitourism.gov.in
+- id: mumbai
+  name: Mumbai
+  country: India
+  country_code: IN
+  region: india
+  lat: 19.08
+  lon: 72.88
+  timezone: Asia/Kolkata
+  gateway_airport: BOM
+  bands: [warm,hot,warm,warm]
+  best_months: [11,12,1,2]
+  visual: "art deco seafront, monsoon-washed stone, gothic revival facades, Arabian Sea horizon"
+  concepts: ["art deco promenade at dusk", "gallery district lunch", "sea-facing breakfast", "gothic arches after rain", "skyline from a quiet terrace", "art deco facades in pastel", "bookshop in an old arcade", "bay promenade at golden hour"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://maharashtratourism.gov.in
+- id: jaipur
+  name: Jaipur
+  country: India
+  country_code: IN
+  region: india
+  lat: 26.91
+  lon: 75.79
+  timezone: Asia/Kolkata
+  gateway_airport: JAI
+  bands: [mild,hot,hot,warm]
+  best_months: [10,11,12,1,2,3]
+  visual: "rose-pink arcades, scalloped arches, carved jharokha windows, block-print workshops"
+  concepts: ["pink arcade in a white silk set", "stepwell geometry", "block-print textile study", "rooftop dinner by lantern", "haveli courtyard in block print", "observatory geometry", "gem-cutting craft study", "fort walls at golden hour"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://www.tourism.rajasthan.gov.in
+- id: udaipur
+  name: Udaipur
+  country: India
+  country_code: IN
+  region: india
+  lat: 24.58
+  lon: 73.71
+  timezone: Asia/Kolkata
+  gateway_airport: UDR
+  bands: [mild,hot,warm,warm]
+  best_months: [10,11,12,1,2,3]
+  visual: "white marble palaces on a still lake, Aravalli hills, carved balconies"
+  concepts: ["lakeside breakfast", "boat at blue hour", "marble courtyard sari", "hilltop sunset", "carved balcony window in ivory", "lake steps in soft light", "miniature-painting study", "palace terrace at dusk"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://www.tourism.rajasthan.gov.in
+- id: goa
+  name: Goa
+  country: India
+  country_code: IN
+  region: india
+  lat: 15.30
+  lon: 74.12
+  timezone: Asia/Kolkata
+  gateway_airport: GOI
+  bands: [warm,hot,warm,warm]
+  best_months: [11,12,1,2]
+  visual: "Indo-Portuguese villas, laterite walls, palm shade, quiet southern beaches"
+  concepts: ["shuttered villa veranda", "linen on an empty beach", "old-quarter pastel lanes", "slow seafood lunch", "whitewashed chapel steps", "painted-tile veranda", "palm grove in linen", "quiet beach at sunset"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://goa-tourism.com
+- id: kerala
+  name: Kerala
+  country: India
+  country_code: IN
+  region: india
+  lat: 9.50
+  lon: 76.34
+  timezone: Asia/Kolkata
+  gateway_airport: COK
+  bands: [warm,hot,warm,warm]
+  best_months: [9,10,11,12,1,2,3]
+  visual: "palm-lined backwaters, wooden houseboats, tea hills, sloping tiled roofs"
+  concepts: ["backwater morning mist", "tea-garden walk", "ayurveda-inspired wellness day", "tiled courtyard in rain", "houseboat deck in cotton", "spice-garden walk", "carved wooden veranda", "lagoon at golden hour"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://www.keralatourism.org
+- id: shimla
+  name: Shimla
+  country: India
+  country_code: IN
+  region: india
+  lat: 31.10
+  lon: 77.17
+  timezone: Asia/Kolkata
+  gateway_airport: SLV
+  bands: [cold,mild,mild,cool]
+  best_months: [3,4,5,6,10,11,12]
+  visual: "deodar forest ridges, timber-framed colonial buildings, winding hill roads"
+  concepts: ["deodar trail in knitwear", "toy-train nostalgia", "fireside reading", "ridge at first snow", "colonial arcade walk", "pine-view balcony reading", "hill-road walk in a shawl", "ridge at golden hour"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://himachaltourism.gov.in
+- id: manali
+  name: Manali
+  country: India
+  country_code: IN
+  region: india
+  lat: 32.24
+  lon: 77.19
+  timezone: Asia/Kolkata
+  gateway_airport: KUU
+  bands: [cold,mild,mild,cool]
+  best_months: [4,5,6,9,10,12]
+  visual: "cedar forest, river boulders, snow peaks, wood-and-stone cottages"
+  concepts: ["riverside coffee", "cedar temple forest", "snow peaks in camel wool", "stone cottage breakfast", "orchard path", "wooden temple courtyard", "river stones and a wool shawl", "valley at golden hour"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://himachaltourism.gov.in
+- id: jodhpur
+  name: Jodhpur
+  country: India
+  country_code: IN
+  region: india
+  lat: 26.24
+  lon: 73.02
+  timezone: Asia/Kolkata
+  gateway_airport: JDH
+  bands: [mild,hot,hot,warm]
+  best_months: [10,11,12,1,2,3]
+  visual: "indigo-blue houses below a sandstone fort, carved red stone, desert light"
+  concepts: ["blue lanes in ivory", "fort ramparts at sunset", "antique textile hunt", "desert-edge dinner", "stepwell in indigo", "haveli doorway study", "clock-tower lanes in white", "sandstone at golden hour"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://www.tourism.rajasthan.gov.in
+- id: kashmir
+  name: Kashmir
+  country: India
+  country_code: IN
+  region: india
+  lat: 34.08
+  lon: 74.80
+  timezone: Asia/Kolkata
+  gateway_airport: SXR
+  bands: [cold,mild,warm,cool]
+  best_months: [4,5,6,9,10]
+  visual: "mirror-still lake, carved wooden houseboats, chinar trees, alpine meadows"
+  concepts: ["shikara at dawn", "chinar leaves in autumn", "pashmina study", "tulip terrace", "houseboat veranda", "terraced garden with fountains", "walnut-wood craft study", "lake at dusk"]
+  dress_note: "covered shoulders and knees at religious sites"
+  info_url: https://jktourism.jk.gov.in
+- id: downtown-dubai
+  name: Downtown Dubai
+  country: United Arab Emirates
+  country_code: AE
+  region: uae
+  lat: 25.20
+  lon: 55.27
+  timezone: Asia/Dubai
+  gateway_airport: DXB
+  bands: [warm,hot,hot,hot]
+  best_months: [11,12,1,2,3]
+  visual: "glass skyline, reflective water, palm-lined boulevards"
+  concepts: ["boulevard at blue hour", "skyline breakfast", "design-district afternoon", "evening gown and city lights", "fountain promenade in white", "opera-district architecture", "atrium light study", "skyline terrace at sunset"]
+  dress_note: "elegant, covered shoulders and knees in heritage and religious settings"
+  info_url: https://www.visitdubai.com
+- id: palm-jumeirah
+  name: Palm Jumeirah
+  country: United Arab Emirates
+  country_code: AE
+  region: uae
+  lat: 25.11
+  lon: 55.14
+  timezone: Asia/Dubai
+  gateway_airport: DXB
+  bands: [warm,hot,hot,hot]
+  best_months: [11,12,1,2,3]
+  visual: "low-rise beachfront villas, turquoise gulf water, date palms"
+  concepts: ["beach walk in linen", "terrace brunch", "sunset over the gulf", "resort-wear edit", "boardwalk in a kaftan", "cabana reading", "balcony over the water", "shoreline at golden hour"]
+  dress_note: "elegant, covered shoulders and knees in heritage and religious settings"
+  info_url: https://www.visitdubai.com
+- id: dubai-marina
+  name: Dubai Marina
+  country: United Arab Emirates
+  country_code: AE
+  region: uae
+  lat: 25.08
+  lon: 55.14
+  timezone: Asia/Dubai
+  gateway_airport: DXB
+  bands: [warm,hot,hot,hot]
+  best_months: [11,12,1,2,3]
+  visual: "tall towers around a marina, yachts, waterfront promenade"
+  concepts: ["marina morning run", "waterfront dinner", "monochrome street style", "yacht-deck sunset", "promenade in tailored white", "bridge geometry", "waterfront reading corner", "towers at blue hour"]
+  dress_note: "elegant, covered shoulders and knees in heritage and religious settings"
+  info_url: https://www.visitdubai.com
+- id: dubai-desert
+  name: Dubai desert
+  country: United Arab Emirates
+  country_code: AE
+  region: uae
+  lat: 24.85
+  lon: 55.60
+  timezone: Asia/Dubai
+  gateway_airport: DXB
+  bands: [warm,hot,hot,hot]
+  best_months: [11,12,1,2,3]
+  visual: "rippled apricot dunes, wide empty horizon, low golden sun"
+  concepts: ["dune silhouette in silk", "desert breakfast", "stargazing dinner", "wind and a long scarf", "dune ridge in ivory", "falconry-heritage study", "low cushions and cardamom", "desert camp at dusk"]
+  dress_note: "elegant, covered shoulders and knees in heritage and religious settings"
+  info_url: https://www.visitdubai.com
+- id: abu-dhabi
+  name: Abu Dhabi
+  country: United Arab Emirates
+  country_code: AE
+  region: uae
+  lat: 24.45
+  lon: 54.38
+  timezone: Asia/Dubai
+  gateway_airport: AUH
+  bands: [warm,hot,hot,hot]
+  best_months: [11,12,1,2,3]
+  visual: "white marble domes, latticed museum light, mangrove water"
+  concepts: ["museum light study", "marble and modest tailoring", "mangrove kayak morning", "corniche sunset", "domed arcade in soft light", "island gallery district", "date-palm courtyard", "white marble at golden hour"]
+  dress_note: "elegant, covered shoulders and knees in heritage and religious settings"
+  info_url: https://visitabudhabi.ae
+- id: dubai-design
+  name: Dubai architecture trail
+  country: United Arab Emirates
+  country_code: AE
+  region: uae
+  lat: 25.22
+  lon: 55.28
+  timezone: Asia/Dubai
+  gateway_airport: DXB
+  bands: [warm,hot,hot,hot]
+  best_months: [11,12,1,2,3]
+  visual: "futuristic curved facades, wind-tower courtyards, restored coral-stone lanes"
+  concepts: ["old wind-tower lane", "futurist curves in white", "gallery-hopping", "architecture sketchbook", "creek crossing by wooden boat", "coral-stone courtyard", "concrete gallery yard", "museum curves at sunset"]
+  dress_note: "elegant, covered shoulders and knees in heritage and religious settings"
+  info_url: https://www.visitdubai.com
+- id: paris
+  name: Paris
+  country: France
+  country_code: FR
+  region: europe
+  lat: 48.86
+  lon: 2.35
+  timezone: Europe/Paris
+  gateway_airport: CDG
+  bands: [cold,mild,warm,cool]
+  best_months: [4,5,6,9,10]
+  visual: "limestone facades, zinc roofs, riverside plane trees, cafe terraces"
+  concepts: ["zinc-roof balcony coffee", "left-bank bookshops", "trench on a bridge", "museum courtyard", "palace garden chairs", "covered passage tiles", "riverside booksellers", "rooftops at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://parisjetaime.com
+- id: milan
+  name: Milan
+  country: Italy
+  country_code: IT
+  region: europe
+  lat: 45.46
+  lon: 9.19
+  timezone: Europe/Rome
+  gateway_airport: MXP
+  bands: [cold,mild,hot,cool]
+  best_months: [2,3,4,5,9,10]
+  visual: "ochre courtyards, rationalist architecture, a glass-vaulted arcade"
+  concepts: ["hidden courtyard", "aperitivo tailoring", "design-week mood", "arcade floor geometry", "cathedral terraces", "canal district walk", "tailor atelier study", "tram streets at dusk"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.yesmilano.it
+- id: monaco
+  name: Monaco
+  country: Monaco
+  country_code: MC
+  region: europe
+  lat: 43.74
+  lon: 7.43
+  timezone: Europe/Monaco
+  gateway_airport: NCE
+  bands: [cool,mild,warm,mild]
+  best_months: [4,5,6,9]
+  visual: "terraced harbour, belle epoque facades, winding coast road"
+  concepts: ["harbour morning", "coast-road silk scarf", "belle epoque dinner", "exotic garden terraces", "grand square in ivory", "old-town ramparts", "yacht-harbour promenade", "the rock at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.visitmonaco.com
+- id: london
+  name: London
+  country: United Kingdom
+  country_code: GB
+  region: europe
+  lat: 51.51
+  lon: -0.13
+  timezone: Europe/London
+  gateway_airport: LHR
+  bands: [cold,cool,mild,cool]
+  best_months: [4,5,6,7,9,12]
+  visual: "white stucco terraces, brick mews, garden squares, soft grey light"
+  concepts: ["mews street in camel", "museum wing", "afternoon tea", "rainy-day reading", "garden square bench", "bookshop row", "riverside walk", "bridge at dusk"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.visitlondon.com
+- id: switzerland
+  name: Switzerland
+  country: Switzerland
+  country_code: CH
+  region: europe
+  lat: 46.60
+  lon: 8.00
+  timezone: Europe/Zurich
+  gateway_airport: ZRH
+  bands: [cold,cool,mild,cool]
+  best_months: [1,2,6,7,8,9,12]
+  visual: "snow peaks, timber chalets, glacial lakes, mountain railways"
+  concepts: ["chalet breakfast", "ski-village knitwear", "lake steamer", "alpine meadow", "lake promenade", "covered wooden bridge", "old-town clock arcades", "peaks at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.myswitzerland.com
+- id: french-riviera
+  name: French Riviera
+  country: France
+  country_code: FR
+  region: europe
+  lat: 43.70
+  lon: 7.27
+  timezone: Europe/Paris
+  gateway_airport: NCE
+  bands: [cool,mild,warm,mild]
+  best_months: [5,6,7,9]
+  visual: "pastel old towns, pebble beaches, umbrella pines, bougainvillea"
+  concepts: ["old-town market", "pine-shade lunch", "pebble beach in white", "art-foundation garden", "pastel harbour steps", "villa garden terraces", "coastal path in linen", "bay at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://cotedazurfrance.fr
+- id: lake-como
+  name: Lake Como
+  country: Italy
+  country_code: IT
+  region: europe
+  lat: 46.02
+  lon: 9.26
+  timezone: Europe/Rome
+  gateway_airport: MXP
+  bands: [cold,mild,warm,mild]
+  best_months: [5,6,7,9]
+  visual: "lakeside villas, cypress steps, wooden launches, steep green hills"
+  concepts: ["wooden launch", "villa steps in silk", "terraced garden", "lakeside espresso", "cobbled lake village", "cypress-lined terrace", "silk-weaving study", "lake at dusk"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.lakecomo.is
+- id: venice
+  name: Venice
+  country: Italy
+  country_code: IT
+  region: europe
+  lat: 45.44
+  lon: 12.33
+  timezone: Europe/Rome
+  gateway_airport: VCE
+  bands: [cold,mild,warm,mild]
+  best_months: [3,4,5,9,10]
+  visual: "narrow canals, weathered brick, marble bridges, mist"
+  concepts: ["canal at first light", "velvet and mist", "quiet campo coffee", "glass-craft study", "footbridge in a long coat", "cloister courtyard", "lagoon island colours", "canal at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.veneziaunica.it
+- id: santorini
+  name: Santorini
+  country: Greece
+  country_code: GR
+  region: europe
+  lat: 36.39
+  lon: 25.46
+  timezone: Europe/Athens
+  gateway_airport: JTR
+  bands: [cool,mild,warm,warm]
+  best_months: [5,6,9,10]
+  visual: "white cubic houses on a caldera, blue doors, volcanic cliffs"
+  concepts: ["white-on-white terrace", "caldera sunset", "volcanic-stone steps", "simple Greek lunch", "blue-dome terrace", "cliff path in white linen", "cave-house courtyard", "village lanes at dusk"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.visitgreece.gr
+- id: amalfi-coast
+  name: Amalfi Coast
+  country: Italy
+  country_code: IT
+  region: europe
+  lat: 40.63
+  lon: 14.60
+  timezone: Europe/Rome
+  gateway_airport: NAP
+  bands: [cool,mild,warm,mild]
+  best_months: [5,6,9,10]
+  visual: "lemon terraces, stacked pastel villages, winding cliff road"
+  concepts: ["lemon-terrace lunch", "ceramic staircase", "boat-day linen", "cliffside breakfast", "tiled dome and sea view", "terraced lemon path", "cliff garden pergola", "the bay at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.italia.it
+- id: new-york
+  name: New York
+  country: United States
+  country_code: US
+  region: usa
+  lat: 40.71
+  lon: -74.01
+  timezone: America/New_York
+  gateway_airport: JFK
+  bands: [cold,mild,hot,mild]
+  best_months: [4,5,6,9,10,12]
+  visual: "brownstones, cast-iron facades, skyline from a park, yellow evening light"
+  concepts: ["brownstone steps", "museum mile", "skyline dinner", "downtown gallery coat", "park bridge walk", "cast-iron district stroll", "library reading room", "bridge at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.nyctourism.com
+- id: los-angeles
+  name: Los Angeles
+  country: United States
+  country_code: US
+  region: usa
+  lat: 34.05
+  lon: -118.24
+  timezone: America/Los_Angeles
+  gateway_airport: LAX
+  bands: [mild,mild,warm,warm]
+  best_months: [3,4,5,9,10,11]
+  visual: "mid-century glass houses, canyon roads, pale beaches, tall palms"
+  concepts: ["glass-house morning", "canyon drive", "coastal walk", "mid-century furniture hunt", "hillside observatory terrace", "palm-lined boulevard", "art-museum courtyard", "canyon at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.discoverlosangeles.com
+- id: miami
+  name: Miami
+  country: United States
+  country_code: US
+  region: usa
+  lat: 25.76
+  lon: -80.19
+  timezone: America/New_York
+  gateway_airport: MIA
+  bands: [warm,warm,hot,hot]
+  best_months: [11,12,1,2,3,4]
+  visual: "pastel art deco facades, wide beach, tropical planting"
+  concepts: ["art deco pastels", "ocean-drive breakfast", "design-district afternoon", "tropical garden dinner", "pastel lifeguard towers", "banyan-shaded street", "waterfront promenade in white", "bay at sunset"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.miamiandbeaches.com
+- id: beverly-hills
+  name: Beverly Hills
+  country: United States
+  country_code: US
+  region: usa
+  lat: 34.07
+  lon: -118.40
+  timezone: America/Los_Angeles
+  gateway_airport: LAX
+  bands: [mild,mild,warm,warm]
+  best_months: [3,4,5,9,10,11]
+  visual: "palm-lined residential streets, manicured gardens, Spanish revival houses"
+  concepts: ["palm-street walk", "garden brunch", "Spanish-revival courtyard", "tailored day look", "hedged garden path", "gallery row stroll", "poolside reading", "hills at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://lovebeverlyhills.com
+- id: san-francisco
+  name: San Francisco
+  country: United States
+  country_code: US
+  region: usa
+  lat: 37.77
+  lon: -122.42
+  timezone: America/Los_Angeles
+  gateway_airport: SFO
+  bands: [cool,cool,cool,mild]
+  best_months: [4,5,9,10]
+  visual: "Victorian houses on steep hills, fog, a long red suspension bridge far off"
+  concepts: ["fog and cashmere", "Victorian row", "bayside run", "tech-founder conversation", "hilltop park view", "painted-row steps", "waterfront pier walk", "bridge at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.sftravel.com
+- id: las-vegas
+  name: Las Vegas
+  country: United States
+  country_code: US
+  region: usa
+  lat: 36.17
+  lon: -115.14
+  timezone: America/Los_Angeles
+  gateway_airport: LAS
+  bands: [cool,warm,hot,warm]
+  best_months: [3,4,10,11]
+  visual: "red-rock desert, neon at dusk, grand hotel interiors"
+  concepts: ["red-rock morning", "neon-hour gown", "desert modernism", "fine-dining tasting menu", "canyon overlook in ivory", "art-installation walk", "mid-century architecture drive", "desert at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.visitlasvegas.com
+- id: aspen
+  name: Aspen
+  country: United States
+  country_code: US
+  region: usa
+  lat: 39.19
+  lon: -106.82
+  timezone: America/Denver
+  gateway_airport: ASE
+  bands: [cold,cool,mild,cool]
+  best_months: [1,2,3,6,7,9,12]
+  visual: "snowy peaks, golden aspens, brick mining-town streets"
+  concepts: ["shearling on a snowy street", "fireplace lounge", "aspen-grove walk", "mountain breakfast", "gallery row in the village", "river path", "mountain-lodge library", "peaks at golden hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://aspenchamber.org
+- id: hawaii
+  name: Hawaii
+  country: United States
+  country_code: US
+  region: usa
+  lat: 20.80
+  lon: -156.33
+  timezone: Pacific/Honolulu
+  gateway_airport: HNL
+  bands: [warm,warm,warm,warm]
+  best_months: [4,5,9,10]
+  visual: "volcanic coast, green ridges, breadfruit and palm, long surf"
+  concepts: ["volcanic shoreline", "rainforest trail", "sunrise above cloud", "slow tropical lunch", "black-sand cove", "botanical valley", "plantation-style veranda", "shoreline at sunset"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.gohawaii.com
+- id: singapore
+  name: Singapore
+  country: Singapore
+  country_code: SG
+  region: asia
+  lat: 1.35
+  lon: 103.82
+  timezone: Asia/Singapore
+  gateway_airport: SIN
+  bands: [hot,hot,hot,hot]
+  best_months: [2,3,4,7,8]
+  visual: "lush vertical gardens, shophouses, glass conservatories"
+  concepts: ["shophouse tiles", "garden conservatory", "skyline supper", "tropical tailoring", "heritage arcade in white", "rainforest boardwalk", "ceramics studio study", "bayfront at blue hour"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.visitsingapore.com
+- id: tokyo
+  name: Tokyo
+  country: Japan
+  country_code: JP
+  region: asia
+  lat: 35.68
+  lon: 139.69
+  timezone: Asia/Tokyo
+  gateway_airport: HND
+  bands: [cool,mild,hot,mild]
+  best_months: [3,4,5,10,11]
+  visual: "quiet backstreets, cedar and concrete, ginkgo avenues, neon rain"
+  concepts: ["ginkgo avenue", "minimalist tea", "concrete gallery", "neon and a black coat", "shrine path under cedars", "bookshop district", "rooftop garden", "crossing at dusk"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://www.gotokyo.org
+- id: seoul
+  name: Seoul
+  country: South Korea
+  country_code: KR
+  region: asia
+  lat: 37.57
+  lon: 126.98
+  timezone: Asia/Seoul
+  gateway_airport: ICN
+  bands: [cold,mild,hot,mild]
+  best_months: [4,5,9,10]
+  visual: "tiled hanok roofs, palace walls, hillside lanes, sleek galleries"
+  concepts: ["hanok lane", "palace wall in autumn", "skincare ritual", "gallery cafe", "city-wall trail", "ceramics studio visit", "riverside park", "tower view at dusk"]
+  dress_note: "smart, comfortable layers; covered shoulders for religious sites"
+  info_url: https://english.visitseoul.net
+- id: bali
+  name: Bali
+  country: Indonesia
+  country_code: ID
+  region: asia
+  lat: -8.41
+  lon: 115.19
+  timezone: Asia/Makassar
+  gateway_airport: DPS
+  bands: [warm,warm,warm,warm]
+  best_months: [5,6,7,8,9]
+  visual: "rice terraces, volcanic stone temples, bamboo architecture"
+  concepts: ["rice-terrace dawn", "bamboo house", "flower-bath-inspired wellness still life", "ocean temple dusk", "carved stone gateway", "jungle ridge walk", "batik workshop study", "cliff temple at sunset"]
+  dress_note: "light, breathable layers; shoulders and knees covered at temples"
+  info_url: https://www.indonesia.travel
+- id: maldives
+  name: Maldives
+  country: Maldives
+  country_code: MV
+  region: asia
+  lat: 3.20
+  lon: 73.22
+  timezone: Indian/Maldives
+  gateway_airport: MLE
+  bands: [warm,hot,warm,warm]
+  best_months: [11,12,1,2,3,4]
+  visual: "overwater timber villas, turquoise lagoon, white sand"
+  concepts: ["overwater breakfast", "lagoon boardwalk", "linen at sunset", "book and ocean", "sandbank walk", "palm hammock reading", "jetty in white linen", "lagoon at golden hour"]
+  dress_note: "resort wear on resort islands; modest dress on local islands"
+  info_url: https://visitmaldives.com
+- id: thailand
+  name: Thailand
+  country: Thailand
+  country_code: TH
+  region: asia
+  lat: 13.76
+  lon: 100.50
+  timezone: Asia/Bangkok
+  gateway_airport: BKK
+  bands: [warm,hot,hot,hot]
+  best_months: [11,12,1,2]
+  visual: "gilded temple roofs, river boats, limestone islands, teak houses"
+  concepts: ["river at dusk", "teak house", "silk-weaving study", "limestone bay morning", "temple courtyard in white", "longtail-boat pier", "orchid garden", "island bay at sunset"]
+  dress_note: "light, breathable layers; shoulders and knees covered at temples"
+  info_url: https://www.tourismthailand.org

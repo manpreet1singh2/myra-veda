@@ -1,0 +1,14 @@
+{
+  "unet": {"class_type": "UNETLoader", "inputs": {"unet_name": "wan2.2_ti2v_5B_fp16.safetensors", "weight_dtype": "default"}},
+  "clip": {"class_type": "CLIPLoader", "inputs": {"clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "type": "wan", "device": "default"}},
+  "vae": {"class_type": "VAELoader", "inputs": {"vae_name": "wan2.2_vae.safetensors"}},
+  "shift": {"class_type": "ModelSamplingSD3", "inputs": {"model": ["unet", 0], "shift": 8.0}},
+  "prompt": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["clip", 0]}},
+  "negative": {"class_type": "CLIPTextEncode", "inputs": {"text": "face change, identity drift, distorted face, extra fingers, deformed hands, extra limbs, text, watermark, logo, cartoon, overexposed, blurry, jitter, morphing", "clip": ["clip", 0]}},
+  "image": {"class_type": "LoadImage", "inputs": {"image": "example.png"}},
+  "latent": {"class_type": "Wan22ImageToVideoLatent", "inputs": {"vae": ["vae", 0], "start_image": ["image", 0], "width": 704, "height": 1280, "length": 73, "batch_size": 1}},
+  "sampler": {"class_type": "KSampler", "inputs": {"model": ["shift", 0], "positive": ["prompt", 0], "negative": ["negative", 0], "latent_image": ["latent", 0], "seed": 1, "steps": 20, "cfg": 5.0, "sampler_name": "uni_pc", "scheduler": "simple", "denoise": 1.0}},
+  "decode": {"class_type": "VAEDecode", "inputs": {"samples": ["sampler", 0], "vae": ["vae", 0]}},
+  "video": {"class_type": "CreateVideo", "inputs": {"images": ["decode", 0], "fps": 24.0}},
+  "save": {"class_type": "SaveVideo", "inputs": {"video": ["video", 0], "filename_prefix": "myra/video", "format": "auto", "codec": "auto"}}
+}

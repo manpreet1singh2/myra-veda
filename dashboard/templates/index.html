@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="myra-token" content="{{ token }}"><meta name="myra-first" content="{{ who.first }}">
+<title>{{ who.name }} Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b1d15'/%3E%3Cpath d='M7 23V9l9 11 9-11v14' fill='none' stroke='%23f8f3ea' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/studio.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#today">{{ who.name }}</a>
+  <nav aria-label="Studio sections">
+    <a href="#today">Today</a><a href="#review">Review <span id="nReview"></span></a><a href="#calendar">Calendar</a><a href="#identity">Identity</a><a href="#world">World</a><a href="#system">System</a>
+  </nav>
+  <div class="ctl"><span id="state" role="status"></span><button id="pause" class="line">Pause</button><button id="stop" class="stop">Emergency stop</button></div>
+</header>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="sheet"></dialog>
+<script src="/static/studio.js"></script>
+</body>
+</html>

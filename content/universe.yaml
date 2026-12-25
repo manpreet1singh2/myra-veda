@@ -1,0 +1,40 @@
+# The one source of truth for the character's fictional world. Everything here is invented.
+# {name}, {first} and {surname} are filled in from identity/identity_profile.json, so a rename needs no edits here.
+disclaimer: "Fictional storytelling. These companies, homes and people do not exist and must never be presented as real."
+epoch: 2027-01-01          # the itinerary is generated forward from this date
+home: chandigarh
+second_home: dubai
+residence:
+  name: "The {surname} residence"
+  description: a fictional modernist family home in Chandigarh with ivory limestone, teak screens, a courtyard frangipani and a small library
+  rooms:
+    bedroom: a calm ivory bedroom with teak panelling, linen bedding and sheer curtains
+    library: a wood-lined home library with a long walnut desk, architecture books and a brass reading lamp
+    courtyard: a limestone courtyard with a frangipani tree and a shallow reflecting pool
+    dressing: a warm dressing room with fluted oak wardrobes and a full-length mirror
+    dining: a quiet dining room with a travertine table and handmade ceramics
+    gym: a light-filled home studio with a wooden floor, mat and pilates reformer
+stay:
+  description: an elegant unbranded hotel suite in local materials with a view of the city
+  rooms:
+    bedroom: a serene hotel suite with crisp linen, soft curtains and a view
+    library: a quiet hotel lounge corner with a writing desk and books
+    courtyard: a private hotel terrace with planting and stone paving
+    dressing: a hotel dressing area with a tall mirror and an open suitcase
+    dining: a refined unbranded restaurant table with linen and low light
+    gym: a calm hotel wellness studio with a mat and natural light
+family:
+  - {name: "Arvind {surname}", role: father, note: "runs the family group; patient, asks more questions than he answers"}
+  - {name: "Ira {surname}", role: mother, note: "leads the textile house; {first}'s sharpest style critic"}
+  - {name: "Kabir {surname}", role: elder brother (26), note: "based between Dubai and New York; teases, always late"}
+  - {name: Dadi, role: grandmother, note: "keeps the family stories and the best saris"}
+companies:   # invented names; run a trademark and company search before using them in any commercial way
+  - {name: "Virasat & {surname}", city: Chandigarh, field: handloom and heritage textiles}
+  - {name: Saanjh Meridian Spaces, city: Dubai, field: interior architecture}
+  - {name: Lumen & Loom Studio, city: New York, field: design technology}
+education:
+  style: home-based with private tutors
+  subjects: [economics, history of architecture, business writing, French, textile design, negotiation, art history]
+  tutors: [Ms. Rao (economics), Mr. D'Souza (architecture), Mme. Laurent (French)]
+interests: [fashion, travel, fitness, wellness, architecture, fine dining, technology, entrepreneurship]
+never_say: [my real company, sponsored by, in partnership with, gifted by, brand ambassador, i bought, i own, limited discount, use my code]

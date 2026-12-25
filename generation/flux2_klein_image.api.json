@@ -1,0 +1,15 @@
+{
+  "unet": {"class_type": "UNETLoader", "inputs": {"unet_name": "flux-2-klein-4b-fp8.safetensors", "weight_dtype": "default"}},
+  "clip": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_3_4b.safetensors", "type": "flux2", "device": "default"}},
+  "vae": {"class_type": "VAELoader", "inputs": {"vae_name": "flux2-vae.safetensors"}},
+  "prompt": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["clip", 0]}},
+  "negative": {"class_type": "ConditioningZeroOut", "inputs": {"conditioning": ["prompt", 0]}},
+  "latent": {"class_type": "EmptyFlux2LatentImage", "inputs": {"width": 896, "height": 1600, "batch_size": 1}},
+  "sigmas": {"class_type": "Flux2Scheduler", "inputs": {"steps": 4, "width": 896, "height": 1600}},
+  "noise": {"class_type": "RandomNoise", "inputs": {"noise_seed": 1}},
+  "sampler_name": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "euler"}},
+  "guider": {"class_type": "CFGGuider", "inputs": {"model": ["unet", 0], "positive": ["prompt", 0], "negative": ["negative", 0], "cfg": 1.0}},
+  "sample": {"class_type": "SamplerCustomAdvanced", "inputs": {"noise": ["noise", 0], "guider": ["guider", 0], "sampler": ["sampler_name", 0], "sigmas": ["sigmas", 0], "latent_image": ["latent", 0]}},
+  "decode": {"class_type": "VAEDecode", "inputs": {"samples": ["sample", 0], "vae": ["vae", 0]}},
+  "save": {"class_type": "SaveImage", "inputs": {"images": ["decode", 0], "filename_prefix": "myra/image"}}
+}

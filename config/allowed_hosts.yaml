@@ -1,0 +1,18 @@
+# The program cannot open a connection to any host that is not listed here, in rss/feeds.yaml or in fashion/brands.yaml.
+# Everything listed is free to use. Adding a paid service means editing this file by hand.
+hosts:
+  graph.facebook.com: Meta publishing API (free)
+  rupload.facebook.com: Meta video upload (free)
+  www.googleapis.com: YouTube Data API (free quota)
+  oauth2.googleapis.com: Google sign-in tokens (free)
+  127.0.0.1: this computer
+  localhost: this computer
+  github.com: open model files (free)
+  media.githubusercontent.com: open model files (free)
+  raw.githubusercontent.com: open model files, and your own public picture repository (free)
+  objects.githubusercontent.com: open model files (free)
+  release-assets.githubusercontent.com: open model files (free)
+  storage.googleapis.com: MediaPipe model file (free)
+  api.groq.com: optional caption writer, Free plan only (free; an account with a card on file is billed, so keep it on Free)
+  registry.npmjs.org: checksum-pinned fallback copy of the two face-check models (free)
+paid_env_vars: [OPENAI_API_KEY, ANTHROPIC_API_KEY, REPLICATE_API_TOKEN, FAL_KEY, STABILITY_API_KEY, RUNWAYML_API_SECRET, ELEVENLABS_API_KEY, BFL_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY]
