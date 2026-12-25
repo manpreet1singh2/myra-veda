@@ -158,6 +158,25 @@ def cast(n=12, seed=2101) -> dict:
     return {"started": True, "kaggle_said": out.strip()[-300:]}
 
 
+def refs(attempts=3) -> dict:
+    """Stage 3: the reference set for the locked face. Several tries per picture; the studio keeps the ones that match."""
+    c = check()
+    if not c["ready"]:
+        raise KaggleError("; ".join(c["problems"]))
+    from . import identity, prompts
+    bad = identity.verify_lock()
+    if bad or not identity.locked():
+        raise KaggleError("Lock the face first" + (": " + "; ".join(bad) if bad else ""))
+    jobs = []
+    for i, (name, text) in enumerate(prompts.REFERENCE_SET.items()):
+        for a in range(attempts):
+            jobs.append({"id": f"{name.replace('/', '_')}_{a}", "kind": "image", "seed": 7000 + i * 100 + a, "prompt": prompts.with_reference(text), "width": 1024, "height": 1280})
+    d = build(jobs, [identity.master_path()])
+    out = _run(["kernels", "push", "-p", str(d)], timeout=900)
+    db.log("info", "kaggle", f"Started {len(jobs)} reference pictures on Kaggle")
+    return {"started": True, "pictures": len(jobs), "kaggle_said": out.strip()[-300:]}
+
+
 def wait(minutes=120, every=60) -> dict:
     """Polls Kaggle until the script ends. Returns the last status line."""
     import time
