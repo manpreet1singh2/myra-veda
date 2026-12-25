@@ -16,6 +16,7 @@ def main():
     p.add_argument("do", choices=["cast", "approve", "references", "calibrate", "bootstrap", "check", "verify", "lora"])
     p.add_argument("file", nargs="?")
     p.add_argument("-n", type=int, default=12)
+    p.add_argument("--pool", help="references: check pictures already made in this folder instead of generating")
     p = s.add_parser("models")
     p.add_argument("do", choices=["fetch"])
     p.add_argument("--voice", action="store_true")
@@ -42,7 +43,7 @@ def main():
     p.add_argument("what", nargs="?", choices=["photos", "motion", "both", "none"])
     p.add_argument("--force", action="store_true", help="fetch: download without asking, even if this computer looks too small")
     p = s.add_parser("kaggle", help="make photos and moving shots on Kaggle's free GPU: check | push | status | pull")
-    p.add_argument("do", choices=["check", "push", "cast", "wait", "status", "pull"])
+    p.add_argument("do", choices=["check", "push", "cast", "refs", "wait", "status", "pull"])
     p.add_argument("--to", help="pull: put the files in this folder")
     p.add_argument("--minutes", type=int, default=120, help="wait: give up after this long")
     p.add_argument("--prompt", action="append", default=[], help="push: one photo per --prompt")
@@ -68,7 +69,7 @@ def main():
         if x.csv:
             r["rows"] = planner.export_csv(x.csv, start, x.days)
     elif x.cmd == "identity":
-        r = {"cast": lambda: identity.cast(x.n), "approve": lambda: identity.approve(x.file), "references": identity.build_references, "calibrate": identity.calibrate, "bootstrap": identity.bootstrap,
+        r = {"cast": lambda: identity.cast(x.n), "approve": lambda: identity.approve(x.file), "references": lambda: identity.build_references(pool=x.pool), "calibrate": identity.calibrate, "bootstrap": identity.bootstrap,
              "check": lambda: identity.check(identity.read(x.file)), "verify": lambda: identity.verify_lock() or "locked and unchanged", "lora": lambda: str(identity.lora_prepare())}[x.do]()
     elif x.cmd == "models":
         r = identity.fetch_models(official=x.official)
@@ -109,7 +110,7 @@ def main():
         r = igaudio.report(" ".join(x.query) or None)
     elif x.cmd == "kaggle":
         from . import kaggle
-        r = {"check": kaggle.check, "push": lambda: kaggle.push(x.prompt, x.motion), "cast": kaggle.cast, "wait": lambda: kaggle.wait(x.minutes), "status": kaggle.status, "pull": lambda: kaggle.pull(x.to)}[x.do]()
+        r = {"check": kaggle.check, "push": lambda: kaggle.push(x.prompt, x.motion), "cast": kaggle.cast, "refs": kaggle.refs, "wait": lambda: kaggle.wait(x.minutes), "status": kaggle.status, "pull": lambda: kaggle.pull(x.to)}[x.do]()
     elif x.cmd == "key":
         from . import writer
         r = writer.set_key() if x.service == "groq" else instagram.set_key()
