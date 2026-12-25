@@ -1,0 +1,42 @@
+# Stage 3: builds Myra's reference set (front, profiles, full body, expressions, light, hair) from the locked master face.
+# Kaggle's free GPU makes 3 tries of each picture; the studio's face check keeps only the ones that match the master.
+# Started by hand from the Actions tab. Needs the face to be locked first (run lock-face).
+name: make-references
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency: make-references
+jobs:
+  refs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt kaggle
+      - name: Fetch the face-check models
+        run: python -m myra models fetch
+      - name: Start the reference pictures on Kaggle
+        run: python -m myra kaggle refs
+      - name: Wait for Kaggle to finish
+        run: python -m myra kaggle wait --minutes 120
+      - name: Fetch the pictures
+        run: python -m myra kaggle pull --to var/refpool
+      - name: Keep only the faces that match the master
+        run: python -m myra identity references --pool var/refpool
+      - name: Set the pass marks from the verified references
+        run: python -m myra identity calibrate
+      - name: Save the reference set to main
+        if: always()
+        run: |
+          git config user.name "make-references"
+          git config user.email "make-references@users.noreply.github.com"
+          git add identity
+          git commit -m "Reference set from Kaggle, checked against the master face" || echo "nothing new"
+          git push origin HEAD:main
