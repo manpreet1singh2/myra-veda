@@ -358,8 +358,9 @@ def approve(candidate) -> str:
     return p["references"]["master_face.png"]
 
 
-def build_references(attempts=6) -> dict:
-    """Make the profile, full-body, expression, light and hair references from the master and keep only faces that match it."""
+def build_references(attempts=6, pool=None) -> dict:
+    """Make the profile, full-body, expression, light and hair references from the master and keep only faces that match it.
+    pool: a folder of pictures made elsewhere (Kaggle), named <reference>_<try>.png with "/" written as "_"; they are checked, not generated."""
     bad = verify_lock()
     if bad:
         raise IdentityError("; ".join(bad))
@@ -370,9 +371,15 @@ def build_references(attempts=6) -> dict:
         if rel in p["references"]:
             continue
         dst = settings.path("identity", rel)
+        ok, r = False, {"verdict": "fail", "reasons": ["no picture to check"]}
         for a in range(attempts):
-            tmp = settings.var("refs", f"{name.replace('/', '_')}_{a}.png")
-            backends.make(prompts.with_reference(text), tmp, 7000 + i * 100 + a, refs=[master_path()], width=1024, height=1280)
+            if pool:
+                tmp = Path(pool) / f"{name.replace('/', '_')}_{a}.png"
+                if not tmp.exists():
+                    continue
+            else:
+                tmp = settings.var("refs", f"{name.replace('/', '_')}_{a}.png")
+                backends.make(prompts.with_reference(text), tmp, 7000 + i * 100 + a, refs=[master_path()], width=1024, height=1280)
             r = check(read(tmp), refs=master)
             ok = r["verdict"] == "pass" or (name in prompts.PROFILE_VIEWS and (r["similarity"] is None or r["similarity"] > .3))
             if ok:
