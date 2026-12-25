@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 from . import backends, comfy, db, settings
@@ -78,6 +79,17 @@ def jobs_from(prompts, motion=0.0, seconds=3.0) -> list:
     return out
 
 
+def _small(i, path):
+    """A reference picture as a high-quality JPEG: Kaggle refuses very large scripts, and the picture travels inside the script."""
+    import io
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    im.thumbnail((1024, 1280))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=92)
+    return f"ref{i}_{Path(path).stem}.jpg", buf.getvalue()
+
+
 def build(jobs: list, refs: list) -> Path:
     """Writes var/kaggle/: the script and its metadata. Everything in it is private to the Kaggle account that pushes it."""
     d = workdir()
@@ -85,9 +97,9 @@ def build(jobs: list, refs: list) -> Path:
     d.mkdir(parents=True)
     names, files = [], {}
     for i, r in enumerate(refs):
-        n = f"ref{i}_{Path(r).name}"
+        n, data = _small(i, r)
         names.append(n)
-        files[n] = base64.b64encode(Path(r).read_bytes()).decode()
+        files[n] = base64.b64encode(data).decode()
     plan = []
     for j in jobs:
         j = dict(j)
@@ -101,7 +113,7 @@ def build(jobs: list, refs: list) -> Path:
     payload = {"jobs": plan, "refs": files, "models": {k: v for k, v in models.items() if need[k]},
                "comfy": {"repo": "https://github.com/Comfy-Org/ComfyUI.git", "tag": "v0.50.0", "commit": "908b255d84823bcd8449ce149bdd1ef3706a6490"}}
     text = json.dumps(payload)
-    code = TEMPLATE.replace("__PAYLOAD__", base64.b64encode(text.encode()).decode())
+    code = TEMPLATE.replace("__PAYLOAD__", base64.b64encode(zlib.compress(text.encode(), 9)).decode())
     if len(code) > SIZE_LIMIT:
         raise KaggleError("The face references make the script too large; use fewer or smaller reference images")
     (d / "run_myra.py").write_text(code, encoding="utf-8")
@@ -206,7 +218,8 @@ def pull(dest=None) -> dict:
 
 TEMPLATE = r'''# Runs on Kaggle's free GPU, in a private script made by `python -m myra kaggle push`. Do not edit by hand.
 import base64, hashlib, json, os, shutil, subprocess, sys, time, urllib.request, urllib.parse
-P = json.loads(base64.b64decode("__PAYLOAD__"))
+import zlib
+P = json.loads(zlib.decompress(base64.b64decode("__PAYLOAD__")))
 W = "/kaggle/working"
 OUT = W + "/out"
 os.makedirs(OUT, exist_ok=True)
