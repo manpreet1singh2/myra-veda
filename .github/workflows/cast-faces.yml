@@ -27,11 +27,13 @@ jobs:
         run: python -m myra kaggle wait --minutes 120
       - name: Fetch the faces
         run: python -m myra kaggle pull --to identity/candidates
-      - name: Commit the faces
+      - name: Put the faces on a branch called candidates
         run: |
-          ls identity/candidates | head -20
+          rm -f identity/candidates/*.log
+          ls identity/candidates
           git config user.name "cast-faces"
           git config user.email "cast-faces@users.noreply.github.com"
-          git add identity/candidates
-          git commit -m "12 candidate faces from Kaggle" || echo "nothing new"
-          git push
+          git checkout -b candidates
+          git add -f identity/candidates
+          git commit -m "12 candidate faces from Kaggle"
+          git push -f origin candidates
