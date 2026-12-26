@@ -346,7 +346,7 @@ def approve(candidate) -> str:
     if backends.current() == "placeholder":
         raise IdentityError("Placeholder images cannot become the master face")
     fs = faces(read(src))
-    if len(fs) != 1 or abs(fs[0]["yaw"]) > 15 or fs[0]["width_px"] < 200:
+    if len(fs) != 1 or abs(fs[0]["yaw"]) > 20 or fs[0]["width_px"] < 200:
         raise IdentityError("The master must be one large, front-facing face")
     shutil.copyfile(src, master_path())
     p = prompts.profile()
