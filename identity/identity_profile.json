@@ -4,7 +4,7 @@
   "first_name": "Myra",
   "surname": "Veda",
   "hashtag": "MyraVeda",
-  "status": "unlocked",
+  "status": "locked",
   "fictional": true,
   "ai_generated": true,
   "adult": true,
@@ -72,5 +72,14 @@
     "side_left.png": "check this one by eye",
     "side_right.png": "check this one by eye",
     "full_body.png": "check this one by eye"
+  },
+  "locked_at": "2026-12-26T22:10:24+00:00",
+  "master_seed": null,
+  "generator": {
+    "backend": "mflux",
+    "model": "flux2-klein-4b"
+  },
+  "references": {
+    "master_face.png": "be19ea6f266311c4f885d2d580aa6a9289bb32e86619c8f43bcbc620732b958d"
   }
 }
