@@ -20,6 +20,7 @@ def _match(host, allowed):
 def allowed_hosts() -> list:
     hosts = list(settings.load("config/allowed_hosts.yaml")["hosts"])
     hosts += [urlparse(f["url"]).hostname for f in settings.load("rss/feeds.yaml")["feeds"]]
+    hosts += [urlparse(f["url"]).hostname for f in settings.load("rss/trending.yaml")["feeds"]]
     brands = settings.load("fashion/brands.yaml")
     for doms in list(brands["brands"].values()) + list((brands.get("licensed_retailers") or {}).values()):
         hosts += doms
