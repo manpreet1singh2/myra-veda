@@ -4,7 +4,7 @@
   "first_name": "Myra",
   "surname": "Veda",
   "hashtag": "MyraVeda",
-  "status": "locked",
+  "status": "unlocked",
   "fictional": true,
   "ai_generated": true,
   "adult": true,
@@ -63,29 +63,11 @@
     "lighting",
     "accessories"
   ],
-  "references": {
-    "master_face.png": "977c03502724096df59272d73c09e9a5b7238fa49f917d516c64b7c76ada0f99",
-    "front_reference.png": "709386fd993b9440586bc0404949509f0490dbcc1eb0cfb876a707bd48ea9b5e",
-    "three_quarter.png": "e48a4b317618cbab012406979dd879f1f051b5bc7fb1cb84619b3e12ff00a99c",
-    "expressions/smile.png": "4f6279d6e05e42a2d4e60e17bb4d915c3f9ff532d6fc61d4d31a21efac523675",
-    "expressions/neutral.png": "2f89590e16bcc421af5c5f8adefe8327ead254c867d2cd7200158efbedf3942d",
-    "expressions/laugh.png": "f8651c70e3047aabb811652f3978b99604f90897590427b905a344ff1d269571",
-    "lighting/daylight.png": "51066d83e24036020a98d2d3efe709e38a4652b399d9438b30ef5a9ffea19ddd",
-    "lighting/golden_hour.png": "a79d7f7b136a266c331c1fa250b471d9166f883d4396cc68bff55ba16c40444b",
-    "lighting/evening.png": "408f966ae2e3345b6f92bb67193c2cafadd1a6a56695f5d0f92e9f7bab06e9e2",
-    "hair.png": "3d4402d5c77ae962d34b633b42c975009de719816f1659db24098dc921f8cbf1"
-  },
   "thresholds": {
     "min_similarity": 0.65,
     "max_geometry": 0.073
   },
   "lora": null,
-  "locked_at": "2026-12-25T07:55:13+00:00",
-  "master_seed": 2112,
-  "generator": {
-    "backend": "mflux",
-    "model": "flux2-klein-4b"
-  },
   "unverified_references": {
     "side_left.png": "check this one by eye",
     "side_right.png": "check this one by eye",
