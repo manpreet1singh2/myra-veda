@@ -9,7 +9,7 @@ concurrency: first-batch
 jobs:
   batch:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 180
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -22,12 +22,25 @@ jobs:
         run: pip install -r requirements.txt kaggle
       - name: Fetch the face-check models
         run: python -m myra models fetch
-      - name: Start the 10 photos and 3 moving shots on Kaggle
-        run: python -m myra.batch make
-      - name: Wait for Kaggle to finish
-        run: python -m myra.batch wait 150
-      - name: Fetch the files
+      - name: Start the 10 photos on Kaggle
+        run: python -m myra.batch make photos
+      - name: Wait for the photos
+        run: python -m myra.batch wait 75
+      - name: Fetch the photos
         run: python -m myra.batch pull var/batch
+      - name: Start the 3 moving shots on Kaggle
+        continue-on-error: true
+        run: python -m myra.batch make videos
+      - name: Wait for the moving shots
+        id: vwait
+        continue-on-error: true
+        run: python -m myra.batch wait 75
+      - name: Fetch the moving shots
+        if: steps.vwait.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python -m myra.batch pull var/batch2
+          python -m myra.batch merge var/batch2 var/batch
       - name: Check every file against the locked face
         run: python -m myra.batch review var/batch var/review
       - name: Put the files on a branch called review
