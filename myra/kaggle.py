@@ -107,6 +107,10 @@ def build(jobs: list, refs: list) -> Path:
             j["graph"] = backends.comfy_image_graph(j["prompt"], j["seed"], names, j["width"], j["height"])
         else:
             j["graph"] = backends.comfy_motion_graph("@" + j["from"], j["prompt"], j["seed"], j["seconds"])
+            if j.get("size"):                       # a smaller, quicker shot for Kaggle's 16 GB cards
+                j["graph"]["latent"]["inputs"].update(width=j["size"][0], height=j["size"][1])
+            if j.get("steps"):
+                j["graph"]["sampler"]["inputs"]["steps"] = j["steps"]
         plan.append(j)
     models = comfy.models()
     need = {"photos": any(j["kind"] == "image" for j in plan), "motion": any(j["kind"] == "motion" for j in plan)}
@@ -195,6 +199,7 @@ def wait(minutes=120, every=60) -> dict:
     t0, last = time.time(), ""
     while time.time() - t0 < minutes * 60:
         last = status()["kaggle_said"].lower()
+        print("kaggle:", last.replace("\n", " ")[:160], f"({int((time.time() - t0) / 60)} min)", flush=True)
         if "complete" in last:
             return {"done": True, "kaggle_said": last}
         if "error" in last or "cancel" in last or "fail" in last:
