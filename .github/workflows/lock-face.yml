@@ -7,7 +7,7 @@ on:
     inputs:
       candidate:
         description: "Which candidate file (without .png)"
-        default: candidate_2112
+        default: 1798321834901_image
         required: true
       confirm:
         description: "Type LOCK to make this face permanent"
@@ -23,7 +23,7 @@ jobs:
       - name: Stop unless you typed LOCK
         run: |
           [ "${{ inputs.confirm }}" = "LOCK" ] || { echo "Nothing was locked: the confirmation box did not say LOCK."; exit 1; }
-          case "${{ inputs.candidate }}" in candidate_[0-9]*) ;; *) echo "Unexpected file name"; exit 1;; esac
+          case "${{ inputs.candidate }}" in *[!A-Za-z0-9_]*|"") echo "Unexpected file name"; exit 1;; esac
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
