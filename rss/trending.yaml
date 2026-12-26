@@ -1,0 +1,9 @@
+# Feeds the daily Reel brain reads for trending and viral THEMES (python -m myra.daily plan). Only the title and, for search trends, the
+# traffic figure are used; article text and pictures are never stored. robots.txt is checked before each feed. A feed that is down is skipped.
+# Google's daily search trends feed is the main one: it is a public RSS feed and its robots.txt allows it.
+feeds:
+  - {id: google_trends_in, name: "Google Trends India (daily search trends)", url: "https://trends.google.com/trending/rss?geo=IN", weight: 3}
+  - {id: ht_lifestyle, name: "Hindustan Times Lifestyle", url: "https://www.hindustantimes.com/feeds/rss/lifestyle/rssfeed.xml", weight: 2}
+  - {id: thehindu_life, name: "The Hindu Life and Style", url: "https://www.thehindu.com/life-and-style/feeder/default.rss", weight: 2}
+  - {id: fashionunited, name: FashionUnited, url: "https://fashionunited.info/rss-news", weight: 1}
+  - {id: dezeen, name: Dezeen, url: "https://www.dezeen.com/feed/", weight: 1}
