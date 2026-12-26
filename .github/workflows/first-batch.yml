@@ -1,0 +1,47 @@
+# Stage 4: makes the first batch (10 photos and 3 moving shots) on Kaggle's free GPU, checks every file against the locked face,
+# and puts them on a branch called review so one person can look at all 13 together. Nothing is posted by this workflow.
+# Started by hand from the Actions tab. Needs the face locked and the reference set made.
+name: first-batch
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency: first-batch
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt kaggle
+      - name: Fetch the face-check models
+        run: python -m myra models fetch
+      - name: Start the 10 photos and 3 moving shots on Kaggle
+        run: python -m myra.batch make
+      - name: Wait for Kaggle to finish
+        run: python -m myra.batch wait 150
+      - name: Fetch the files
+        run: python -m myra.batch pull var/batch
+      - name: Check every file against the locked face
+        run: python -m myra.batch review var/batch var/review
+      - name: Put the files on a branch called review
+        if: always()
+        run: |
+          test -d var/review || { echo "nothing to save"; exit 0; }
+          git config user.name "first-batch"
+          git config user.email "first-batch@users.noreply.github.com"
+          git checkout -b review
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p /tmp/keep && cp -r var/review/. /tmp/keep/
+          git clean -fdxq -e var
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/keep/. .
+          git add -f .
+          git commit -m "First batch for approval: 10 photos and 3 moving shots (not posted)"
+          git push -f origin review
