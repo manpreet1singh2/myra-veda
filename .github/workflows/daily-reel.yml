@@ -1,0 +1,63 @@
+# Stage 5: one fully automatic Reel a day. No person chooses anything. It reads the trending feeds, lets the AI writer pick a safe
+# theme, makes the film on Kaggle's free GPU, checks the face, and posts it with a trending track. It does nothing (and uses no GPU)
+# until a person has approved the first batch once (identity/first_batch_approved.json on main).
+name: daily-reel
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: kaggle-gpu
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt kaggle
+      - name: Is the gate open
+        id: gate
+        run: |
+          if python -m myra.daily gate; then echo "open=yes" >> "$GITHUB_OUTPUT"; else echo "Gate closed: nothing is made today."; fi
+      - name: Get what was posted before
+        if: steps.gate.outputs.open == 'yes'
+        run: git clone --quiet --depth 1 --branch state "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state_repo || echo "no state yet"
+      - name: Fetch the face-check models
+        if: steps.gate.outputs.open == 'yes'
+        run: python -m myra models fetch
+      - name: Pick today's theme
+        if: steps.gate.outputs.open == 'yes'
+        run: python -m myra.daily plan var/day
+      - name: Make, check and post the Reel
+        if: steps.gate.outputs.open == 'yes'
+        run: |
+          ok=0
+          for a in 0 1; do
+            python -m myra.daily make var/day $a
+            python -m myra.daily wait 90
+            rm -rf var/pulled
+            python -m myra.batch pull var/pulled
+            if python -m myra.daily finish var/day var/pulled; then ok=1; break; fi
+            echo "Attempt $a was refused or failed; trying once more with a new seed"
+          done
+          test "$ok" = 1
+      - name: Remember what was posted
+        if: steps.gate.outputs.open == 'yes' && always()
+        run: |
+          test -f state_repo/daily.json || exit 0
+          rm -rf state_repo/.git
+          mkdir -p /tmp/st && cp state_repo/daily.json /tmp/st/ && cd /tmp/st
+          git init -q -b state && git config user.name daily-reel && git config user.email daily-reel@users.noreply.github.com
+          git add daily.json && git commit -qm "daily state"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
