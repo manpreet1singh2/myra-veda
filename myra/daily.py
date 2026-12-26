@@ -21,7 +21,7 @@ from pathlib import Path
 
 import feedparser
 
-from . import db, guard, identity, igaudio, instagram, kaggle, pipeline, prompts, rss, settings, writer
+from . import db, facebook, guard, identity, igaudio, instagram, kaggle, pipeline, prompts, rss, settings, writer
 
 LANE = ("luxury lifestyle, travel and hotels, fashion and jewellery, food and dining, wellness, festivals and seasons, Punjabi and Indian culture and heritage, "
         "design and interiors, everyday technology")
@@ -270,13 +270,19 @@ def finish(folder, src) -> dict:
         link = instagram.permalink(media)
     except Exception:
         link = None
-    st["posted"].append({"day": b["day"], "theme": b["theme"], "writer": b.get("writer"), "source": b.get("source"), "track": track and track.get("title"), "link": link})
+    fb = None
+    if facebook.connected():
+        try:
+            fb = facebook.post_reel(reel, cap)["link"]
+        except Exception as e:       # Instagram already went out; a Facebook problem must not undo it or fail the run
+            print(f"Facebook did not take the Reel: {e}", file=sys.stderr)
+    st["posted"].append({"day": b["day"], "theme": b["theme"], "writer": b.get("writer"), "source": b.get("source"), "track": track and track.get("title"), "link": link, "facebook": fb})
     if b.get("source"):
         st["used_sources"].append(b["source"])
     if track:
         st["used_tracks"].append(track["id"])
     save_state(st)
-    return {"posted": True, "link": link, "theme": b["theme"], "track": track and f"{track.get('title')} - {track.get('artist')}"}
+    return {"posted": True, "link": link, "facebook": fb, "theme": b["theme"], "track": track and f"{track.get('title')} - {track.get('artist')}"}
 
 
 def main(argv):
