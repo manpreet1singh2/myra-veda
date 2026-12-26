@@ -64,13 +64,14 @@ Her lane: {lane}.
 Below are headlines and search trends from India right now. Pick the ONE that Myra can react to as a THEME in a beautiful, aspirational, positive way.
 Rules: never use a named real person, a brand, politics, religion, sport results, crime, tragedy, health or money advice; if nothing fits, set "pick" to null and invent a timeless
 seasonal idea in her lane for today ({today}). Do not claim she visited, owns or was invited anywhere real. Do not invent prices, offers or facts.
+Make it built to perform on Reels: the first 3 seconds must hold attention (a clear visual hook and an on-screen idea that creates curiosity); the shot should loop smoothly; the caption should be worth saving or sharing (a small useful or relatable idea, a gentle reason to save it for later); keep it short, warm and original.
 Already used recently (do not repeat): {used}
 Candidates:
 {items}
 Answer with JSON only:
 {{"pick": <number or null>, "theme": "<3-6 words>", "scene": "<what a camera sees: Myra in ONE elegant, realistic setting doing ONE simple thing; no text, no brands, no other identifiable people>",
 "outfit": "<one unbranded outfit>", "motion": "<one gentle camera or body movement, 12 words>", "hook": "<on-screen idea in 5-8 words, plain>",
-"caption": "<2-3 short sentences in first person, calm, warm, a little dry; no emojis, no hashtags, no questions to the reader>", "hashtags": ["<6 to 8 lowercase tags without #>"]}}"""
+"caption": "<2-3 short sentences in first person, calm, warm, a little dry, ending with a gentle line that makes it worth saving; no emojis, no hashtags>", "hashtags": ["<6 to 8 lowercase tags without #>"]}}"""
 
 
 def _json(raw):
