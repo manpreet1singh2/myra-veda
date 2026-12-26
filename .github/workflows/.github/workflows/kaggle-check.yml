@@ -1,0 +1,26 @@
+# Asks Kaggle (read only, no GPU, no cost) what state the generation kernel and the other kernels are in.
+name: kaggle-check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install kaggle
+      - name: Status of the generation kernel
+        continue-on-error: true
+        run: kaggle kernels status "$KAGGLE_USERNAME/myra-veda-generate"
+      - name: My kernels, newest first
+        continue-on-error: true
+        run: kaggle kernels list --mine --sort-by dateRun --page-size 10
+      - name: Kaggle command line version
+        run: kaggle --version
