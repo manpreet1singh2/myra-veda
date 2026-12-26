@@ -30,7 +30,7 @@ AVOID = re.compile(r"\b(kill\w*|dead|dies|died|death|murder|rape|assault|attack|
                    r"stock|share price|sensex|nifty|ipl|cricket|match|score|vs|odds|lottery|nude|sex\w*|porn\w*|leak\w*|mms)\b", re.I)
 STATE_FILE = "daily.json"
 APPROVAL = "identity/first_batch_approved.json"
-SECONDS = 5.0
+SECONDS = 3.0
 
 
 # ---- reading the feeds -------------------------------------------------------------------------------
@@ -165,7 +165,7 @@ def jobs(b, attempt=0) -> list:
     text = prompts.shot(shot)
     motion = ("A gentle, natural, realistic moving shot: " + b["motion"] + ". Same woman, same face, same outfit and place throughout, no sudden changes")
     return [{"id": "photo1", "kind": "image", "seed": seed, "prompt": text, "width": cfg["width"], "height": cfg["height"]},
-            {"id": "video1", "kind": "motion", "from": "photo1", "seed": seed, "prompt": motion, "seconds": SECONDS}]
+            {"id": "video1", "kind": "motion", "from": "photo1", "seed": seed, "prompt": motion, "seconds": SECONDS, "size": [480, 832], "steps": 12}]
 
 
 def make(folder, attempt=0) -> dict:
