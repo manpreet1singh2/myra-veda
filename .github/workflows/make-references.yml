@@ -9,7 +9,7 @@ concurrency: make-references
 jobs:
   refs:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 345
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -25,7 +25,7 @@ jobs:
       - name: Start the reference pictures on Kaggle
         run: python -m myra kaggle refs
       - name: Wait for Kaggle to finish
-        run: python -m myra kaggle wait --minutes 120
+        run: python -m myra kaggle wait --minutes 320
       - name: Fetch the pictures
         run: python -m myra kaggle pull --to var/refpool
       - name: Keep only the faces that match the master
