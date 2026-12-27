@@ -90,6 +90,25 @@ def _small(i, path):
     return f"ref{i}_{Path(path).stem}.jpg", buf.getvalue()
 
 
+def face_closeup(master) -> Path:
+    """A tight head-and-shoulders crop of the master, so the generator sees the face large (in a full-length picture the face is small and gets lost)."""
+    import cv2
+    from . import identity
+    img = identity.read(Path(master))
+    f = identity.faces(img)
+    if len(f) != 1:
+        raise KaggleError("Could not find exactly one face in the master picture to crop")
+    x, y, w, h = f[0]["box"]
+    cx, cy, side = x + w / 2, y + h / 2, max(w, h) * 2.4
+    H, W = img.shape[:2]
+    x0, y0 = int(max(0, cx - side / 2)), int(max(0, cy - side / 2))
+    x1, y1 = int(min(W, cx + side / 2)), int(min(H, cy + side / 2))
+    out = settings.path("var") / "master_closeup.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(out), img[y0:y1, x0:x1])
+    return out
+
+
 def build(jobs: list, refs: list) -> Path:
     """Writes var/kaggle/: the script and its metadata. Everything in it is private to the Kaggle account that pushes it."""
     d = workdir()
@@ -187,7 +206,7 @@ def refs(attempts=3) -> dict:
     for i, (name, text) in enumerate(prompts.REFERENCE_SET.items()):
         for a in range(attempts):
             jobs.append({"id": f"{name.replace('/', '_')}_{a}", "kind": "image", "seed": 7000 + i * 100 + a, "prompt": prompts.with_reference(text), "width": 1024, "height": 1280})
-    d = build(jobs, [identity.master_path()])
+    d = build(jobs, [identity.master_path(), face_closeup(identity.master_path())])
     out = _run(["kernels", "push", "-p", str(d)], timeout=900)
     db.log("info", "kaggle", f"Started {len(jobs)} reference pictures on Kaggle")
     return {"started": True, "pictures": len(jobs), "kaggle_said": out.strip()[-300:]}
