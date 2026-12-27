@@ -12,16 +12,16 @@
   "age_is_permanent": true,
   "disclosure": "{name} is a fictional, AI-generated character. She does not depict any real person.",
   "face": {
-    "shape": "softly squared oval face with high, gentle cheekbones",
-    "skin": "warm wheatish-golden Indian skin with visible natural pores and faint under-eye texture",
-    "eyes": "almond-shaped, slightly deep-set dark hazel-brown eyes with a subtle upward outer corner",
-    "brows": "full, naturally straight brows with a low soft arch",
-    "nose": "straight medium-width nose with a softly rounded tip",
-    "lips": "medium-full lips with a defined cupid's bow, lower lip slightly fuller",
-    "jaw": "clean, softly angular jawline tapering to a small rounded chin",
-    "signature_mark": "one tiny natural beauty mark on her left cheekbone, below the outer corner of the eye"
+    "shape": "softly rounded face with full, soft cheeks and a smooth forehead",
+    "skin": "warm wheatish-golden Indian skin with a natural healthy glow",
+    "eyes": "large almond-shaped dark brown eyes with soft lashes",
+    "brows": "dark, softly arched, naturally full brows",
+    "nose": "small straight nose with a softly rounded tip",
+    "lips": "full soft pink lips with a defined cupid's bow",
+    "jaw": "soft, gently tapered jawline ending in a small rounded chin",
+    "signature_mark": "a small round black bindi on her forehead"
   },
-  "hair": "long dark espresso-brown hair, almost black, natural soft wave, off-centre parting",
+  "hair": "long, straight, glossy dark brown-black hair with a soft side parting and face-framing strands",
   "body": "natural healthy adult proportions, about 168 cm",
   "personality": [
     "intelligent",
