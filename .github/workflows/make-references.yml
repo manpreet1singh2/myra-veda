@@ -2,7 +2,13 @@
 # Kaggle's free GPU makes 3 tries of each picture; the studio's face check keeps only the ones that match the master.
 # Started by hand from the Actions tab. Needs the face to be locked first (run lock-face).
 name: make-references
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      reuse:
+        description: "Type YES to collect the pictures of the Kaggle run that is already started (no new push)"
+        required: false
+        default: "no"
 permissions:
   contents: write
 concurrency: make-references
@@ -23,6 +29,7 @@ jobs:
       - name: Fetch the face-check models
         run: python -m myra models fetch
       - name: Start the reference pictures on Kaggle
+        if: inputs.reuse != 'YES'
         run: python -m myra kaggle refs
       - name: Wait for Kaggle to finish
         run: python -m myra kaggle wait --minutes 320
@@ -54,4 +61,4 @@ jobs:
           cp -r /tmp/pool/. pool/ 2>/dev/null || true
           git add pool
           git commit -m "Pictures from Kaggle, before the face check" || echo "nothing to keep"
-          git push -f origin HEAD:review-refs
+          git push -f origin HEAD:review-refs || echo "nothing to push"
