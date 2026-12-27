@@ -71,7 +71,8 @@
   "unverified_references": {
     "side_left.png": "check this one by eye",
     "side_right.png": "check this one by eye",
-    "full_body.png": "check this one by eye"
+    "full_body.png": "check this one by eye",
+    "hair.png": "check this one by eye"
   },
   "locked_at": "2026-12-26T22:10:24+00:00",
   "master_seed": null,
