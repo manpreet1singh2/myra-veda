@@ -1,0 +1,41 @@
+# One-off introduction Reel: a slow zoom made from the locked master picture, posted to Instagram and the Facebook Page. No GPU.
+# Started by hand from the Actions tab. The person starting it must type POST, which is the go-ahead. It refuses to post twice.
+name: post-intro-reel
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type POST to publish the introduction Reel (caption: Meet Myra, a virtual creator, AI-generated character) to Instagram and Facebook"
+        required: true
+        default: "no"
+permissions:
+  contents: write
+concurrency: post-intro-reel
+jobs:
+  intro:
+    if: inputs.confirm == 'POST'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Post the introduction Reel
+        run: python -m myra.intro
+      - name: Remember that it was posted
+        if: always()
+        run: |
+          test -f identity/intro_posted.json || exit 0
+          git config user.name "post-intro-reel"
+          git config user.email "post-intro-reel@users.noreply.github.com"
+          git add identity/intro_posted.json
+          git commit -m "Introduction Reel posted" || exit 0
+          git push origin HEAD:main
