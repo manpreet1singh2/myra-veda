@@ -4,7 +4,7 @@
   "first_name": "Myra",
   "surname": "Veda",
   "hashtag": "MyraVeda",
-  "status": "locked",
+  "status": "unlocked",
   "fictional": true,
   "ai_generated": true,
   "adult": true,
@@ -12,16 +12,16 @@
   "age_is_permanent": true,
   "disclosure": "{name} is a fictional, AI-generated character. She does not depict any real person.",
   "face": {
-    "shape": "softly rounded face with full, soft cheeks and a smooth forehead",
-    "skin": "warm wheatish-golden Indian skin with a natural healthy glow",
-    "eyes": "large almond-shaped dark brown eyes with soft lashes",
-    "brows": "dark, softly arched, naturally full brows",
+    "shape": "softly rounded oval face with full, soft cheeks and a gently tapered chin",
+    "skin": "warm wheatish-golden Indian skin with a natural sun-kissed glow",
+    "eyes": "dark brown almond-shaped eyes with a slight upward outer corner",
+    "brows": "dark, naturally arched, softly full brows",
     "nose": "small straight nose with a softly rounded tip",
-    "lips": "full soft pink lips with a defined cupid's bow",
-    "jaw": "soft, gently tapered jawline ending in a small rounded chin",
-    "signature_mark": "a small round black bindi on her forehead"
+    "lips": "full soft rose-pink lips",
+    "jaw": "soft jawline ending in a small rounded chin",
+    "signature_mark": "a natural, warm sun-kissed glow on her cheeks"
   },
-  "hair": "long, straight, glossy dark brown-black hair with a soft side parting and face-framing strands",
+  "hair": "long, thick, dark brown-black hair with a natural soft wave and loose face-framing strands",
   "body": "natural healthy adult proportions, about 168 cm",
   "personality": [
     "intelligent",
@@ -73,14 +73,5 @@
     "side_right.png": "check this one by eye",
     "full_body.png": "check this one by eye",
     "hair.png": "check this one by eye"
-  },
-  "locked_at": "2026-12-26T22:10:24+00:00",
-  "master_seed": null,
-  "generator": {
-    "backend": "mflux",
-    "model": "flux2-klein-4b"
-  },
-  "references": {
-    "master_face.png": "be19ea6f266311c4f885d2d580aa6a9289bb32e86619c8f43bcbc620732b958d"
   }
 }
