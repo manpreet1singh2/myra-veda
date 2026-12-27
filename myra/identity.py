@@ -202,7 +202,7 @@ def faces(bgr) -> list:
             face = bgr[max(0, int(yy0)):int(yy0 + bh), max(0, int(x0)):int(x0 + bw)]
             gray = cv2.cvtColor(cv2.resize(face, (160, 200), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) if face.size else np.zeros((9, 9), np.uint8)
             found.append({"embedding": e / np.linalg.norm(e), "ratios": _ratios(p), "yaw": float(np.degrees(np.arctan2(R[0, 2], R[2, 2]))), "pitch": float(np.degrees(np.arcsin(np.clip(-R[1, 2], -1, 1)))),
-                          "width_px": float(bw), "sharpness": float(cv2.Laplacian(gray, cv2.CV_64F).var()), "brightness": float(gray.mean()),
+                          "box": (float(x0), float(yy0), float(bw), float(bh)), "width_px": float(bw), "sharpness": float(cv2.Laplacian(gray, cv2.CV_64F).var()), "brightness": float(gray.mean()),
                           "eyes_closed": max(blend.get("eyeBlinkLeft", 0), blend.get("eyeBlinkRight", 0)), "smile": max(blend.get("mouthSmileLeft", 0), blend.get("mouthSmileRight", 0))})
         if found:
             break
