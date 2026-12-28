@@ -3,6 +3,9 @@
 hosts:
   graph.facebook.com: Meta publishing API (free)
   rupload.facebook.com: Meta video upload (free)
+  api.pinterest.com: Pinterest publishing API (free)
+  api-sandbox.pinterest.com: Pinterest test API (free)
+  pinterest-media-upload.s3-accelerate.amazonaws.com: Pinterest video upload address (free)
   www.googleapis.com: YouTube Data API (free quota)
   oauth2.googleapis.com: Google sign-in tokens (free)
   127.0.0.1: this computer
