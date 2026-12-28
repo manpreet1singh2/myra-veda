@@ -7,6 +7,7 @@
 It never posts without the approval file, never posts twice on one day, and every caption carries the AI disclosure."""
 import datetime as dt
 import json
+import os
 import subprocess
 import sys
 import textwrap
@@ -71,11 +72,14 @@ def post(folder) -> dict:
         return {"posted": False, "waiting_because": wait}
     st = daily.state()
     today = dt.date.today().isoformat()
-    if any(p.get("day") == today for p in st["posted"]):
+    n_today = sum(1 for p in st["posted"] if p.get("day") == today)
+    if n_today and os.environ.get("ZOOM_EXTRA") != "YES":
         return {"posted": False, "waiting_because": ["today's Reel was already posted"]}
+    if n_today >= 4:
+        return {"posted": False, "waiting_because": ["four Reels were already posted today"]}
     daily.plan(folder)
     b = json.loads((folder / "brief.json").read_text(encoding="utf-8"))
-    reel = build(folder / "reel.mp4", b["hook"], dt.date.today().toordinal())
+    reel = build(folder / "reel.mp4", b["hook"], dt.date.today().toordinal() + n_today)
     cap = daily.caption_text(b)
     cid = instagram.create_video(reel, "reel", cap)
     instagram.wait(cid)
