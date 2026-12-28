@@ -1,7 +1,9 @@
 """One photo and one Reel every hour from Myra's OWN pictures (content/hourly/). Never uses pictures of real people.
 
     python -m myra.hourly test DIR    make the pair from the next picture (or the master face) and post NOTHING
-    python -m myra.hourly post DIR    make the pair and post it; needs HOURLY_LIVE=YES
+    python -m myra.hourly post DIR    make the pair and post it: Instagram if HOURLY_LIVE=YES, Pinterest if PINTEREST_LIVE=YES
+    python -m myra.hourly pins DIR    make the pair and send it to the Pinterest sandbox (only the owner sees it)
+    python -m myra.hourly connect CODE    link Pinterest once
 
 Every picture must pass the face check, is used once only, and the photo is always square, never portrait."""
 import datetime as dt
@@ -14,7 +16,7 @@ from pathlib import Path
 
 import cv2
 
-from . import daily, db, facebook, guard, identity, instagram, mediahost, prompts, settings, video, zoomreel
+from . import daily, db, facebook, guard, identity, instagram, mediahost, pinterest, prompts, settings, video, zoomreel
 
 SECONDS = 10
 
@@ -97,11 +99,15 @@ def post_reel(path, caption):
     instagram.wait(cid)
     return instagram.permalink(instagram.publish(cid))
 
-def run(folder, live):
+def run(folder, mode):
+    live = mode == "post"
+    ig, pins = live and os.environ.get("HOURLY_LIVE") == "YES", mode == "pins" or live and os.environ.get("PINTEREST_LIVE") == "YES"
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    if live and os.environ.get("HOURLY_LIVE") != "YES":
-        return {"posted": False, "why": "HOURLY_LIVE is not YES"}
+    if live and not (ig or pins):
+        return {"posted": False, "why": "neither HOURLY_LIVE nor PINTEREST_LIVE is YES"}
+    if pins:
+        pinterest.access()  # not connected: stop before a picture is used up
     if not identity.locked() or identity.verify_lock():
         raise RuntimeError("the face is not locked, or it changed after locking")
     got = pick(not live)
@@ -109,30 +115,39 @@ def run(folder, live):
         return {"posted": False, "why": "no unused picture of Myra in content/hourly/"}
     p, sha, im, face, left = got
     st = state()
+    daily.save_state({"posted": [{"theme": x["theme"]} for x in st["posts"]], "used_sources": [], "used_tracks": []})  # so themes do not repeat
     daily.plan(folder)
     b = json.loads((folder / "brief.json").read_text(encoding="utf-8"))
     photo, reel = make(folder, im, face, b["hook"], len(st["posts"]))
     caps = {"photo": f"{b['hook']}\n\n{prompts.disclosure()}\n\n" + " ".join("#" + t for t in b["hashtags"][:5]), "reel": daily.caption_text(b)}
     (folder / "captions.json").write_text(json.dumps(caps, indent=2, ensure_ascii=False), encoding="utf-8")
-    out = {"posted": live, "picture": p.name, "pictures_left": left, "theme": b["theme"], "writer": b.get("writer")}
-    if not live:
+    out = {"posted": ig or pins, "picture": p.name, "pictures_left": left, "theme": b["theme"], "writer": b.get("writer")}
+    if not (ig or pins):
         return out
-    rec = {"sha": sha, "picture": p.name, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
-    st["posts"].append(rec)
-    save(st)  # noted first, so a crash can never post the same picture twice
-    for kind, fn, f in (("photo", post_photo, photo), ("reel", post_reel, reel)):
+    rec = {"sha": sha, "picture": p.name, "theme": b["theme"], "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+    if live:
+        st["posts"].append(rec)
+        save(st)  # noted first, so a crash can never post the same picture twice
+    jobs = [("photo", lambda: post_photo(photo, caps["photo"])), ("reel", lambda: post_reel(reel, caps["reel"]))] if ig else []
+    if pins:
+        jobs += [("pin_photo", lambda: pinterest.photo(photo, b["hook"], caps["photo"])), ("pin_reel", lambda: pinterest.reel(reel, photo, b["hook"], caps["reel"]))]
+    for kind, job in jobs:
         try:
-            rec[kind] = fn(f, caps[kind])
-        except Exception as e:  # one failing must not stop the other
+            rec[kind] = job()
+        except Exception as e:  # one failing must not stop the others
             rec[kind + "_error"] = str(e)[:300]
-        save(st)
+        if live:
+            save(st)
     return out | rec
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("test", "post"):
-        sys.exit("Use: test DIR | post DIR")
+    if len(sys.argv) != 3 or sys.argv[1] not in ("test", "post", "pins", "connect"):
+        sys.exit("Use: test DIR | post DIR | pins DIR | connect CODE")
     db.init()
-    res = run(sys.argv[2], sys.argv[1] == "post")
+    try:
+        res = pinterest.connect(sys.argv[2]) if sys.argv[1] == "connect" else run(sys.argv[2], sys.argv[1])
+    except pinterest.PinterestError as e:
+        sys.exit(f"Stopped: {e}")
     print(json.dumps(res, indent=2, ensure_ascii=False))
     if any(k.endswith("_error") for k in res):
         sys.exit(1)
