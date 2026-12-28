@@ -70,7 +70,8 @@ def _read_env_file() -> dict:
 
 def secret(name: str) -> str:
     """Environment wins over .env. Values are never logged."""
-    return os.environ.get(name) or _read_env_file().get(name, "")
+    # a pasted secret often carries a trailing newline or space, which an HTTP header refuses
+    return (os.environ.get(name) or _read_env_file().get(name, "")).strip()
 
 
 def write_secret(name: str, value: str):
