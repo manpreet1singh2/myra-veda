@@ -1,0 +1,49 @@
+# One Reel a day without a GPU (slow camera move over the locked master picture, the day's idea on screen, an original music pad).
+# It does nothing until a person has approved the sample once (identity/zoom_approved.json on main), and never posts twice in one day.
+name: zoom-daily
+on:
+  schedule:
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: zoom-daily
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Is the gate open
+        id: gate
+        run: |
+          if python -m myra.zoomreel gate; then echo "open=yes" >> "$GITHUB_OUTPUT"; else echo "Gate closed: nothing is made today."; fi
+      - name: Install ffmpeg and a font
+        if: steps.gate.outputs.open == 'yes'
+        run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Get what was posted before
+        if: steps.gate.outputs.open == 'yes'
+        run: git clone --quiet --depth 1 --branch state "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state_repo || echo "no state yet"
+      - name: Make and post today's Reel
+        if: steps.gate.outputs.open == 'yes'
+        run: python -m myra.zoomreel post var/day
+      - name: Remember what was posted
+        if: steps.gate.outputs.open == 'yes' && always()
+        run: |
+          test -f state_repo/daily.json || exit 0
+          rm -rf state_repo/.git
+          mkdir -p /tmp/st && cp state_repo/daily.json /tmp/st/ && cd /tmp/st
+          git init -q -b state && git config user.name zoom-daily && git config user.email zoom-daily@users.noreply.github.com
+          git add daily.json && git commit -qm "daily state"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
