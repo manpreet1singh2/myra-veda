@@ -100,6 +100,21 @@ def post(folder) -> dict:
     daily.save_state(st)
     return {"posted": True, "link": link, "facebook": fb, "theme": b["theme"]}
 
+def check_refs() -> list:
+    """Compares every picture under identity/ with the locked master face, so nothing with another face is ever posted by mistake."""
+    root = Path(settings.ROOT)
+    out = []
+    for p in sorted((root / "identity").rglob("*.png")):
+        if p.name == "master_face.png":
+            continue
+        rel = str(p.relative_to(root))
+        try:
+            r = identity.check(identity.read(p))
+            out.append({"file": rel, "result": {k: v for k, v in r.items() if isinstance(v, (str, int, float, bool, list))}})
+        except Exception as e:
+            out.append({"file": rel, "error": type(e).__name__ + ": " + str(e)[:120]})
+    return out
+
 def main(argv):
     db.init()
     cmd = argv[0] if argv else ""
@@ -107,6 +122,8 @@ def main(argv):
         why = gate()
         print(json.dumps({"open": not why, "waiting_because": why}))
         sys.exit(1 if why else 0)
+    elif cmd == "check-refs":
+        r = check_refs()
     elif cmd == "sample" and len(argv) == 2:
         r = sample(argv[1])
     elif cmd == "post" and len(argv) == 2:
