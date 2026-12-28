@@ -1,22 +1,38 @@
 # Every hour: 1 photo + 1 Reel from Myra's own pictures in content/hourly/.
-# Run by hand = test only: files are made and attached to the run, nothing is posted.
-# The hourly runs stay off (and cost no minutes) until the repo variable HOURLY_LIVE is YES.
+# Run by hand: "test" posts nothing; "pinterest-connect" links Pinterest once; "pinterest-test" sends the pair to the Pinterest sandbox.
+# The hourly runs stay off (and cost no minutes) until a repo variable is YES: HOURLY_LIVE (Instagram) or PINTEREST_LIVE (public pins).
 name: hourly-pair
 on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [test, pinterest-connect, pinterest-test]
+        default: test
+      code:
+        description: "pinterest-connect only: the code from the address bar"
+      pinterest:
+        description: "pinterest-connect only: production needs Standard access"
+        type: choice
+        options: [sandbox, production]
+        default: sandbox
 permissions:
   contents: write
 concurrency: hourly-pair
 jobs:
   pair:
-    if: github.event_name == 'workflow_dispatch' || vars.HOURLY_LIVE == 'YES'
+    if: github.event_name == 'workflow_dispatch' || vars.HOURLY_LIVE == 'YES' || vars.PINTEREST_LIVE == 'YES'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      MODE: ${{ github.event_name == 'schedule' && 'post' || 'test' }}
+      MODE: ${{ github.event_name == 'schedule' && 'post' || inputs.mode }}
       HOURLY_LIVE: ${{ vars.HOURLY_LIVE }}
+      PINTEREST_LIVE: ${{ vars.PINTEREST_LIVE }}
+      PINTEREST_ENV: ${{ github.event_name == 'schedule' && 'production' || inputs.mode == 'pinterest-connect' && inputs.pinterest || 'sandbox' }}
+      PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+      PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
     steps:
       - uses: actions/checkout@v7
@@ -33,14 +49,21 @@ jobs:
           # no branch yet = first run; any other failure stops here, so nothing is ever posted twice
           if [ -n "$(git ls-remote --heads "$url" state-hourly)" ]; then git clone -q --depth 1 --branch state-hourly "$url" state_hourly; fi
       - name: Make the pair (and post it on hourly runs)
-        run: python -m myra.hourly "$MODE" var/hourly
+        run: |
+          case "$MODE" in
+            pinterest-connect) python -m myra.hourly connect "$CODE" ;;
+            pinterest-test) python -m myra.hourly pins var/hourly ;;
+            *) python -m myra.hourly "$MODE" var/hourly ;;
+          esac
         env:
+          CODE: ${{ inputs.code }}
           IG_USER_ID: ${{ github.event_name == 'schedule' && secrets.IG_USER_ID || '' }}
           IG_ACCESS_TOKEN: ${{ github.event_name == 'schedule' && secrets.IG_ACCESS_TOKEN || '' }}
           FB_PAGE_ID: ${{ github.event_name == 'schedule' && secrets.FB_PAGE_ID || '' }}
           FB_PAGE_ACCESS_TOKEN: ${{ github.event_name == 'schedule' && secrets.FB_PAGE_ACCESS_TOKEN || '' }}
       - uses: actions/upload-artifact@v4
-        if: always() && env.MODE == 'test'
+        continue-on-error: true
+        if: always() && (env.MODE == 'test' || env.MODE == 'pinterest-test')
         with:
           name: hourly-test
           path: |
@@ -49,10 +72,11 @@ jobs:
             var/hourly/captions.json
           retention-days: 7
       - name: Remember what was posted
-        if: always() && env.MODE == 'post'
+        if: always() && env.MODE != 'test'
         run: |
-          test -f state_hourly/hourly.json || exit 0
-          mkdir /tmp/st && cp state_hourly/hourly.json /tmp/st/ && cd /tmp/st
+          mkdir /tmp/st && cp state_hourly/hourly.json state_hourly/pinterest-*.enc /tmp/st/ 2>/dev/null || true
+          [ -n "$(ls /tmp/st)" ] || exit 0
+          cd /tmp/st
           git init -q -b state-hourly && git config user.name hourly-pair && git config user.email hourly-pair@users.noreply.github.com
-          git add hourly.json && git commit -qm "hourly state"
+          git add -A && git commit -qm "hourly state"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state-hourly
