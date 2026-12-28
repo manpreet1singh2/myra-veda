@@ -73,10 +73,9 @@ def post(folder) -> dict:
     st = daily.state()
     today = dt.date.today().isoformat()
     n_today = sum(1 for p in st["posted"] if p.get("day") == today)
-    if n_today and os.environ.get("ZOOM_EXTRA") != "YES":
-        return {"posted": False, "waiting_because": ["today's Reel was already posted"]}
-    if n_today >= 4:
-        return {"posted": False, "waiting_because": ["four Reels were already posted today"]}
+    limit = 4 if os.environ.get("ZOOM_EXTRA") == "YES" else 2
+    if n_today >= limit:
+        return {"posted": False, "waiting_because": [f"{n_today} Reels were already posted today (limit {limit})"]}
     daily.plan(folder)
     b = json.loads((folder / "brief.json").read_text(encoding="utf-8"))
     reel = build(folder / "reel.mp4", b["hook"], dt.date.today().toordinal() + n_today)
