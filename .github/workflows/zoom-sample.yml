@@ -1,0 +1,29 @@
+# A sample of the GPU-free daily Reel. It makes the Reel and keeps it on a private branch (zoom-sample) for a person to look at. It posts NOTHING.
+name: zoom-sample
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Install ffmpeg and a font
+        run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Make the sample Reel
+        run: python -m myra.zoomreel sample var/day
+      - name: Keep it on a private branch for review
+        run: |
+          mkdir -p /tmp/s && cp var/day/reel.mp4 var/day/brief.json var/day/caption.txt /tmp/s/ && cd /tmp/s
+          git init -q -b zoom-sample && git config user.name zoom-sample && git config user.email zoom-sample@users.noreply.github.com
+          git add . && git commit -qm "zoom sample (not posted)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" zoom-sample
