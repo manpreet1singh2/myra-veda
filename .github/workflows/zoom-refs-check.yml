@@ -1,0 +1,19 @@
+# Read-only check: compares every stored picture under identity/ with the locked master face and prints the scores. It posts nothing.
+name: zoom-refs-check
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Fetch the face-check models
+        run: python -m myra models fetch
+      - name: Compare the pictures with the master face
+        run: python -m myra.zoomreel check-refs
