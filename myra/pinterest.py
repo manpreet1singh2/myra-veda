@@ -1,6 +1,6 @@
 """Posts Myra's own photo and Reel to her Pinterest board through the official API v5 (free).
 
-GitHub secrets: PINTEREST_APP_ID, PINTEREST_APP_SECRET. The user token is never pasted anywhere: connect() swaps the one-time code for it
+Quick test: secret PINTEREST_ACCESS_TOKEN (sandbox only). For good: PINTEREST_APP_ID, PINTEREST_APP_SECRET. The user token is never pasted anywhere: connect() swaps the one-time code for it
 and keeps it encrypted (key: the app secret) in state_hourly/. It renews itself.
 PINTEREST_ENV=sandbox: pins only the owner can see (Trial access). PINTEREST_ENV=production: public pins (needs Standard access)."""
 import base64
@@ -52,6 +52,9 @@ def _token(**form):
     return t
 
 def access():
+    pasted = os.environ.get("PINTEREST_ACCESS_TOKEN", "").strip()
+    if pasted and _env() == "sandbox" and not _file().exists():
+        return pasted  # the test token from Pinterest's app page
     if not _file().exists():
         raise PinterestError(f"Pinterest ({_env()}) is not connected yet: run the pinterest-connect mode once")
     t = json.loads(_crypt(_file().read_bytes(), "-d"))
