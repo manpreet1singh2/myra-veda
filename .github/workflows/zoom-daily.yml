@@ -1,8 +1,9 @@
-# One Reel a day without a GPU (slow camera move over the locked master picture, the day's idea on screen, an original music pad).
+# Two Reels a day (11:00 and 19:00 IST) without a GPU (slow camera move over the locked master picture, the day's idea on screen, an original music pad).
 # It does nothing until a person has approved the sample once (identity/zoom_approved.json on main), and never posts twice in one day.
 name: zoom-daily
 on:
   schedule:
+    - cron: "30 5 * * *"
     - cron: "30 13 * * *"
   workflow_dispatch:
     inputs:
