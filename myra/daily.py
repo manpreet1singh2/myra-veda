@@ -185,10 +185,15 @@ def make(folder, attempt=0) -> dict:
 
 
 def _reel_file(src, dst):
-    """Instagram wants H.264, yuv420p, AAC. The generated clip has no sound, so a silent track is added; the trending track is laid over it by Instagram."""
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100", "-shortest",
+    """Instagram wants H.264, yuv420p, AAC. The generated clip has no sound, so an original, licence-free music pad (made by video.pad_audio) is added.
+    If Instagram's own trending track is attached afterwards, that is laid over it by Instagram's audio settings."""
+    import time
+    from . import video
+    pad = Path(str(dst) + ".pad.wav")
+    video.pad_audio(pad, 40, int(time.time()) % 100000)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-i", str(pad), "-map", "0:v:0", "-map", "1:a:0", "-shortest",
            "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(dst)]
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", str(dst)]
     subprocess.run(cmd, check=True)
 
 
