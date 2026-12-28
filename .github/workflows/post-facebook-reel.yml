@@ -1,0 +1,39 @@
+# One-off: send the introduction Reel (now with an original music pad) to the Facebook Page only. Instagram already has it. No GPU.
+# Started by hand; the person starting it must type POST, which is the go-ahead.
+name: post-facebook-reel
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type POST to publish the introduction Reel to the Facebook Page only"
+        required: true
+        default: "no"
+permissions:
+  contents: write
+concurrency: post-facebook-reel
+jobs:
+  fb:
+    if: inputs.confirm == 'POST'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Install ffmpeg
+        run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - name: Post the Reel to the Facebook Page
+        run: python -m myra.intro_fb
+      - name: Remember that it was posted
+        if: always()
+        run: |
+          if [ -f identity/intro_posted.json ]; then
+            git config user.name "myra-bot"; git config user.email "myra-bot@users.noreply.github.com"
+            git add identity/intro_posted.json && (git diff --cached --quiet || git commit -qm "intro reel: Facebook" && git push) || true
+          fi
