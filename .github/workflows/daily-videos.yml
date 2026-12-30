@@ -1,0 +1,55 @@
+# Daily: one fact reel, plus a tech jobs post and reel. Always builds them (download from the run's page).
+# Posts to Instagram only when the repo variable VIDEO_POST is YES.
+name: daily-videos
+on:
+  schedule:
+    - cron: "15 4 * * *"   # 09:45 India time
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily-videos
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: autopilot
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install -q -r ../requirements.txt -r requirements.txt
+      - name: Fact reel
+        run: python -m src.orchestrator --channel curiosity --dry-run && ls output/*/curiosity/*/final.mp4
+      - name: Tech jobs post and reel
+        if: always()
+        run: python tech_jobs.py
+      - name: Post to Instagram
+        if: ${{ !cancelled() && vars.VIDEO_POST == 'YES' }}
+        run: python post.py
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: videos
+          path: |
+            autopilot/output/**/final.mp4
+            autopilot/output/**/post.jpg
+            autopilot/output/**/*.txt
+          retention-days: 7
+      - name: Remember used topics
+        if: always()
+        run: |
+          git config user.name daily-videos && git config user.email daily-videos@users.noreply.github.com
+          git add -f output/history.json
+          git diff --cached --quiet || { git commit -qm "videos: topic history" && git push -q; }
