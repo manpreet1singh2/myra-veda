@@ -13,7 +13,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-from . import daily, db, facebook, identity, instagram, settings, video
+from . import daily, db, facebook, identity, instagram, looks, settings, video
 
 APPROVAL = "identity/zoom_approved.json"
 SECONDS = 12
@@ -31,8 +31,11 @@ def build(dst, hook, day, seconds=SECONDS) -> Path:
     dst = Path(dst)
     dst.parent.mkdir(parents=True, exist_ok=True)
     f = seconds * 30
-    move = _moves(f)[day % 4]
+    style = looks.video_style(day) # the owner's saved video look (fashion/pinterest_looks.yaml); no change when none is saved
+    move = _moves(f)[day % 4 if style["move"] is None else style["move"]]
     vf = f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,{move}:d={f}:s=1080x1920:fps=30"
+    if style["grade"]:
+        vf += "," + style["grade"]
     text = "\n".join(textwrap.wrap(" ".join(str(hook).split()), 22)[:3])
     if text and Path(FONT).exists():
         hook_file = dst.with_suffix(".hook.txt")
