@@ -110,7 +110,7 @@ def assemble(cfg: dict, clips: list, voice: Path, captions: Optional[Path],
     if captions and captions.exists():
         font_dir = (ROOT / "assets" / "fonts").as_posix()
         ass = captions.as_posix().replace(":", r"\:")
-        vf_filters.append(f"subtitles='{ass}':fontsdir='{font_dir}'")
+        vf_filters.append(f"ass='{ass}':fontsdir='{font_dir}':shaping=complex")
     if vcfg.get("add_progress_bar"):
         bar = vcfg.get("progress_bar_color", "0x06D6A0")  # accent, not plain white
         vf_filters.append(
