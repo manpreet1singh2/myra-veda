@@ -1,9 +1,10 @@
-# Daily: one fact reel, plus a tech jobs post and reel. Always builds them (download from the run's page).
-# Posts to Instagram only when the repo variable VIDEO_POST is YES.
+# Two Hindi fact reels a day (morning and evening), plus a tech jobs post and reel in the morning.
+# Posts to Instagram by itself. To stop posting, set the repo variable VIDEO_POST to NO.
 name: daily-videos
 on:
   schedule:
-    - cron: "15 4 * * *"   # 09:45 India time
+    - cron: "30 3 * * *"    # 09:00 India time
+    - cron: "30 13 * * *"   # 19:00 India time
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,15 +24,15 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core
       - run: pip install -q -r ../requirements.txt -r requirements.txt
       - name: Fact reel
         run: python -m src.orchestrator --channel curiosity --dry-run && ls output/*/curiosity/*/final.mp4
       - name: Tech jobs post and reel
-        if: always()
+        if: ${{ !cancelled() && github.event.schedule != '30 13 * * *' }}
         run: python tech_jobs.py
       - name: Post to Instagram
-        if: ${{ !cancelled() && vars.VIDEO_POST == 'YES' }}
+        if: ${{ !cancelled() && vars.VIDEO_POST != 'NO' }}
         run: python post.py
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -52,4 +53,4 @@ jobs:
         run: |
           git config user.name daily-videos && git config user.email daily-videos@users.noreply.github.com
           git add -f output/history.json
-          git diff --cached --quiet || { git commit -qm "videos: topic history" && git push -q; }
+          git diff --cached --quiet || { git commit -qm "videos: topic history" && git pull -q --rebase --autostash && git push -q; }

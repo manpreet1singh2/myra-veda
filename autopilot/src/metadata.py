@@ -18,6 +18,9 @@ def build_metadata(cfg: dict, script: dict, idea: Optional[dict] = None) -> dict
         title_variants=cfg["metadata"]["title_variants"],
         hashtags_per_post=cfg["metadata"]["hashtags_per_post"],
     )
+    if ch.get("language") == "hi":
+        prompt += ("\n\nLANGUAGE: write titles, description and pinned_comment in Hindi (Devanagari). The description ends by asking to share and follow. "
+                   "Exactly 5 hashtags that people really search, specific to this topic, mixing Hindi-audience and English tags such as #hindifacts and #amazingfacts.")
     meta = extract_json(complete(prompt, cfg, max_tokens=800))
 
     # Append compliance lines to the description.
@@ -26,7 +29,7 @@ def build_metadata(cfg: dict, script: dict, idea: Optional[dict] = None) -> dict
     if dkey:
         extra.append(cfg["compliance"]["disclaimers"].get(dkey, ""))
     if cfg["compliance"].get("ai_disclosure"):
-        extra.append("Created with AI assistance.")
+        extra.append("AI की मदद से बनाया गया।" if ch.get("language") == "hi" else "Created with AI assistance.")
     if extra:
         meta["description"] = meta.get("description", "") + "\n\n" + " ".join(filter(None, extra))
 

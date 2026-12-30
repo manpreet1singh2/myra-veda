@@ -15,7 +15,7 @@ def main():
     jobs = []
     for meta in day.glob("curiosity/*/metadata.json"):
         m = json.loads(meta.read_text(encoding="utf-8"))["metadata"]
-        caption = f'{m.get("description", m.get("title", ""))}\n\nAI-generated voiceover.\n\n{" ".join(m.get("hashtags", []))}'
+        caption = f'{m.get("description", m.get("title", ""))}\n\nAI आवाज़।\n\n{" ".join(m.get("hashtags", []))}'
         jobs.append(("fact reel", hourly.post_reel, meta.parent / "final.mp4", caption))
     tech = day / "tech_jobs"
     if (tech / "final.mp4").exists():

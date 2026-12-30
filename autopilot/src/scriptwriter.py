@@ -12,7 +12,7 @@ from .utils import extract_json, log
 def fact_check(cfg: dict, script: dict) -> dict:
     """Second pass: correct exaggerated or false claims before anything is voiced."""
     prompt = ("You are a strict science fact-checker. Correct every false, exaggerated or unproven claim in this video script JSON. "
-              "State animal-study findings as such. Keep the same keys, structure and length. Make each visual_cue a short, literal stock-footage "
+              "State animal-study findings as such. Keep the same keys, structure, length and language (visual_cue stays English). Make each visual_cue a short, literal stock-footage "
               "search for what is being said. Reply with the JSON only.\n\n" + json.dumps(script, ensure_ascii=False))
     fixed = extract_json(complete(prompt, dict(cfg, llm=dict(cfg["llm"], temperature=0)), max_tokens=2000))
     if not fixed.get("full_script") or not fixed.get("beats"):
@@ -46,6 +46,9 @@ def write_script(cfg: dict, idea: dict) -> dict:
         disclaimer_line=disclaimer_line,
     )
 
+    if ch.get("language") == "hi":
+        prompt += ("\n\nLANGUAGE (overrides the length rule above): write hook, beats text, closer, full_script and on_screen_title in natural, "
+                   "simple spoken Hindi (Devanagari). Keep every visual_cue in English. 50-65 words in total, never more. The closer asks to share with a friend and follow.")
     script = extract_json(complete(prompt, cfg, max_tokens=1500))
     if not script.get("full_script"):
         raise RuntimeError("Scriptwriter returned no full_script.")

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from pathlib import Path
 
 from .config import env
@@ -54,7 +55,15 @@ def _edge_tts(cfg: dict, text: str, out: Path) -> None:
     pitch = cfg["tts"].get("edge_pitch", "+0Hz")  # e.g. "+2Hz" for warmth
 
     async def _run():
-        await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out))
+        words = []
+        with open(out, "wb") as f:
+            async for c in edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary").stream():
+                if c["type"] == "audio":
+                    f.write(c["data"])
+                elif c["type"] == "WordBoundary":
+                    start = c["offset"] / 1e7 / cfg["tts"].get("speed", 1.0)
+                    words.append([c["text"], start, start + c["duration"] / 1e7 / cfg["tts"].get("speed", 1.0)])
+        out.with_name("words.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
 
     asyncio.run(_run())
 

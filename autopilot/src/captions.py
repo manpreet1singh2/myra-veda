@@ -6,6 +6,8 @@ then animate the active word with a scale "pop" + color highlight for that pro, 
 """
 from __future__ import annotations
 
+import json
+
 import re
 from pathlib import Path
 from typing import Optional
@@ -32,19 +34,16 @@ def build_captions(cfg: dict, voice_path: Path, out_dir: Path,
                    hook_title: str = "") -> Optional[Path]:
     if not cfg["captions"].get("enabled", True):
         return None
-    from faster_whisper import WhisperModel
-
     style = cfg["captions"]["style"]
-    model = WhisperModel(cfg["captions"].get("model", "base"), compute_type="int8")
-    segments, _ = model.transcribe(str(voice_path), word_timestamps=True)
+    timed = voice_path.with_name("words.json")
+    if timed.exists():  # the voice engine's own timings: the exact text, in any language
+        words = [tuple(w) for w in json.loads(timed.read_text(encoding="utf-8"))]
+    else:
+        from faster_whisper import WhisperModel
 
-    # Flatten to words with timings.
-    words = []
-    for seg in segments:
-        for w in (seg.words or []):
-            token = w.word.strip()
-            if token:
-                words.append((token, w.start, w.end))
+        model = WhisperModel(cfg["captions"].get("model", "base"), compute_type="int8")
+        segments, _ = model.transcribe(str(voice_path), word_timestamps=True)
+        words = [(w.word.strip(), w.start, w.end) for seg in segments for w in (seg.words or []) if w.word.strip()]
     if not words:
         log("captions: no words detected; skipping", "warn")
         return None

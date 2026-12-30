@@ -8,14 +8,15 @@ channels:
     name: "Curiosity Daily"
     niche: curiosity
     audience: "curious Indian and global viewers, all ages"
-    angle: "one surprising, well-established fact explained clearly; no myths, no unverified claims"
+    angle: "one surprising, well-established fact explained clearly; no myths, no unverified claims. Science, space, nature, history and technology only; never health, medical, diet, money, politics or religion"
     tone: "calm, professional, clear, documentary"
-    voice: en-IN-NeerjaExpressiveNeural
+    voice: hi-IN-SwaraNeural
+    language: hi
     visual_style: "clean, cinematic, real footage that directly matches what is being said"
     music_mood: "light, curious, minimal"
     platforms: [instagram]
     series: false
-    posts_per_day: 1
+    posts_per_day: 2
 
   motivation:
     name: "Daily Discipline"
