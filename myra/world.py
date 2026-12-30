@@ -147,7 +147,14 @@ def band(d: dict, day: D) -> str:
     return d["bands"][((day.month % 12) // 3)]
 
 
-def outfits(): return {o["id"]: o for o in settings.load("fashion/wardrobe.yaml")["outfits"]}
+def outfits():
+    base = {o["id"]: o for o in settings.load("fashion/wardrobe.yaml")["outfits"]}
+    try: # extra looks the owner saved on Pinterest (text only), see myra/looks.py
+        from . import looks
+        base.update({o["id"]: o for o in looks.outfits()})
+    except Exception:
+        pass
+    return base
 
 
 # ---- itinerary -------------------------------------------------------------------------------
