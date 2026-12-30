@@ -215,6 +215,25 @@ def outfits():
 def video_looks():
     return [v["look"] for v in _stored()["video_looks"] if v.get("look")]
 
+MOVES = {"slow push-in": 0, "close-up": 0, "slow tilt": 0, "wide shot": 1, "slow pan": 2, "tracking shot": 2, "walking shot": 2, "orbit": 3, "handheld": 3}
+GRADES = {"warm tones": "colorbalance=rs=0.06:bs=-0.06", "muted tones": "eq=saturation=0.85", "pastel tones": "eq=saturation=0.8:brightness=0.03",
+          "high contrast": "eq=contrast=1.12", "soft contrast": "eq=contrast=0.95", "film grain": "noise=alls=8:allf=t", "cinematic": "eq=contrast=1.08:saturation=0.92",
+          "vintage": "colorbalance=rs=0.05:bs=-0.05,eq=saturation=0.85", "moody": "eq=brightness=-0.04:contrast=1.08", "clean and bright": "eq=brightness=0.03:saturation=1.05"}
+
+def video_style(day):
+    """For zoomreel: today's saved video look as {"move": 0-3 or None, "grade": an ffmpeg filter or ""}. Any problem or nothing saved gives no change at all."""
+    try:
+        every = video_looks()
+        if not every or os.environ.get("LOOKS_STYLE") == "NO":
+            return {"move": None, "grade": ""}
+        look = every[day % len(every)]
+        move = next((m for k, m in MOVES.items() if k in look), None)
+        if move == 2 and day % 2:
+            move = 3
+        return {"move": move, "grade": ",".join(GRADES[k] for k in GRADES if k in look)}
+    except Exception:
+        return {"move": None, "grade": ""}
+
 def main(argv=None):
     a = (argv if argv is not None else sys.argv[1:]) or ["show"]
     if a[0] == "sync":
