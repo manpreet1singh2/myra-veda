@@ -8,12 +8,11 @@ from __future__ import annotations
 
 import json
 import re
-
-import re
 from pathlib import Path
 from typing import Optional
 
-from .utils import log
+from .llm import complete
+from .utils import extract_json, log
 
 # Strip markdown / stray formatting an LLM might leave in on-screen text.
 _MD = re.compile(r"[*_`#~]+")

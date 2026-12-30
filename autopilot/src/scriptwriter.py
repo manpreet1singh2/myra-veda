@@ -47,8 +47,8 @@ def write_script(cfg: dict, idea: dict) -> dict:
     )
 
     if ch.get("language") == "hi":
-        prompt += ("\n\nLANGUAGE (overrides the length rule above): write hook, beats text, closer, full_script and on_screen_title in natural, "
-                   "simple spoken Hindi (Devanagari). Keep every visual_cue in English. 50-65 words in total, never more. The closer asks to share with a friend and follow.")
+        prompt += ("\n\nLANGUAGE (overrides the length rule above): write hook, beats text, closer and full_script in natural, "
+                   "simple spoken Hindi (Devanagari). Keep on_screen_title and every visual_cue in English. 50-65 words in total, never more. The closer asks to share with a friend and follow.")
     script = extract_json(complete(prompt, cfg, max_tokens=1500))
     if not script.get("full_script"):
         raise RuntimeError("Scriptwriter returned no full_script.")

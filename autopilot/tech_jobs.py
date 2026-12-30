@@ -27,7 +27,7 @@ def jobs(n=4):
     for j in sorted(r.json().get("jobs", []), key=lambda j: not OPEN_TO_INDIA.search(j.get("jobGeo", ""))):  # open to India first
         title, company = html.unescape(j.get("jobTitle", "")), html.unescape(j.get("companyName", ""))
         geo = html.unescape(j.get("jobGeo", ""))
-        if TECH.search(title) and company not in companies:
+        if TECH.search(title) and not re.search(r"based only", title, re.I) and company not in companies:
             companies.add(company)
             out.append({"title": title, "company": company, "geo": geo, "url": j["url"]})
         if len(out) == n:

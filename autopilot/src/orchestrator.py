@@ -13,7 +13,7 @@ import traceback
 
 from . import analytics
 from .assemble import assemble
-from .captions import build_captions
+from .captions import build_captions, english_words
 from .config import all_channel_keys, channel_config
 from .ideation import generate_idea
 from .metadata import build_metadata
@@ -38,6 +38,8 @@ def make_one(cfg: dict) -> dict:
     (out / "script.txt").write_text(script["full_script"], encoding="utf-8")
     voice = synthesize(cfg, script["full_script"], out)         # 3
     dur = ffprobe_duration(voice)
+    if ch.get("language") == "hi":
+        english_words(cfg, voice)
     clips = gather_visuals(cfg, script, out, dur)               # 4
     captions = build_captions(cfg, voice, out,                  # 5
                               hook_title=script.get("on_screen_title", ""))
