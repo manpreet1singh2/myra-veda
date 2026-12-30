@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from myra import facebook, guard, instagram, settings  # noqa: E402
+from myra import db, facebook, guard, instagram, settings  # noqa: E402
 
 HASHTAGS = "#ViralReels #Trending #Chandigarh #ChandigarhReels #DatingTips"  # Instagram allows five
 STATE = HERE / "posted.json"
@@ -43,6 +43,7 @@ def video(day):
 
 
 def main():
+    db.init()
     episodes = json.loads((HERE / "episodes.json").read_text(encoding="utf-8"))["episodes"]
     log = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else []
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
