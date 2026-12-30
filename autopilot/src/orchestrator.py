@@ -30,13 +30,19 @@ def make_one(cfg: dict) -> dict:
     banner(f"🎬 {ch['name']} ({ch['key']}) — building 1 video")
 
     idea = generate_idea(cfg)                                    # 1
-    script = write_script(cfg, idea)                             # 2
-    script = fact_check(cfg, script)
-    slug = slugify(idea["title"])
-    out = run_dir(cfg["output_dir"], ch["key"], slug)
+    for attempt in range(3):  # a reel that runs long is rewritten, never posted
+        script = write_script(cfg, idea)                             # 2
+        script = fact_check(cfg, script)
+        slug = slugify(idea["title"])
+        out = run_dir(cfg["output_dir"], ch["key"], slug)
 
-    (out / "script.txt").write_text(script["full_script"], encoding="utf-8")
-    voice = synthesize(cfg, script["full_script"], out)         # 3
+        (out / "script.txt").write_text(script["full_script"], encoding="utf-8")
+        voice = synthesize(cfg, script["full_script"], out)         # 3
+        if ffprobe_duration(voice) <= cfg["video"].get("max_seconds", 45):
+            break
+        log("script ran too long; writing it again", "warn")
+    else:
+        raise RuntimeError("Every script ran too long; nothing was made.")
     dur = ffprobe_duration(voice)
     if ch.get("language") == "hi":
         english_words(cfg, voice)

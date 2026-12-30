@@ -31,6 +31,9 @@ def generate_idea(cfg: dict) -> dict:
         creator_notes=notes or "(none provided)",
         n=6,
     )
+    if ch.get("language") == "hi":
+        prompt += ("\n\nHARD RULE: ideas only about space, nature, animals, history, geography or technology. Never anything about health, the body, "
+                   "food, medicine, safety warnings, money, politics or religion.")
     data = extract_json(complete(prompt, cfg, max_tokens=1200))
     ideas = data.get("ideas", [])
     if not ideas:
