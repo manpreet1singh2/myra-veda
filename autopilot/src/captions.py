@@ -7,6 +7,7 @@ then animate the active word with a scale "pop" + color highlight for that pro, 
 from __future__ import annotations
 
 import json
+import re
 
 import re
 from pathlib import Path
@@ -28,6 +29,31 @@ def _ts(seconds: float) -> str:
     m, cs = divmod(cs, 6000)
     s, cs = divmod(cs, 100)
     return f"{h:d}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def english_words(cfg: dict, voice_path: Path) -> None:
+    """Hindi voice, English captions: translate sentence by sentence and keep each sentence's own time span."""
+    timed = voice_path.with_name("words.json")
+    words = json.loads(timed.read_text(encoding="utf-8"))
+    text = voice_path.with_name("script.txt").read_text(encoding="utf-8")
+    hindi = [s.strip() for s in re.split(r"(?<=[।?!.])\s+", text) if s.strip()]
+    english = extract_json(complete("Translate each Hindi sentence into short, simple English. Reply only with JSON "
+                                    '{"english": [...]} with exactly one string per input sentence, same order.\n'
+                                    + json.dumps(hindi, ensure_ascii=False), cfg, max_tokens=1000)).get("english", [])
+    if len(english) != len(hindi):
+        raise RuntimeError("Caption translation did not match the script sentence for sentence.")
+    total, done, first, out = sum(len(s.split()) for s in hindi), 0, 0, []
+    for i, (h, e) in enumerate(zip(hindi, english)):
+        done += len(h.split())
+        last = len(words) if i == len(hindi) - 1 else max(first + 1, round(done * len(words) / total))
+        span = words[first:last]
+        first = last
+        if not span:
+            continue
+        start, parts = span[0][1], e.split()
+        step = (span[-1][2] - start) / max(1, len(parts))
+        out += [[w, start + n * step, start + (n + 1) * step] for n, w in enumerate(parts)]
+    timed.write_text(json.dumps(out), encoding="utf-8")
 
 
 def build_captions(cfg: dict, voice_path: Path, out_dir: Path,
