@@ -49,3 +49,13 @@ def test_pinterest_down_still_reads_text_file(tmp_path, monkeypatch):
         def call(self, *a, **k): raise RuntimeError("401")
     r = looks.sync(Down())
     assert r["outfits"] == 1 and r["video_looks"] == 1 and r["notes"]
+
+def test_video_style_is_safe_and_deterministic(tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, "ROOT", str(tmp_path))
+    assert looks.video_style(5) == {"move": None, "grade": ""}  # nothing saved: no change to the Reel
+    (tmp_path / "fashion").mkdir()
+    (tmp_path / "fashion" / "pinterest_looks.yaml").write_text("video_looks:\n- {id: a, look: 'golden hour, slow push-in, warm tones, film grain'}\n")
+    s = looks.video_style(7)
+    assert s["move"] == 0 and "colorbalance" in s["grade"] and "noise" in s["grade"]
+    monkeypatch.setenv("LOOKS_STYLE", "NO")
+    assert looks.video_style(7) == {"move": None, "grade": ""}
