@@ -5,7 +5,6 @@ import json
 import os
 import subprocess
 import sys
-import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -31,15 +30,9 @@ def page_token():
 
 
 def video(day):
-    """The ready-made file from the release if there is one, otherwise render it now."""
-    path = HERE / "videos" / f"day{day}.mp4"
-    path.parent.mkdir(exist_ok=True)
-    url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/dating-reels/day{day}.mp4"
-    try:
-        urllib.request.urlretrieve(url, path)
-    except OSError:
-        subprocess.run([sys.executable, "make_reels.py", "--day", str(day)], cwd=HERE, check=True)
-    return path
+    """Render fresh, so every post uses the latest character and graphics."""
+    subprocess.run([sys.executable, "make_reels.py", "--day", str(day)], cwd=HERE, check=True)
+    return HERE / "videos" / f"day{day}.mp4"
 
 
 def main():

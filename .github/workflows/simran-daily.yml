@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "47 12 * * *"   # 18:17 India time; GitHub often starts late
   workflow_dispatch:
+    inputs:
+      preview_day:
+        description: "Only render this episode and save it as an artifact; nothing is posted"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency: simran-daily
@@ -20,7 +25,16 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
       - run: pip install -q -r requirements.txt -r dating-reels/requirements.txt
+      - name: Render a preview
+        if: inputs.preview_day != ''
+        run: python dating-reels/make_reels.py --day "$DAY"
+        env:
+          DAY: ${{ inputs.preview_day }}
+      - uses: actions/upload-artifact@v4
+        if: inputs.preview_day != ''
+        with: {name: preview, path: dating-reels/videos/*.mp4}
       - name: Post today's reel
+        if: inputs.preview_day == ''
         run: python dating-reels/post.py
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

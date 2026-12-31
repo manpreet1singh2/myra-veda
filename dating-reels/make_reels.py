@@ -34,13 +34,13 @@ FPS, SR = 30, 48000
 FONT_B, FONT_S = str(HERE / "fonts/Poppins-Bold.ttf"), str(HERE / "fonts/Poppins-SemiBold.ttf")
 VOICE, RATE, PITCH = "hi-IN-SwaraNeural", "+8%", "+10Hz"
 CACHE = HERE / ".cache"
-CHAR_S, CHAR_X, CHAR_Y = 1.15, 540, 1260
+CHAR_S, CHAR_X, CHAR_Y = 1.34, 540, 1372
 LEAD, GAP, TAIL, MIN_LEN = .5, .22, 1.3, 15.2
 TITLE_END = 3.0
 FRAMINGS = {  # zoom, focus point in world, where the focus lands on screen
     "wide": (1.04, (540, 960), (540, 960)),
-    "medium": (1.5, (540, 930), (540, 830)),
-    "close": (2.4, (540, 760), (540, 800)),
+    "medium": (1.38, (540, 900), (540, 880)),
+    "close": (1.95, (540, 700), (540, 790)),
 }
 
 
@@ -55,25 +55,34 @@ FF = ffmpeg()
 
 
 # ------------------------------------------------------------------ voice
-def tts(text):
+def tts(text, rate=RATE, pitch=PITCH):
+    """Voice for one line: samples plus (start, end, word) timings in seconds."""
     CACHE.mkdir(exist_ok=True)
-    key = hashlib.sha1(f"{VOICE}|{RATE}|{PITCH}|{text}".encode()).hexdigest()[:16]
-    f = CACHE / f"{key}.mp3"
-    if not f.exists():
+    key = hashlib.sha1(f"{VOICE}|{rate}|{pitch}|{text}|w".encode()).hexdigest()[:16]
+    f, fw = CACHE / f"{key}.mp3", CACHE / f"{key}.json"
+    if not (f.exists() and fw.exists()):
         import edge_tts
 
         async def go():
-            data = b""
-            async for ch in edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH).stream():
+            data, words = b"", []
+            try:
+                com = edge_tts.Communicate(text, VOICE, rate=rate, pitch=pitch, boundary="WordBoundary")
+            except TypeError:   # older edge-tts always sends word boundaries
+                com = edge_tts.Communicate(text, VOICE, rate=rate, pitch=pitch)
+            async for ch in com.stream():
                 if ch["type"] == "audio":
                     data += ch["data"]
-            return data
+                elif ch["type"] == "WordBoundary":
+                    a = ch["offset"] / 1e7
+                    words.append((a, a + ch["duration"] / 1e7, ch["text"]))
+            return data, words
 
         for attempt in range(4):
             try:
-                data = asyncio.run(asyncio.wait_for(go(), 60))
+                data, words = asyncio.run(asyncio.wait_for(go(), 60))
                 if data:
                     f.write_bytes(data)
+                    fw.write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
                     break
             except Exception as e:
                 print("  tts retry", attempt, type(e).__name__, e)
@@ -82,10 +91,33 @@ def tts(text):
             sys.exit("edge-tts failed (needs internet)")
     r = subprocess.run([FF, "-v", "error", "-i", str(f), "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"], capture_output=True)
     a = np.frombuffer(r.stdout, np.float32).copy()
+    cut = 0
     loud = np.flatnonzero(np.abs(a) > .012)
     if len(loud):
-        a = a[max(0, loud[0] - int(.05 * SR)): loud[-1] + int(.09 * SR)]
-    return a
+        cut = max(0, loud[0] - int(.05 * SR))
+        a = a[cut: loud[-1] + int(.09 * SR)]
+    dur, off = len(a) / SR, cut / SR
+    words = [(max(0.0, x - off), min(dur, y - off), w) for x, y, w in json.loads(fw.read_text(encoding="utf-8"))]
+    return a, words or [(0.0, dur, text)]
+
+
+def visemes(word):
+    """Mouth shapes (open, wide, round) for one Devanagari word, in speaking order."""
+    out = []
+    for ch in word:
+        if ch in "पफबभम":
+            out.append((.0, 0, 0))
+        elif ch in "ाआअ":
+            out.append((1.0, .1, 0))
+        elif ch in "िीइईेैएऐ":
+            out.append((.5, 1.0, 0))
+        elif ch in "ुूउऊ":
+            out.append((.4, 0, 1.0))
+        elif ch in "ोौओऔॉ":
+            out.append((.8, 0, .9))
+        elif "क" <= ch <= "ह":
+            out.append((.45, .2, 0))
+    return out or [(.55, .2, 0)]
 
 
 def music(seconds, seed):
@@ -164,9 +196,11 @@ class Timeline:
         cta = ep["cta"]
         items = [dict(l) for l in ep["lines"]] + [dict(say=cta["say"], text=cta["text"], action="wink", framing="wide", cta=True)]
         t, self.segs, parts = LEAD, [], []
+        styles = {"laugh": ("+12%", "+22Hz"), "wink": ("+4%", "+16Hz"), "think": ("-2%", "+4Hz"),
+                  "shrug": ("+5%", "+6Hz"), "heart": ("+0%", "+12Hz"), "wave": ("+12%", "+18Hz")}
         for it in items:
-            a = tts(it["say"])
-            it.update(start=t, end=t + len(a) / SR, audio=a)
+            a, words = tts(it["say"], *styles.get(it["action"], (RATE, PITCH)))
+            it.update(start=t, end=t + len(a) / SR, audio=a, words=[(t + x, t + y, w) for x, y, w in words])
             self.segs.append(it)
             t = it["end"] + GAP
         self.cta_start = self.segs[-1]["start"] - .45
@@ -187,7 +221,18 @@ class Timeline:
             tgt = 0.0 if v < .012 else min(1.0, (v / ref) ** .8)
             cur = tgt if tgt > cur else cur + (tgt - cur) * .45
             m[i] = cur
-        self.mouth = m
+        # mouth shape from the letters being spoken, loudness still sets how far it opens
+        shape = np.zeros((self.frames, 3))
+        shape[:, 0] = .6
+        for it in self.segs:
+            for a0, a1, w in it["words"]:
+                v = visemes(w)
+                for f in range(int(a0 * FPS), min(self.frames, int(a1 * FPS) + 1)):
+                    shape[f] = v[min(len(v) - 1, int(max(0, f / FPS - a0) / max(.04, a1 - a0) * len(v)))]
+        for f in range(1, self.frames):
+            shape[f] = shape[f - 1] * .35 + shape[f] * .65
+        self.mouth = [(float(min(1.0, m[f] * (.3 + .9 * shape[f, 0]))), float(shape[f, 1]), float(shape[f, 2]))
+                      for f in range(self.frames)]
         # pose / camera / scroll curves per frame
         self.scroll, self.phase = np.zeros(self.frames), np.zeros(self.frames)
         self.walkamt = np.zeros(self.frames)
@@ -204,7 +249,7 @@ class Timeline:
     def walk_of(seg):
         if seg.get("cta"):
             return 0.0
-        return 0.0 if seg["action"] in ("laugh", "shrug", "think", "heart") else 1.0
+        return 1.0 if seg["action"] == "walk" else 0.0
 
     def at(self, t):
         idx = 0
@@ -223,7 +268,8 @@ class Timeline:
         if idx and k < 1:
             q = pose_for(prev["action"], t, phase)
             q["walk"] = self.walk_of(prev)
-            p = blend(q, p, ease(k))
+            kk = ease(k)
+            p = blend(q, p, kk + .16 * math.sin(math.pi * kk) * kk)   # slight overshoot, like a real gesture
         return p
 
     def camera(self, t):
@@ -246,7 +292,10 @@ class Timeline:
         ax, ay = lerp(b[2][0], a[2][0], e), lerp(b[2][1], a[2][1], e)
         z *= 1 + .025 * max(0, t - seg["start"]) / max(.5, seg["end"] - seg["start"])   # slow push-in on each line
         z *= 1 + .004 * math.sin(t * .9)
-        return z, fx + 5 * math.sin(t * .6), fy + 3 * math.sin(t * .8 + 1), ax, ay
+        # step her down while the title or the call-to-action card is on screen
+        card = max(1 - ease((t - TITLE_END) / .5), ease((t - self.cta_start) / .5))
+        z *= 1 + .1 * card
+        return z, fx + 5 * math.sin(t * .6), fy + 3 * math.sin(t * .8 + 1), ax, ay + 95 * card
 
 
 # ------------------------------------------------------------------ overlays
@@ -310,38 +359,81 @@ def chunk_text(text):
 
 
 def subtitle_cues(tl):
+    """(start, end, text, [time each word starts]) using the real speech timing."""
     cues = []
     for seg in tl.segs:
-        ch = chunk_text(seg["text"])
-        wts = [len(x) + 3 for x in ch]
-        t0, tot = seg["start"], sum(wts)
-        dur = seg["end"] - seg["start"]
-        acc = 0
-        for x, w in zip(ch, wts):
-            a, b = t0 + dur * acc / tot, t0 + dur * (acc + w) / tot
-            cues.append((a, b + .04, x))
-            acc += w
+        spoken = seg["words"]
+        lens = [max(1, len(w)) for _, _, w in spoken]
+        total = sum(lens)
+
+        def when(frac):
+            acc = 0
+            for (a, b, _), n in zip(spoken, lens):
+                if acc + n >= frac * total:
+                    return a + (b - a) * max(0.0, frac * total - acc) / n
+                acc += n
+            return spoken[-1][1]
+
+        chunks = chunk_text(seg["text"])
+        all_len = sum(len(w) for ch in chunks for w in ch.split())
+        done = 0
+        for ch in chunks:
+            times = []
+            for w in ch.split():
+                times.append(when(done / all_len + 1e-4))
+                done += len(w)
+            cues.append((times[0] - .04, when(done / all_len) + .12, ch, times))
+    for i in range(len(cues) - 1):
+        a, b, x, tt = cues[i]
+        cues[i] = (a, min(b, cues[i + 1][0]), x, tt)
     return cues
 
 
-def draw_subtitle(c, text, t0, t):
-    size = 64
-    ls = wrap(text, FONT_B, size, 800)
-    lh = 78
-    tw = max(text_w(l, FONT_B, size) for l in ls)
-    pw, ph = tw + 76, len(ls) * lh + 34
-    k = ease((t - t0) / .12)
-    cx, cy = 520, 1445
+def draw_subtitle(c, cue, t):
+    t0, _, text, times = cue
+    size = 70
+    ls = wrap(text, FONT_B, size, 820)
+    lh = 86
+    k = ease((t - t0) / .14)
+    cx, cy = 540, 1515
     c.save()
     c.translate(cx, cy)
-    c.scale(.9 + .1 * k, .9 + .1 * k)
+    c.scale(.86 + .14 * k, .86 + .14 * k)
     c.translate(-cx, -cy)
-    r = skia.RRect.MakeRectXY(rect(cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2), 34, 34)
-    c.drawRRect(r, fill(PLUM, 232))
-    c.drawRRect(r, line(PINK, 5, 255))
+    f = FONTS.get(FONT_B, size)
+    space = f.measureText(" ")
+    n = 0
     for i, l in enumerate(ls):
-        draw_text(c, l, cx, cy - ph / 2 + 17 + lh * (i + .78) - 4, FONT_B, size, CREAM, int(255 * k))
+        words = l.split()
+        x = cx - f.measureText(l) / 2
+        y = cy + (i - (len(ls) - 1) / 2) * lh + size * .34
+        for w in words:
+            ww = f.measureText(w)
+            active = times[n] <= t and (n + 1 >= len(times) or t < times[n + 1])
+            if active:
+                c.drawRRect(skia.RRect.MakeRectXY(rect(x - 12, y - size * .86, x + ww + 12, y + size * .3), 20, 20), fill(PINK))
+            else:
+                c.drawString(w, x, y, f, line(PLUM, 14))
+            c.drawString(w, x, y, f, fill(CREAM if active or times[n] > t else GOLD))
+            x += ww + space
+            n += 1
     c.restore()
+
+
+def draw_progress(c, t, total):
+    c.drawRect(rect(0, 0, W, 12), fill(PLUM, 150))
+    c.drawRect(rect(0, 0, W * min(1, t / total), 12), fill(GOLD))
+
+
+def draw_sparkles(c, t):
+    for i in range(16):
+        ph = (t * (.035 + (i % 5) * .008) + i * .137) % 1
+        x = (i * 263 + 40 * math.sin(t * .7 + i)) % W
+        y = H * (1 - ph)
+        r = 5 + (i % 4) * 4
+        p = fill("#FFE3A6", int(95 * math.sin(math.pi * ph)))
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * .6))
+        c.drawCircle(x, y, r, p)
 
 
 def pin_icon(c, x, y, s, color):
@@ -499,25 +591,31 @@ def render_frame(c, f, tl, scene, sim, cues):
     c.scale(z, z)
     c.translate(-fx, -fy)
     scroll = tl.scroll[f]
-    scene.draw(c, t, scroll)
+    blur = max(0.0, (z - 1.06) * 5.5)
+    if blur > .3:
+        c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(blur, blur, skia.TileMode.kClamp)))
+        scene.draw(c, t, scroll)
+        c.restore()
+    else:
+        scene.draw(c, t, scroll)
     pose = tl.pose(t, tl.phase[f])
     c.save()
     c.translate(CHAR_X, CHAR_Y)
     c.scale(CHAR_S, CHAR_S)
-    sim.draw(c, t, pose, float(tl.mouth[f]), tl.phase[f])
+    sim.draw(c, t, pose, tl.mouth[f], tl.phase[f])
     c.restore()
     scene.front(c, t, scroll)
     c.restore()
     vignette(c)
+    draw_sparkles(c, t)
+    draw_progress(c, t, tl.total)
     draw_badges(c, ep, scene.name + ", Chandigarh", t)
     draw_title(c, ep["title"], t)
     cue = next((q for q in cues if q[0] <= t < q[1]), None)
-    if cue and t >= .25:
-        draw_subtitle(c, cue[2], cue[0], t)
     if t >= tl.cta_start:
         draw_cta(c, t - tl.cta_start, t, None)
-        if cue and t >= tl.cta_start + .3:
-            pass
+    if cue and t >= .25:
+        draw_subtitle(c, cue, t)
 
 
 def build_audio(tl, path, seed):
@@ -530,6 +628,11 @@ def build_audio(tl, path, seed):
     w = whoosh()
     i = int(tl.cta_start * SR)
     mix_[i:i + len(w)] += w[: n - i] * .12
+    x = np.arange(int(.12 * SR)) / SR
+    pop = (np.sin(2 * np.pi * (380 * x + 2600 * x * x)) * np.exp(-x * 34)).astype(np.float32)
+    for s in tl.segs[1:]:
+        j = max(0, int((s["start"] - .08) * SR))
+        mix_[j:j + len(pop)] += pop[: n - j] * .09
     sf.write(path, np.clip(mix_, -.98, .98), SR)
 
 

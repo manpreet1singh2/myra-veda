@@ -47,12 +47,28 @@ def oval(c, cx, cy, rx, ry, p):
     c.drawOval(rect(cx - rx, cy - ry, cx + rx, cy + ry), p)
 
 
+def taper(c, x0, y0, x1, y1, r0, r1, h):
+    """A limb piece: thicker at one end, round at both."""
+    d = math.hypot(x1 - x0, y1 - y0) or 1
+    nx, ny = -(y1 - y0) / d, (x1 - x0) / d
+    p = skia.Path()
+    p.moveTo(x0 + nx * r0, y0 + ny * r0)
+    p.lineTo(x1 + nx * r1, y1 + ny * r1)
+    p.lineTo(x1 - nx * r1, y1 - ny * r1)
+    p.lineTo(x0 - nx * r0, y0 - ny * r0)
+    p.close()
+    paint = fill(h)
+    c.drawPath(p, paint)
+    c.drawCircle(x0, y0, r0, paint)
+    c.drawCircle(x1, y1, r1, paint)
+
+
 def seg(c, x0, y0, x1, y1, w, h):
     c.drawLine(x0, y0, x1, y1, line(h, w))
 
 
 # ---------------------------------------------------------------- pose library
-BASE = dict(walk=0, lean=0, tilt=0, nod=0, sh=0, brow=0, smile=.55, eyeX=0, eyeY=0, close=0, wink=0, heart=0,
+BASE = dict(turn=0, walk=0, lean=0, tilt=0, nod=0, sh=0, brow=0, smile=.55, eyeX=0, eyeY=0, close=0, wink=0, heart=0,
             mmin=0, bounce=0, think=0,
             Ru=12, Rf=6, Ro=.4, Rp=0, Lu=12, Lf=6, Lo=.4, Lp=0, Rl=108, Ll=108)
 
@@ -61,29 +77,37 @@ def pose_for(action, t, phase):
     p = dict(BASE)
     s = math.sin
     p["lean"] = 3 * s(t * 1.3)
+    p["turn"] = .22 * s(t * .9) + .1 * s(t * 2.3)
     if action == "walk":
         p.update(walk=1, smile=.8, nod=-1.5, tilt=2 * s(phase),
                  Ru=12 + 20 * s(phase), Rf=14 + 30 * s(phase), Lu=12 - 20 * s(phase), Lf=14 - 30 * s(phase), Ro=.3, Lo=.3)
     elif action == "wave":
-        p.update(smile=1, brow=.5, tilt=4, Ru=128, Rf=172 + 22 * s(t * 9), Ro=1, Lu=40, Lf=-36, Lo=.5)
+        p.update(smile=1, brow=.5, tilt=4, Ru=112, Rf=170 + 24 * s(t * 9), Ro=1, Lu=40, Lf=-36, Lo=.5)
     elif action == "point":
-        p.update(smile=.9, brow=.3, tilt=-4, Ru=105, Rf=150, Rp=1, Ro=0, Lu=38, Lf=-34, Lo=.4, eyeX=.5)
+        p.update(smile=.9, brow=.35, tilt=-4, Ru=82, Rf=152 + 6 * s(t * 5), Rp=1, Ro=0, Lu=38, Lf=-34, Lo=.4, turn=.3)
     elif action == "laugh":
         p.update(smile=1.3, brow=.7, close=1, tilt=-5 + 2 * s(t * 11), nod=-3, mmin=.75, bounce=1,
-                 Ru=30, Rf=-52, Lu=30, Lf=-52, Ro=.7, Lo=.7, sh=-4)
+                 Ru=26, Rf=-128, Lu=30, Lf=-52, Ro=.7, Lo=.7, sh=-4)
     elif action == "talk":
-        p.update(smile=.8, brow=.2, tilt=3 * s(t * 1.7), nod=2 * s(t * 3.1),
-                 Ru=48 + 14 * s(t * 3), Rf=88 + 26 * s(t * 3 + 1), Ro=1,
-                 Lu=26 + 8 * s(t * 2.4 + 2), Lf=44 + 18 * s(t * 2.4 + 3), Lo=.8)
+        # three hand gestures, cross-faded so she never repeats one pose for long
+        gest = ((48, 118, 1, 0, 30, -38, .5),   # explaining with the right hand
+                (42, 96, 1, 0, 42, 96, 1),      # both hands open
+                (30, -130, .8, 0, 26, 40, .7))  # hand on the heart
+        x = (t / 1.9) % 3
+        i, k = int(x), ease((x % 1 - .7) / .3)
+        a, b = gest[i], gest[(i + 1) % 3]
+        g = [lerp(m, n, k) for m, n in zip(a, b)]
+        p.update(smile=.85, brow=.25 + .25 * max(0, s(t * 4)), tilt=4 * s(t * 1.7), nod=2.5 * s(t * 3.1),
+                 Ru=g[0] + 5 * s(t * 4), Rf=g[1] + 9 * s(t * 4.6), Ro=g[2], Lu=g[4], Lf=g[5] + 7 * s(t * 3.7), Lo=g[6])
     elif action == "shrug":
-        p.update(smile=.35, brow=1, tilt=6, sh=-16, Ru=52, Rf=96, Ro=1, Lu=52, Lf=96, Lo=1, eyeY=-.2)
+        p.update(smile=.35, brow=1, tilt=8, sh=-16, Ru=46, Rf=104, Ro=1, Lu=46, Lf=104, Lo=1, eyeY=-.3)
     elif action == "heart":
-        p.update(smile=1.1, brow=.4, tilt=5, heart=1, Ru=20, Rf=-136, Lu=20, Lf=-136, Ro=.5, Lo=.5, close=.15)
+        p.update(smile=1.1, brow=.4, tilt=6, heart=1, Ru=20, Rf=-136, Lu=20, Lf=-136, Ro=.5, Lo=.5, close=.15)
     elif action == "think":
-        p.update(smile=.25, brow=.7, tilt=-7, eyeX=-.6, eyeY=-.6, think=1,
-                 Ru=75, Rl=50, Rf=-112, Ro=.2, Lu=38, Lf=-34, Lo=.4)
+        p.update(smile=.25, brow=.7, tilt=-8, eyeX=-.6, eyeY=-.7, think=1, turn=-.4,
+                 Ru=34, Rf=-150, Rp=1, Ro=0, Lu=38, Lf=-34, Lo=.4)
     elif action == "wink":
-        p.update(smile=1.1, brow=.3, tilt=7, wink=1, Ru=112, Rf=158, Rp=1, Ro=0, Lu=38, Lf=-34, Lo=.4)
+        p.update(smile=1.15, brow=.3, tilt=8, wink=1, Ru=78, Rf=158, Rp=1, Ro=0, Lu=38, Lf=-34, Lo=.4)
     return p
 
 
@@ -115,26 +139,33 @@ class Simran:
         hx, hy = side * 24, -236
         ph = phase + (0 if side < 0 else math.pi)
         lift = max(0.0, math.sin(ph)) * 46 * walk
-        spread = 26 + 4 * math.cos(ph) * walk
+        spread = 24 + 4 * math.cos(ph) * walk
         fx, fy = side * spread, -24 - lift
         kx, ky = ik(hx, hy, fx, fy, 106.5, 106.5, side)
         kx = lerp((hx + fx) / 2, kx, .35)  # seen from the front, a knee bends towards us more than sideways
-        c.drawLine(hx, hy, kx, ky, line(JEANS, 50))
-        c.drawLine(kx, ky, fx, fy, line(JEANS, 40))
-        c.drawLine(hx + side * 8, hy + 14, kx + side * 8, ky, line(JEANS_D, 8, 110))
-        c.drawLine(fx - 12, fy - 2, fx + 12, fy - 2, line(JEANS_D, 8, 255, skia.Paint.kButt_Cap))
+        taper(c, hx, hy, kx, ky, 27, 19, JEANS)
+        taper(c, kx, ky, fx, fy, 19, 13, JEANS)
+        c.drawLine(hx + side * 6, hy + 14, fx + side * 3, fy - 8, line(JEANS_D, 5, 130))
+        c.drawLine(fx - 11, fy - 3, fx + 11, fy - 3, line(GOLD, 5))
         return fx, fy, math.cos(ph) * walk
 
     def shoe(self, c, side, fx, fy, depth):
+        """Punjabi jutti with a curled toe and embroidery."""
         c.save()
-        c.translate(fx + side * 5, fy + 14)
+        c.translate(fx + side * 4, fy + 14)
         s = 1 + .1 * depth
-        c.scale(s, s)
-        c.rotate(side * 9)
-        c.drawRRect(skia.RRect.MakeRectXY(rect(-26, -13, 26, 14), 13, 13), fill(CREAM))
-        c.drawRRect(skia.RRect.MakeRectXY(rect(-27, 6, 27, 15), 6, 6), fill(TEAL))
-        c.drawRRect(skia.RRect.MakeRectXY(rect(-14, -12, 14, -2), 5, 5), fill(PINK))
-        c.drawCircle(0, -7, 2.2, fill(CREAM))
+        c.scale(s * side, s)
+        j = skia.Path()
+        j.moveTo(-16, -11)
+        j.cubicTo(-22, 2, -18, 14, 2, 14)
+        j.cubicTo(20, 15, 34, 10, 36, -6)
+        j.cubicTo(28, 0, 22, -4, 14, -9)
+        j.cubicTo(4, -1, -8, -2, -16, -11)
+        j.close()
+        c.drawPath(j, fill(GOLD))
+        c.drawPath(j, line("#B86E00", 2.4))
+        for k, colr in enumerate((PINK, TEAL, PINK)):
+            c.drawCircle(-6 + k * 10, 6, 3.2, fill(colr))
         c.restore()
 
     def hand(self, c, op, pt, mirror):
@@ -162,29 +193,25 @@ class Simran:
         c.drawLine(-9, 14, 9, 14, line(SKIN_D, 1.6, 90))
 
     def arm(self, c, side, u, f, op, pt, sh, l1=108):
-        sx, sy = side * 60, -396 + sh
+        sx, sy = side * 58, -394 + sh
         l2 = 98
         ux, uy = side * math.sin(math.radians(u)), math.cos(math.radians(u))
         ex, ey = sx + ux * l1, sy + uy * l1
         fxs, fys = side * math.sin(math.radians(f)), math.cos(math.radians(f))
         wx, wy = ex + fxs * l2, ey + fys * l2
-        c.drawLine(ex, ey, wx, wy, line(SKIN, 25))
-        # 3/4 sleeve
-        k = .34
-        c.drawLine(ex, ey, ex + fxs * l2 * k, ey + fys * l2 * k, line(PINK, 34))
-        px, py = ex + fxs * l2 * k, ey + fys * l2 * k
+        taper(c, ex, ey, wx, wy, 14, 9.5, SKIN)
+        px, py = ex + fxs * l2 * .34, ey + fys * l2 * .34
         nx, ny = -fys, fxs
-        c.drawLine(px - nx * 17, py - ny * 17, px + nx * 17, py + ny * 17, line(GOLD, 5, 255, skia.Paint.kButt_Cap))
-        c.drawLine(sx, sy, ex, ey, line(PINK, 38))
-        c.drawCircle(ex, ey, 17, fill(PINK))
-        c.drawCircle(sx, sy, 20, fill(PINK))
-        # bangles
-        for d in (0, 9):
-            bx, by = wx - fxs * (8 + d), wy - fys * (8 + d)
-            c.drawLine(bx - nx * 13, by - ny * 13, bx + nx * 13, by + ny * 13, line(GOLD if d == 0 else PINK, 5, 255, skia.Paint.kButt_Cap))
+        taper(c, sx, sy, ex, ey, 22, 17, PINK)
+        taper(c, ex, ey, px, py, 17, 15, PINK)
+        c.drawLine(px - nx * 15, py - ny * 15, px + nx * 15, py + ny * 15, line(GOLD, 6))
+        for k, colr in enumerate((GOLD, TEAL, GOLD)):   # bangles
+            bx, by = wx - fxs * (7 + k * 7), wy - fys * (7 + k * 7)
+            c.drawLine(bx - nx * 11, by - ny * 11, bx + nx * 11, by + ny * 11, line(colr, 4.5))
         c.save()
         c.translate(wx, wy)
         c.rotate(-math.degrees(math.atan2(fxs, fys)))
+        c.scale(1.08, 1.08)
         self.hand(c, op, pt, side)
         c.restore()
         return wx, wy
@@ -299,65 +326,77 @@ class Simran:
         o = openness * (1 - wink)
         if happy > .55 or wink > .6:
             p = skia.Path()
-            p.moveTo(x - 17, -512)
-            p.quadTo(x, -532, x + 17, -512)
-            c.drawPath(p, line(INK, 5.5))
-            c.drawLine(x + side * 17, -512, x + side * 23, -519, line(INK, 4))
+            p.moveTo(x - 20, -510)
+            p.quadTo(x, -536, x + 20, -510)
+            c.drawPath(p, line(INK, 6))
+            c.drawLine(x + side * 19, -512, x + side * 28, -518, line(INK, 4.5))
             return
-        ry = 16 * max(o, .02)
+        ry = 20 * max(o, .02)
         if o < .12:
             p = skia.Path()
-            p.moveTo(x - 17, -514)
-            p.quadTo(x, -506, x + 17, -514)
-            c.drawPath(p, line(INK, 5))
+            p.moveTo(x - 20, -513)
+            p.quadTo(x, -503, x + 20, -513)
+            c.drawPath(p, line(INK, 5.5))
             return
         c.save()
         clip = skia.Path()
-        clip.addOval(rect(x - 19, -514 - ry, x + 19, -514 + ry))
+        clip.addOval(rect(x - 21, -514 - ry, x + 21, -514 + ry))
         c.clipPath(clip, doAntiAlias=True)
         c.drawPaint(fill("#FFFFFF"))
-        ix, iy = x + gx * 6, -514 + gy * 4
-        c.drawCircle(ix, iy, 13.5, fill("#4A2418"))
-        c.drawCircle(ix, iy, 7, fill("#150A0C"))
-        c.drawCircle(ix + 4, iy - 5, 4.2, fill("#FFFFFF"))
-        c.drawCircle(ix - 4, iy + 5, 2, fill("#FFFFFF", 200))
+        ix, iy = x + gx * 6, -513 + gy * 4
+        iris = skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(
+            [(ix, iy - 16), (ix, iy + 16)], [col("#24100A"), col("#9A5523")], [0, 1]))
+        c.drawCircle(ix, iy, 16, iris)
+        c.drawCircle(ix, iy, 8, fill("#120708"))
+        c.drawCircle(ix + 6, iy - 7, 5.5, fill("#FFFFFF"))
+        c.drawCircle(ix - 6, iy + 7, 2.8, fill("#FFFFFF", 220))
+        oval(c, x, -514 - ry, 26, 7, fill("#C9A0A8", 90))
         c.restore()
         up = skia.Path()
-        up.moveTo(x - 20, -512)
-        up.quadTo(x, -514 - ry * 1.75, x + 20, -512)
-        c.drawPath(up, line(INK, 5.5))
-        c.drawLine(x + side * 20, -512, x + side * 27, -521, line(INK, 4.5))
-        c.drawLine(x + side * 13, -526 + (16 - ry) * .7, x + side * 18, -531 + (16 - ry) * .7, line(INK, 2.6))
+        up.moveTo(x - 22, -512)
+        up.cubicTo(x - 14, -514 - ry * 1.3, x + 14, -514 - ry * 1.3, x + 22, -512)
+        c.drawPath(up, line(INK, 6.5))
+        for k, (dx, dy) in enumerate(((21, 0), (17, -8), (11, -14))):
+            bx, by = x + side * dx, -512 + dy * (ry / 20)
+            c.drawLine(bx, by, bx + side * (9 - k), by - 6 - k, line(INK, 3.4))
+        crease = skia.Path()
+        crease.moveTo(x - 17, -520 - ry)
+        crease.quadTo(x, -531 - ry, x + 17, -520 - ry)
+        c.drawPath(crease, line(SKIN_D, 2.4, 170))
 
-    def mouth(self, c, m, smile):
-        w = 20 + 7 * smile - 4 * m
-        y0 = -459
-        if m < .1:
+    def mouth(self, c, m, smile, wide=0.0, rnd=0.0):
+        w = (20 + 7 * smile - 4 * m) * (1 + .3 * wide - .48 * rnd)
+        y0 = -458
+        lip = "#C92A5C"
+        if m < .08:
             p = skia.Path()
-            p.moveTo(-w, y0 - 2)
-            p.quadTo(0, y0 - 2 + 14 * smile + 3, w, y0 - 2)
-            c.drawPath(p, line("#D1305E", 5.5))
-            if smile > .8:
-                p2 = skia.Path()
-                p2.moveTo(-w + 2, y0 + 1)
-                p2.quadTo(0, y0 + 10 * smile, w - 2, y0 + 1)
-                c.drawPath(p2, line("#D1305E", 2, 90))
+            p.moveTo(-w, y0 - 3)
+            p.quadTo(-w * .4, y0 - 5 + 6 * smile, 0, y0 - 3 + 4 * smile)
+            p.quadTo(w * .4, y0 - 5 + 6 * smile, w, y0 - 3)
+            p.quadTo(0, y0 + 9 + 14 * smile, -w, y0 - 3)
+            p.close()
+            c.drawPath(p, fill(lip))
+            q = skia.Path()
+            q.moveTo(-w * .7, y0 + 1 + 2 * smile)
+            q.quadTo(0, y0 + 3 + 9 * smile, w * .7, y0 + 1 + 2 * smile)
+            c.drawPath(q, line("#FF8DAA", 2.6, 200))
             return
-        h = 6 + 28 * m
+        h = (5 + 24 * m) * (1 + .25 * rnd - .2 * wide)
+        top = y0 - 5 + smile * 2 - 8 * rnd
         op = skia.Path()
         op.moveTo(-w, y0)
-        op.quadTo(0, y0 - 5 + smile * 2, w, y0)
-        op.quadTo(0, y0 + h * 1.9 + smile * 6, -w, y0)
+        op.cubicTo(-w * .6, top, w * .6, top, w, y0)
+        op.cubicTo(w * .75, y0 + h * 1.25, -w * .75, y0 + h * 1.25, -w, y0)
         op.close()
-        c.drawPath(op, fill("#6B1535"))
+        c.drawPath(op, fill("#5E0F2B"))
         c.save()
         c.clipPath(op, doAntiAlias=True)
-        c.drawRect(rect(-w, y0 - 4, w, y0 + 7), fill("#FFFFFF"))
-        oval(c, 0, y0 + h * 1.2 + 6, w * .6, h * .5, fill("#FF6F8E"))
+        c.drawRect(rect(-w, top - 4, w, y0 + 3.5), fill("#FFFFFF"))
+        oval(c, 0, y0 + h * .85 + 3, w * .62, h * .42, fill("#FF6F8E"))
         c.restore()
-        c.drawPath(op, line("#D1305E", 3.8))
+        c.drawPath(op, line(lip, 5.5))
 
-    def head(self, c, t, pose, m, ph):
+    def head(self, c, t, pose, m, ph, wide=0.0, rnd=0.0):
         c.save()
         c.translate(0, pose["nod"])
         c.rotate(pose["tilt"])
@@ -393,14 +432,20 @@ class Simran:
         face.cubicTo(-44, -424, -78, -468, -78, -516)
         face.cubicTo(-78, -566, -50, -603, 0, -603)
         face.close()
-        c.drawPath(face, fill(SKIN))
+        c.drawPath(face, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial(
+            (-20, -540), 140, [col(SKIN_L), col(SKIN), col(SKIN_D)], [0, .58, 1])))
+        turn = pose["turn"]
+        fx = turn * 11   # features slide with the head turn, which reads as depth
         c.save()
         c.clipPath(face, doAntiAlias=True)
         oval(c, 0, -420, 60, 14, fill(SKIN_D, 70))
         c.restore()
-        # blush
-        for s in (-1, 1):
-            oval(c, s * 48, -482, 17, 10, fill(PINK, 95))
+        c.save()
+        c.translate(fx, 0)
+        for s in (-1, 1):   # soft blush
+            p_ = fill(PINK, 85)
+            p_.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7))
+            oval(c, s * 50, -481, 19, 11, p_)
         # brows
         br = pose["brow"] * 7
         for s in (-1, 1):
@@ -417,8 +462,8 @@ class Simran:
             blink = abs(((t * .77 + 1.9) % 5.3) - .075) / .075
         op = (1 - pose["close"] * .0) * blink
         happy = pose["close"]
-        self.eye(c, -30, op, pose["eyeX"], pose["eyeY"], happy, 0, -1)
-        self.eye(c, 30, op, pose["eyeX"], pose["eyeY"], happy, pose["wink"], 1)
+        self.eye(c, -32, op, pose["eyeX"], pose["eyeY"], happy, 0, -1)
+        self.eye(c, 32, op, pose["eyeX"], pose["eyeY"], happy, pose["wink"], 1)
         # nose
         np_ = skia.Path()
         np_.moveTo(-5, -486)
@@ -428,7 +473,9 @@ class Simran:
         # bindi
         c.drawCircle(0, -566, 5, fill("#C21456"))
         # mouth
-        self.mouth(c, max(m, pose["mmin"] * (.6 + .4 * math.sin(t * 13) ** 2)), pose["smile"])
+        self.mouth(c, max(m, pose["mmin"] * (.6 + .4 * math.sin(t * 13) ** 2)), pose["smile"], wide, rnd)
+        c.drawCircle(9, -484, 2.6, fill(GOLD))   # nose pin
+        c.restore()
         # front hair
         for s in (-1, 1):
             hp = skia.Path()
@@ -444,38 +491,71 @@ class Simran:
             hl.cubicTo(s * 50, -602, s * 78, -580, s * 84, -540)
             c.drawPath(hl, line(HAIR_L, 4, 140))
         c.drawLine(0, -608, 0, -583, line(SKIN_D, 2.4))
+        c.drawLine(0, -606, fx * .4, -582, line(GOLD, 3))
+        c.drawCircle(fx * .4, -579, 7.5, fill(GOLD))
+        c.drawCircle(fx * .4, -579, 3.4, fill(PINK))
+        for k in (-1, 1):
+            st = skia.Path()
+            st.moveTo(k * 62, -565)
+            st.cubicTo(k * 84, -530, k * 62, -500, k * (74 + 4 * math.sin(t * 2.6 + k)), -462)
+            c.drawPath(st, line(HAIR, 4))
         c.restore()
 
     # ------------------------------------------------------------ whole figure
     def draw(self, c, t, pose, mouth, phase):
+        """Figure with a dark outline and one consistent light from the upper left."""
+        bounds = rect(-340, -760, 340, 60)
+        self.shadow(c)
+        outline = skia.Paint(AntiAlias=True)
+        outline.setImageFilter(skia.ImageFilters.Dilate(
+            3.6, 3.6, skia.ImageFilters.ColorFilter(skia.ColorFilters.Blend(col("#2B1240"), skia.BlendMode.kSrcIn), None)))
+        rec = skia.PictureRecorder()
+        self.figure(rec.beginRecording(bounds), t, pose, mouth, phase)
+        pic = rec.finishRecordingAsPicture()
+        c.saveLayer(bounds, outline)
+        c.drawPicture(pic)
+        c.restore()
+        c.saveLayer(bounds, None)
+        c.drawPicture(pic)
+        light = skia.Paint(Shader=skia.GradientShader.MakeLinear(
+            [(-150, -620), (160, -120)], [col("#FFE3B0", 60), col("#FFFFFF", 0), col("#3A0F5C", 75)], [0, .45, 1]))
+        light.setBlendMode(skia.BlendMode.kSrcATop)
+        c.drawRect(bounds, light)
+        c.restore()
+
+    def figure(self, c, t, pose, mouth, phase):
+        m, wide, rnd = mouth if isinstance(mouth, (tuple, list)) else (mouth, 0.0, 0.0)
         walk = pose["walk"]
         bob = (-5 * abs(math.sin(phase)) * walk) + pose["bounce"] * (-5 * abs(math.sin(t * 11)))
-        sway = 5 * math.sin(phase) * walk + pose["lean"]
-        self.shadow(c)
-        # legs / shoes
+        sway = 5 * math.sin(phase) * walk + pose["lean"] * 1.6
         l = self.leg(c, -1, phase, walk, t)
         r = self.leg(c, 1, phase, walk, t)
         self.shoe(c, -1, l[0], l[1], l[2])
         self.shoe(c, 1, r[0], r[1], r[2])
         c.save()
         c.translate(sway, bob)
-        c.rotate(sway * .12)
+        c.rotate(sway * .14)
+        breath = 1 + .008 * math.sin(t * 2.3)
+        c.translate(0, -236)
+        c.scale(1, breath)
+        c.translate(0, 236)
         self.kurti(c, t)
-        # arms: the one behind the dupatta first
         lf = pose["Lf"] < -60 or pose["Lu"] < 0
+        rf = pose["Rf"] < -60
         if not lf:
             self.arm(c, -1, pose["Lu"], pose["Lf"], pose["Lo"], pose["Lp"], pose["sh"], pose["Ll"])
         self.dupatta(c, t, phase, walk)
+        if not rf:
+            self.arm(c, 1, pose["Ru"], pose["Rf"], pose["Ro"], pose["Rp"], pose["sh"], pose["Rl"])
+        self.braid(c, t, phase, walk)
+        self.head(c, t, pose, m, phase, wide, rnd)
         if lf:
             self.arm(c, -1, pose["Lu"], pose["Lf"], pose["Lo"], pose["Lp"], pose["sh"], pose["Ll"])
-        self.arm(c, 1, pose["Ru"], pose["Rf"], pose["Ro"], pose["Rp"], pose["sh"], pose["Rl"])
-        wl = wr = None
-        self.braid(c, t, phase, walk)
-        self.head(c, t, pose, mouth, phase)
+        if rf:
+            self.arm(c, 1, pose["Ru"], pose["Rf"], pose["Ro"], pose["Rp"], pose["sh"], pose["Rl"])
         if pose["heart"] > .01:
             self.float_heart(c, t, pose["heart"])
         c.restore()
-        return wl, wr
 
     def float_heart(self, c, t, k):
         for i in range(3):
