@@ -200,6 +200,24 @@ def key_warning():
               "Make a new long-lived token and update the IG_ACCESS_TOKEN secret, or all posting stops.")
 
 
+def verify(log):
+    """Read-only: can both accounts be reached, and is the last posted reel found again? Nothing is posted."""
+    from myra import instagram, settings
+    last = [i for i in log if i.get("instagram") and i.get("facebook")][-1]
+    pool = last.get("pool", "dating")
+    ep = episodes(pool)[(last["n"] - 1) % len(episodes(pool))]
+    tags = HASHTAGS if pool == "dating" else " ".join(ep["hashtags"][:5])
+    caption = f"{ep['caption']}\n\nSimran is an animated AI character.\n\n{tags}"
+    print("account:", instagram.verify().get("username"))
+    print("token:", instagram.lifetime(settings.secret("IG_ACCESS_TOKEN")))
+    print("quota:", instagram.quota())
+    ig, fb = on_instagram(caption), on_facebook(caption)
+    print("instagram lookup:", ig, "| expected", last["instagram"])
+    print("facebook lookup:", fb, "| expected", last["facebook"])
+    if not (ig and fb):
+        sys.exit("duplicate check could not find the last reel")
+
+
 def main():
     now, log = dt.datetime.now(IST), load(STATE)
     slot = due(log, now)
@@ -209,6 +227,8 @@ def main():
         return print("due:", slot and slot[:2])
     from myra import db
     db.init()
+    if "--verify" in sys.argv:
+        return verify(log)
     if "--stock" in sys.argv:
         return stock(log)
     if not slot:
