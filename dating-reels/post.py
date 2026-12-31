@@ -23,7 +23,7 @@ SLOTS = ("12:45", "20:15")  # lunch break and evening, India time
 EARLY, LATE, APART = dt.timedelta(minutes=100), dt.timedelta(hours=6), dt.timedelta(hours=3)
 HASHTAGS = "#ViralReels #Trending #Chandigarh #ChandigarhReels #DatingTips"  # Instagram allows five
 # Lunch time is student tips (school and college, never dating); the evening is Simran's dating tips for adults.
-POOLS = {SLOTS[0]: "students", SLOTS[1]: "dating"}
+POOLS = {SLOTS[0]: "students", SLOTS[1]: "dating", "now": "students"}
 FILES = {"students": "students.json", "dating": "episodes.json"}
 STATE, BUFFER, AHEAD = HERE / "posted.json", "simran-buffer", 2
 
@@ -235,6 +235,8 @@ def main():
         return verify(log)
     if "--stock" in sys.argv:
         return stock(log)
+    if "--now" in sys.argv:  # an extra reel on request: the next student tip, outside the two daily slots
+        slot = now.date().isoformat(), "now", now
     if not slot:
         return print("Nothing is due.")
     date, name, at = slot

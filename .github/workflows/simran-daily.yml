@@ -18,6 +18,10 @@ on:
         description: "Only render the next videos ahead of time; nothing is posted"
         type: boolean
         default: false
+      post_now:
+        description: "Post the next student tip right away, as an extra reel"
+        type: boolean
+        default: false
       verify:
         description: "Only test the account connection; nothing is posted"
         type: boolean
@@ -36,6 +40,7 @@ jobs:
       DAY: ${{ inputs.preview_day }}
       STOCK: ${{ inputs.stock_only }}
       VERIFY: ${{ inputs.verify }}
+      NOW: ${{ inputs.post_now }}
     steps:
       - uses: actions/checkout@v7
         with: {ref: main}
@@ -43,7 +48,7 @@ jobs:
         id: check
         run: |
           python3 dating-reels/post.py --check
-          if [ -n "$DAY" ] || [ "$STOCK" = "true" ] || [ "$VERIFY" = "true" ]; then echo due=yes >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$DAY" ] || [ "$STOCK" = "true" ] || [ "$VERIFY" = "true" ] || [ "$NOW" = "true" ]; then echo due=yes >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v7
         if: steps.check.outputs.due == 'yes'
         with:
@@ -64,7 +69,7 @@ jobs:
         with: {name: preview, path: dating-reels/videos/*.mp4}
       - name: Post the due reel
         if: steps.check.outputs.due == 'yes' && inputs.preview_day == ''
-        run: python dating-reels/post.py ${{ inputs.verify && '--verify' || inputs.stock_only && '--stock' || '' }}
+        run: python dating-reels/post.py ${{ inputs.verify && '--verify' || inputs.stock_only && '--stock' || inputs.post_now && '--now' || '' }}
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
