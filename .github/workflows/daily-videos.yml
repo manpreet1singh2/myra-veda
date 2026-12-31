@@ -1,5 +1,5 @@
 # Two Hindi fact reels a day (morning and evening), plus a tech jobs post and reel in the morning.
-# Posts to Instagram by itself. To stop posting, set the repo variable VIDEO_POST to NO.
+# Posts to Instagram and the Facebook Page by itself. To stop posting, set the repo variable VIDEO_POST to NO.
 name: daily-videos
 on:
   schedule:
@@ -42,7 +42,7 @@ jobs:
       - name: Tech jobs post and reel
         if: ${{ !cancelled() && ((github.event_name == 'schedule' && github.event.schedule == '30 3 * * *') || inputs.jobs == true) }}
         run: python tech_jobs.py
-      - name: Post to Instagram
+      - name: Post to Instagram and Facebook
         if: ${{ !cancelled() && vars.VIDEO_POST != 'NO' }}
         run: python post.py
         env:

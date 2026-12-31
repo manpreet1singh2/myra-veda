@@ -1,4 +1,4 @@
-"""Posts today's finished videos to Instagram with the studio's own publishing code. Usage: python post.py"""
+"""Posts today's finished videos to Instagram and the Facebook Page with the studio's own publishing code. Usage: python post.py"""
 import datetime as dt
 import json
 import os
@@ -41,10 +41,12 @@ def main():
         caption = f'{m.get("description", m.get("title", ""))}\n\nAI-generated voiceover.\n\n{" ".join(m.get("hashtags", []))}'
         jobs.append(("fact reel", hourly.post_reel, meta.parent / "final.mp4", caption))
         jobs.append(("fact story", post_story, meta.parent / "final.mp4", caption))
+        jobs.append(("fact reel (Facebook)", facebook.post_reel, meta.parent / "final.mp4", caption))
     tech = day / "tech_jobs"
     if (tech / "final.mp4").exists():
         caption = (tech / "caption.txt").read_text(encoding="utf-8")[:2200]
-        jobs += [("jobs reel", hourly.post_reel, tech / "final.mp4", caption), ("jobs photo", hourly.post_photo, tech / "post.jpg", caption)]
+        jobs += [("jobs reel", hourly.post_reel, tech / "final.mp4", caption), ("jobs photo", hourly.post_photo, tech / "post.jpg", caption),
+                 ("jobs reel (Facebook)", facebook.post_reel, tech / "final.mp4", caption)]
     if not jobs:
         sys.exit("Nothing was made today; nothing posted.")
     for name, send, file, caption in jobs:
