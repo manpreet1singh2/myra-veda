@@ -82,7 +82,8 @@ def video(ep):
     if gh("release", "download", BUFFER, "-p", name, "-O", str(path), "--clobber").returncode == 0:
         return path
     for attempt in (1, 2, 3):
-        if subprocess.run([sys.executable, "make_reels.py", "--day", str(ep["day"])], cwd=HERE).returncode == 0:
+        env = dict(os.environ, **({"REEL_WORKERS": "1"} if attempt > 1 else {}))  # retries use the simple one-process path
+        if subprocess.run([sys.executable, "make_reels.py", "--day", str(ep["day"])], cwd=HERE, env=env).returncode == 0:
             return path
         print(f"render try {attempt} failed", flush=True)
         time.sleep(60 * attempt)
@@ -130,10 +131,13 @@ def page_token():
     from myra import facebook, guard, settings
     page, token = settings.secret("FB_PAGE_ID"), settings.secret("IG_ACCESS_TOKEN")
     if page and token:
-        r = guard.request("GET", f"{facebook.GRAPH}/{facebook._v()}/{page}", params={"fields": "access_token"},
-                          headers={"Authorization": "Bearer " + token}).json()
-        if r.get("access_token"):
-            os.environ["FB_PAGE_ACCESS_TOKEN"] = r["access_token"]
+        try:
+            r = guard.request("GET", f"{facebook.GRAPH}/{facebook._v()}/{page}", params={"fields": "access_token"},
+                              headers={"Authorization": "Bearer " + token}).json()
+            if r.get("access_token"):
+                os.environ["FB_PAGE_ACCESS_TOKEN"] = r["access_token"]
+        except Exception as e:  # the Page token saved in the secrets is the fallback
+            print(f"warning: page token: {str(e)[:150]}")
 
 
 def on_instagram(caption):

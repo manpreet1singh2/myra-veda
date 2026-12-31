@@ -8,6 +8,7 @@ Public API:
 """
 import math
 
+import numpy as np
 import skia
 
 PLUM, PINK, GOLD, TEAL, CREAM, INK = "#2B1240", "#FF3D7F", "#FFB000", "#0FB5AE", "#FFF4E0", "#1C1A20"
@@ -501,20 +502,80 @@ class Simran:
             c.drawPath(st, line(HAIR, 4))
         c.restore()
 
+    # ------------------------------------------------------------ fast outline
+    @staticmethod
+    def _wmax(a, r, axis):
+        """Sliding max over a window of 2r+1 along axis (same result as a box dilate), O(log r) passes."""
+        if r <= 0:
+            return a
+        n = a.shape[axis]
+        pad = [(0, 0), (0, 0)]
+        pad[axis] = (r, r)
+        a = np.pad(a, pad)
+        L = 2 * r + 1
+        cur, s = a, 1
+        sl = lambda lo, hi: (slice(lo, hi), slice(None)) if axis == 0 else (slice(None), slice(lo, hi))
+        while s * 2 <= L:
+            m = cur.shape[axis] - s
+            cur = np.maximum(cur[sl(0, m)], cur[sl(s, s + m)])
+            s *= 2
+        if s < L:
+            m = cur.shape[axis] - (L - s)
+            cur = np.maximum(cur[sl(0, m)], cur[sl(L - s, L - s + m)])
+        return cur[sl(0, n)]
+
+    def outline_fast(self, c, pic, bounds):
+        """Dark outline = box dilate of the figure's alpha, done on the pixels with numpy.
+        Skia's CPU Dilate costs ~0.9 s a frame here; this is the same maths in a few ms."""
+        m = c.getTotalMatrix()
+        if abs(m.getSkewX()) > 1e-6 or abs(m.getSkewY()) > 1e-6 or m.hasPerspective():
+            return False
+        sx, sy = abs(m.getScaleX()), abs(m.getScaleY())
+        rx, ry = int(round(3.6 * sx)), int(round(3.6 * sy))
+        clip = c.getDeviceClipBounds()
+        dev = m.mapRect(bounds)
+        x0 = max(int(math.floor(dev.left())), clip.left() - rx)
+        y0 = max(int(math.floor(dev.top())), clip.top() - ry)
+        x1 = min(int(math.ceil(dev.right())), clip.right() + rx)
+        y1 = min(int(math.ceil(dev.bottom())), clip.bottom() + ry)
+        if x1 <= x0 or y1 <= y0:
+            return True
+        w, h = x1 - x0, y1 - y0
+        buf = np.zeros((h, w, 4), np.uint8)
+        surf = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(w, h, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), buf)
+        cv = surf.getCanvas()
+        cv.translate(-x0, -y0)
+        cv.concat(m)
+        cv.drawPicture(pic)
+        a = np.ascontiguousarray(buf[:, :, 3])
+        a = self._wmax(self._wmax(a, rx, 1), ry, 0)
+        out = np.zeros((h, w, 4), np.uint8)
+        k = a.astype(np.uint16)
+        for i, v in enumerate((0x2B, 0x12, 0x40)):
+            out[:, :, i] = (k * v + 127) // 255
+        out[:, :, 3] = a
+        img = skia.Image.fromarray(out, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
+        c.save()
+        c.resetMatrix()
+        c.drawImage(img, x0, y0)
+        c.restore()
+        return True
+
     # ------------------------------------------------------------ whole figure
     def draw(self, c, t, pose, mouth, phase):
         """Figure with a dark outline and one consistent light from the upper left."""
         bounds = rect(-340, -760, 340, 60)
         self.shadow(c)
-        outline = skia.Paint(AntiAlias=True)
-        outline.setImageFilter(skia.ImageFilters.Dilate(
-            3.6, 3.6, skia.ImageFilters.ColorFilter(skia.ColorFilters.Blend(col("#2B1240"), skia.BlendMode.kSrcIn), None)))
         rec = skia.PictureRecorder()
         self.figure(rec.beginRecording(bounds), t, pose, mouth, phase)
         pic = rec.finishRecordingAsPicture()
-        c.saveLayer(bounds, outline)
-        c.drawPicture(pic)
-        c.restore()
+        if not self.outline_fast(c, pic, bounds):
+            outline = skia.Paint(AntiAlias=True)
+            outline.setImageFilter(skia.ImageFilters.Dilate(
+                3.6, 3.6, skia.ImageFilters.ColorFilter(skia.ColorFilters.Blend(col("#2B1240"), skia.BlendMode.kSrcIn), None)))
+            c.saveLayer(bounds, outline)
+            c.drawPicture(pic)
+            c.restore()
         c.saveLayer(bounds, None)
         c.drawPicture(pic)
         light = skia.Paint(Shader=skia.GradientShader.MakeLinear(

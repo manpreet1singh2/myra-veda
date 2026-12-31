@@ -13,6 +13,7 @@ import asyncio
 import hashlib
 import json
 import math
+import multiprocessing as mp
 import os
 import shutil
 import subprocess
@@ -583,6 +584,7 @@ def vignette(c):
 
 # ------------------------------------------------------------------ frame
 def render_frame(c, f, tl, scene, sim, cues):
+    c.clear(skia.ColorBLACK)   # every frame starts from the same pixels, so frames can be drawn in any order
     t = f / FPS
     ep = tl.ep
     z, fx, fy, ax, ay = tl.camera(t)
@@ -636,6 +638,78 @@ def build_audio(tl, path, seed):
     sf.write(path, np.clip(mix_, -.98, .98), SR)
 
 
+# ------------------------------------------------------------------ parallel frames
+# Frames are independent (every pose / camera / scroll value is a function of the frame number), so worker
+# processes render them into a ring of shared-memory slots and the parent feeds ffmpeg in frame order.
+_WK = {}
+SLOT = W * H * 4
+
+
+def _wk_init(ep, tl, shm_name, nslots):
+    from multiprocessing import shared_memory
+    shm = shared_memory.SharedMemory(name=shm_name)
+    # (workers share the parent's resource tracker, so they must not unregister the block)
+    _WK.update(shm=shm, tl=tl, scene=SCENES[ep["location"]](FONT_B), sim=Simran(), cues=subtitle_cues(tl))
+    _WK["surfs"] = []
+    for i in range(nslots):
+        arr = np.ndarray((H, W, 4), np.uint8, buffer=shm.buf, offset=i * SLOT)
+        _WK["surfs"].append(skia.Surface.MakeRasterDirect(
+            skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), arr))
+
+
+def _wk_frame(args):
+    f, slot = args
+    render_frame(_WK["surfs"][slot].getCanvas(), f, _WK["tl"], _WK["scene"], _WK["sim"], _WK["cues"])
+    return f
+
+
+def render_frames(ep, tl, scene, sim, cues, sink, workers):
+    """Call sink(memoryview of RGBA bytes) for every frame, in order."""
+    n = tl.frames
+    if workers <= 1:
+        buf = np.zeros((H, W, 4), np.uint8)
+        s2 = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), buf)
+        for f in range(n):
+            render_frame(s2.getCanvas(), f, tl, scene, sim, cues)
+            sink(memoryview(buf).cast("B"))
+            if f % 150 == 0:
+                print(f"  day {ep['day']} frame {f}/{n}", flush=True)
+        return
+    from multiprocessing import shared_memory
+    nslots = workers * 3
+    shm = shared_memory.SharedMemory(create=True, size=SLOT * nslots)
+    ctx = mp.get_context("spawn")   # same behaviour on Linux and macOS
+    pool = ctx.Pool(workers, _wk_init, (ep, tl, shm.name, nslots))
+    try:
+        free = list(range(nslots))
+        pending = []   # (frame, slot, AsyncResult) in frame order
+        nxt = 0
+        while nxt < n or pending:
+            while nxt < n and free:
+                slot = free.pop(0)
+                pending.append((nxt, slot, pool.apply_async(_wk_frame, ((nxt, slot),))))
+                nxt += 1
+            f, slot, res = pending.pop(0)
+            res.get()
+            sink(shm.buf[slot * SLOT:(slot + 1) * SLOT])
+            free.append(slot)
+            if f % 150 == 0:
+                print(f"  day {ep['day']} frame {f}/{n}", flush=True)
+    finally:
+        pool.terminate()
+        pool.join()
+        shm.close()
+        shm.unlink()
+
+
+def n_workers():
+    try:
+        w = int(os.environ.get("REEL_WORKERS", "0"))
+    except ValueError:
+        w = 0
+    return max(1, w or min(4, os.cpu_count() or 1))
+
+
 def render(ep, preview=None):
     t0 = time.time()
     tl = Timeline(ep)
@@ -665,14 +739,8 @@ def render(ep, preview=None):
            "-pix_fmt", "yuv420p", "-g", "60", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
            "-t", f"{tl.frames / FPS:.3f}", "-movflags", "+faststart", str(outp)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    buf = np.zeros((H, W, 4), np.uint8)
-    s2 = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), buf)
     try:
-        for f in range(tl.frames):
-            render_frame(s2.getCanvas(), f, tl, scene, sim, cues)
-            proc.stdin.write(buf.tobytes())
-            if f % 150 == 0:
-                print(f"  day {ep['day']} frame {f}/{tl.frames}", flush=True)
+        render_frames(ep, tl, scene, sim, cues, proc.stdin.write, n_workers())
     finally:
         proc.stdin.close()
     if proc.wait():
