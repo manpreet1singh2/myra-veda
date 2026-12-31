@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import time
 import json
 from pathlib import Path
 
@@ -65,7 +66,13 @@ def _edge_tts(cfg: dict, text: str, out: Path) -> None:
                     words.append([c["text"], start, start + c["duration"] / 1e7 / cfg["tts"].get("speed", 1.0)])
         out.with_name("words.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
 
-    asyncio.run(_run())
+    for attempt in (1, 2, 3):  # Microsoft's free service drops a request now and then
+        try:
+            return asyncio.run(_run())
+        except Exception:
+            if attempt == 3:
+                raise
+            time.sleep(attempt * 10)
 
 
 def _elevenlabs(cfg: dict, text: str, out: Path) -> None:

@@ -101,17 +101,17 @@ def _with_retry(call, llm: dict):
     """
     import time
 
-    from openai import APIConnectionError, RateLimitError
+    from openai import APIConnectionError, InternalServerError, RateLimitError
 
     retries = int(llm.get("max_retries", 4))
     for attempt in range(retries + 1):
         try:
             return call()
-        except (RateLimitError, APIConnectionError) as e:
+        except (RateLimitError, APIConnectionError, InternalServerError) as e:
             if attempt == retries:
                 raise
-            wait = _retry_after(e) or min(2 ** attempt * 2, 30)
-            print(f"  ! LLM rate-limited; retrying in {wait:.0f}s "
+            wait = _retry_after(e) or min(2 ** attempt * 5, 60)
+            print(f"  ! LLM busy or rate-limited; retrying in {wait:.0f}s "
                   f"(attempt {attempt + 1}/{retries})", flush=True)
             time.sleep(wait)
 

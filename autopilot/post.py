@@ -53,7 +53,8 @@ def main():
                 print(name, send(file, caption))
                 break
             except Exception as e:  # one failing must not stop the others
-                print(f"{name} try {attempt} failed: {str(e)[:300]}")
+                # ::warning:: puts the reason on the run page, readable without opening the log
+                print(f"::warning::{name} try {attempt} failed: " + " ".join(str(e).split())[:300])
                 if "Upload failed" not in str(e) or attempt == 3:  # only a rejected upload is certain not to be live
                     failed.append(name)
                     break

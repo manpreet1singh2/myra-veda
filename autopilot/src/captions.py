@@ -36,9 +36,12 @@ def english_words(cfg: dict, voice_path: Path) -> None:
     words = json.loads(timed.read_text(encoding="utf-8"))
     text = voice_path.with_name("script.txt").read_text(encoding="utf-8")
     hindi = [s.strip() for s in re.split(r"(?<=[।?!.])\s+", text) if s.strip()]
-    english = extract_json(complete("Translate each Hindi sentence into short, simple English. Reply only with JSON "
+    for _ in range(3):  # the model sometimes merges or splits a sentence
+        english = extract_json(complete("Translate each Hindi sentence into short, simple English. Reply only with JSON "
                                     '{"english": [...]} with exactly one string per input sentence, same order.\n'
                                     + json.dumps(hindi, ensure_ascii=False), cfg, max_tokens=1000)).get("english", [])
+        if len(english) == len(hindi):
+            break
     if len(english) != len(hindi):
         raise RuntimeError("Caption translation did not match the script sentence for sentence.")
     total, done, first, out = sum(len(s.split()) for s in hindi), 0, 0, []

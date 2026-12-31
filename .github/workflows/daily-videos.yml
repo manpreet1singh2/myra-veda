@@ -32,7 +32,13 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core
       - run: pip install -q -r ../requirements.txt -r requirements.txt
       - name: Fact reel
-        run: python -m src.orchestrator --channel curiosity --dry-run && ls output/*/curiosity/*/final.mp4
+        run: |
+          for i in 1 2 3; do
+            python -m src.orchestrator --channel curiosity --dry-run
+            ls output/*/curiosity/*/final.mp4 && exit 0
+            sleep 120
+          done
+          exit 1
       - name: Tech jobs post and reel
         if: ${{ !cancelled() && ((github.event_name == 'schedule' && github.event.schedule == '30 3 * * *') || inputs.jobs == true) }}
         run: python tech_jobs.py
@@ -60,5 +66,5 @@ jobs:
           git add -f output/history.json
           git diff --cached --quiet && exit 0
           git commit -qm "videos: topic history"
-          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && exit 0; sleep $((i * 10)); done
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash -X theirs && git push -q && exit 0; git rebase --abort || true; sleep $((i * 10)); done
           exit 1
