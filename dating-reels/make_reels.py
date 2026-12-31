@@ -454,7 +454,7 @@ def draw_badges(c, ep, loc_name, t):
     c.save()
     c.translate(0, -30 * (1 - k))
     f = FONTS.get(FONT_B, 42)
-    label = f"DAY {ep['day']}"
+    label = ep.get("badge") or f"DAY {ep['day']}"
     bw = f.measureText(label) + 56
     rr = skia.RRect.MakeRectXY(rect(50, 236, 50 + bw, 312), 38, 38)
     c.drawRRect(rr, fill(GOLD))
@@ -534,7 +534,7 @@ def icon(c, kind, x, y, s, color):
     c.restore()
 
 
-def draw_cta(c, cta_t, t, text_line):
+def draw_cta(c, cta_t, t, headline):
     """CTA card: wipe bands, dim, headline and four action chips."""
     p = cta_t / .55
     if p < 1:
@@ -557,7 +557,7 @@ def draw_cta(c, cta_t, t, text_line):
     r = skia.RRect.MakeRectXY(rect(60, 334, 1020, 566), 44, 44)
     c.drawRRect(r, fill(PLUM, int(245 * k)))
     c.drawRRect(r, line(PINK, 6, int(255 * k)))
-    draw_text(c, "Single + from Chandigarh?", 540, 396, FONT_B, 46, CREAM, int(255 * k))
+    draw_text(c, headline or "Single + from Chandigarh?", 540, 396, FONT_B, 46, CREAM, int(255 * k))
     labels = (("FOLLOW", "plus", PINK), ("COMMENT", "comment", TEAL), ("LIKE", "heart", PINK), ("SHARE", "share", GOLD))
     for i, (lab, ic, colr) in enumerate(labels):
         cx = 540 + (i - 1.5) * 225
@@ -613,7 +613,7 @@ def render_frame(c, f, tl, scene, sim, cues):
     draw_title(c, ep["title"], t)
     cue = next((q for q in cues if q[0] <= t < q[1]), None)
     if t >= tl.cta_start:
-        draw_cta(c, t - tl.cta_start, t, None)
+        draw_cta(c, t - tl.cta_start, t, ep.get("card"))
     if cue and t >= .25:
         draw_subtitle(c, cue, t)
 
@@ -683,11 +683,11 @@ def render(ep, preview=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--episodes", default=str(HERE / "episodes.json"))
+    ap.add_argument("--episodes", nargs="*", default=[str(HERE / "episodes.json"), str(HERE / "students.json")])
     ap.add_argument("--day", type=int)
     ap.add_argument("--preview", help="comma-separated seconds; writes PNG stills instead of video")
     a = ap.parse_args()
-    eps = json.load(open(a.episodes, encoding="utf-8"))["episodes"]
+    eps = [e for f in a.episodes if Path(f).exists() for e in json.load(open(f, encoding="utf-8"))["episodes"]]
     for ep in eps:
         if a.day and ep["day"] != a.day:
             continue

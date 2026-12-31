@@ -58,4 +58,7 @@ jobs:
         run: |
           git config user.name daily-videos && git config user.email daily-videos@users.noreply.github.com
           git add -f output/history.json
-          git diff --cached --quiet || { git commit -qm "videos: topic history" && git pull -q --rebase --autostash && git push -q; }
+          git diff --cached --quiet && exit 0
+          git commit -qm "videos: topic history"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && exit 0; sleep $((i * 10)); done
+          exit 1

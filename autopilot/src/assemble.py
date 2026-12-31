@@ -126,7 +126,8 @@ def assemble(cfg: dict, clips: list, voice: Path, captions: Optional[Path],
         "-c:v", "libx264", "-preset", vcfg.get("encode_preset", "slow"),
         "-crf", str(vcfg.get("crf", 19)),
         "-pix_fmt", "yuv420p", "-r", str(fps),
-        "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
+        "-profile:v", "high", "-g", str(int(fps) * 2), "-maxrate", "10M", "-bufsize", "20M",
+        "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
         "-t", f"{total}", "-movflags", "+faststart", str(final),
     ])
     log(f"assemble: final.mp4 ({W}x{H}, {ffprobe_duration(final):.1f}s, graded)", "ok")

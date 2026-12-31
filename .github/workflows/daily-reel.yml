@@ -36,7 +36,10 @@ jobs:
           if python -m myra.daily gate; then echo "open=yes" >> "$GITHUB_OUTPUT"; else echo "Gate closed: nothing is made today."; fi
       - name: Get what was posted before
         if: steps.gate.outputs.open == 'yes'
-        run: git clone --quiet --depth 1 --branch state "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state_repo || echo "no state yet"
+        run: |
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          found=$(git ls-remote --heads "$url" state)
+          if [ -n "$found" ]; then git clone --quiet --depth 1 --branch state "$url" state_repo; else echo "no state yet"; fi
       - name: Fetch the face-check models
         if: steps.gate.outputs.open == 'yes'
         run: python -m myra models fetch

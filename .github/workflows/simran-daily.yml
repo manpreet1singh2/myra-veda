@@ -1,41 +1,65 @@
-# One Simran dating-tip reel a day on Instagram and the Facebook Page. To stop it, set the repo variable SIMRAN_POST to NO.
+# Two Simran reels a day (12:45 and 20:15 India time) on Instagram and the Facebook Page.
+# GitHub often starts schedules hours late, so many runs look in; post.py decides whether a slot is due and never posts twice.
+# To stop it, set the repo variable SIMRAN_POST to NO.
 name: simran-daily
 on:
   schedule:
-    - cron: "47 12 * * *"   # 18:17 India time; GitHub often starts late
+    - cron: "7,27,47 * * * *"
+  workflow_run:
+    workflows: [publish]
+    types: [completed]
   workflow_dispatch:
     inputs:
       preview_day:
         description: "Only render this episode and save it as an artifact; nothing is posted"
         required: false
         default: ""
+      stock_only:
+        description: "Only render the next videos ahead of time; nothing is posted"
+        type: boolean
+        default: false
 permissions:
   contents: write
+  issues: write
 concurrency: simran-daily
 jobs:
   post:
     if: vars.SIMRAN_POST != 'NO'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DAY: ${{ inputs.preview_day }}
+      STOCK: ${{ inputs.stock_only }}
     steps:
       - uses: actions/checkout@v7
         with: {ref: main}
+      - name: Is anything to do?
+        id: check
+        run: |
+          python3 dating-reels/post.py --check
+          if [ -n "$DAY" ] || [ "$STOCK" = "true" ]; then echo due=yes >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v7
+        if: steps.check.outputs.due == 'yes'
         with:
           python-version: "3.12"
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
-      - run: pip install -q -r requirements.txt -r dating-reels/requirements.txt
+      - name: Install
+        if: steps.check.outputs.due == 'yes'
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 && pip install -q -r requirements.txt -r dating-reels/requirements.txt && exit 0
+            sleep 30
+          done
+          exit 1
       - name: Render a preview
         if: inputs.preview_day != ''
         run: python dating-reels/make_reels.py --day "$DAY"
-        env:
-          DAY: ${{ inputs.preview_day }}
       - uses: actions/upload-artifact@v4
         if: inputs.preview_day != ''
         with: {name: preview, path: dating-reels/videos/*.mp4}
-      - name: Post today's reel
-        if: inputs.preview_day == ''
-        run: python dating-reels/post.py
+      - name: Post the due reel
+        if: steps.check.outputs.due == 'yes' && inputs.preview_day == ''
+        run: python dating-reels/post.py ${{ inputs.stock_only && '--stock' || '' }}
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -49,5 +73,5 @@ jobs:
           git add dating-reels/posted.json
           git diff --cached --quiet && exit 0
           git commit -qm "simran: posted"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          for i in 1 2 3 4 5 6; do git pull -q --rebase --autostash && git push -q && exit 0; sleep $((i * 10)); done
           exit 1

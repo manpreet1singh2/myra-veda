@@ -1,0 +1,1930 @@
+{
+ "episodes": [
+  {
+   "day": 101,
+   "badge": "TIP 1",
+   "card": "Exam se pehle ye karo",
+   "title": "Padhai ka 25-5 funda",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "ओए ट्राइसिटी स्टूडेंट्स, एग्ज़ाम से पहले ये ट्रिक जान लो!",
+     "text": "Oye Tricity students, exam se pehle ye trick jaan lo!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "पच्चीस मिनट पूरा ध्यान से पढ़ो, फिर पाँच मिनट आराम।",
+     "text": "Pachchis minute poora dhyaan se padho, phir paanch minute aaraam.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "इस दौरान फोन दूर रखो, नोटिफिकेशन सब बंद कर दो।",
+     "text": "Is dauraan phone door rakho, notification sab band kar do.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "चार राउंड के बाद लंबा ब्रेक लो, पानी पियो।",
+     "text": "Chaar round ke baad lamba break lo, paani piyo.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "देखना, कम घंटों में ज़्यादा याद रहेगा, सच्ची!",
+     "text": "Dekhna, kam ghanton mein zyada yaad rahega, sachchi!",
+     "action": "laugh",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Pomodoro style padhai: 25 minute focus, 5 minute break. Phone door, dhyaan pakka.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 102,
+   "badge": "TIP 2",
+   "card": "Padha bhool jaata hai?",
+   "title": "Revision ka sahi tarika",
+   "location": "rose_garden",
+   "lines": [
+    {
+     "say": "मोहाली वालो, पढ़ा हुआ भूल जाते हो? ये सुनो!",
+     "text": "Mohali walo, padha hua bhool jaate ho? Ye suno!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "आज पढ़ा, कल दोहराओ, फिर हफ्ते बाद फिर दोहराओ।",
+     "text": "Aaj padha, kal dohrao, phir hafte baad phir dohrao.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "बार बार थोड़ा दोहराना, एक बार रटने से बेहतर है।",
+     "text": "Baar baar thoda dohrana, ek baar ratne se behtar hai.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "गलती मिले तो घबराओ मत, वही तो सीखना है।",
+     "text": "Galti mile toh ghabrao mat, wahi toh seekhna hai.",
+     "action": "walk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Spaced revision + khud se sawaal: yaad rakhne ka simple tarika.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 103,
+   "badge": "TIP 3",
+   "card": "Syllabus dekha kya?",
+   "title": "Syllabus aur purane paper",
+   "location": "sector_cafe",
+   "lines": [
+    {
+     "say": "पंचकूला के स्टूडेंट्स, पढ़ना शुरू करने से पहले ये करो!",
+     "text": "Panchkula ke students, padhna shuru karne se pehle ye karo!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "सबसे पहले पूरा सिलेबस ध्यान से पढ़ लो।",
+     "text": "Sabse pehle poora syllabus dhyaan se padh lo.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "फिर पिछले सालों के पेपर देखो, पैटर्न समझ आएगा।",
+     "text": "Phir pichhle saalon ke paper dekho, pattern samajh aayega.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "सारा रटना नहीं, समझदारी से पढ़ना है, ठीक है?",
+     "text": "Saara ratna nahi, samajhdaari se padhna hai, theek hai?",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "Syllabus + previous papers = smart study. Pattern samjho, phir tayari karo.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 104,
+   "badge": "TIP 4",
+   "card": "Board wale suno!",
+   "title": "Board exam ka time table",
+   "location": "sukhna_lake",
+   "lines": [
+    {
+     "say": "बोर्ड वाले स्टूडेंट्स, सुखना झील से एक सीधी सलाह सुनो!",
+     "text": "Board wale students, Sukhna Jheel se ek seedhi salah suno!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "हर विषय के लिए रोज़ का छोटा टारगेट बनाओ।",
+     "text": "Har vishay ke liye roz ka chhota target banao.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "कमज़ोर विषय को सुबह का टाइम दो, जब दिमाग ताज़ा हो।",
+     "text": "Kamzor vishay ko subah ka time do, jab dimaag taaza ho.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "और टाइम टेबल ऐसा बनाओ जो निभा सको, पंजाबी में, पक्का!",
+     "text": "Aur time table aisa banao jo nibha sako, pakka!",
+     "action": "point",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Board prep: chhote daily targets, weak subject subah, weekly revision day.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 105,
+   "badge": "TIP 5",
+   "card": "Raat bhar jagna?",
+   "title": "Neend bhi padhai hai",
+   "location": "sukhna_lake",
+   "lines": [
+    {
+     "say": "ओए जागने वालो, एग्ज़ाम से पहले रात भर मत जागो!",
+     "text": "Oye jaagne walo, exam se pehle raat bhar mat jaago!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "नींद पूरी होगी तो दिमाग पढ़ा हुआ ठीक से याद रखेगा।",
+     "text": "Neend poori hogi toh dimaag padha hua theek se yaad rakhega.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "सात से आठ घंटे सोने की कोशिश करो।",
+     "text": "Saat se aath ghante sone ki koshish karo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "आराम से सोओ, और पेपर में दिमाग तेज़ चलेगा।",
+     "text": "Aaram se soo, aur paper mein dimaag tez chalega.",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "Neend = memory. Exam ki raat jagne se behtar hai achhi neend.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 106,
+   "badge": "TIP 6",
+   "card": "Exam ka darr lagta hai?",
+   "title": "Exam ka darr kaise kam karein",
+   "location": "rose_garden",
+   "lines": [
+    {
+     "say": "मोहाली पंचकूला चंडीगढ़, किसी को पेपर से पहले घबराहट होती है?",
+     "text": "Mohali Panchkula Chandigarh, kisi ko paper se pehle ghabrahat hoti hai?",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "तो गहरी साँस लो, चार गिनती तक अंदर, छह तक बाहर।",
+     "text": "Toh gehri saans lo, chaar ginti tak andar, chhe tak baahar.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "ऐसा चार पाँच बार करो, मन शांत होगा।",
+     "text": "Aisa chaar paanch baar karo, man shaant hoga.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "घबराहट बहुत ज़्यादा हो, तो अपनों या टीचर से बात करो।",
+     "text": "Ghabrahat bahut zyada ho, toh apno ya teacher se baat karo.",
+     "action": "think",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "Exam anxiety ke liye simple breathing aur kisi apne se baat. Tum akele nahi ho.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 107,
+   "badge": "TIP 7",
+   "card": "Notes aise banao",
+   "title": "Active notes banao",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "ओए पढ़ाकू, नोट्स बनाने का मज़ेदार तरीका सुनो!",
+     "text": "Oye padhaaku, notes banane ka mazedaar tareeka suno!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "किताब की लाइनें नहीं उतारो, अपने शब्दों में लिखो।",
+     "text": "Kitaab ki lines nahi utaaro, apne shabdon mein likho.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "हर टॉपिक के ऊपर एक सवाल लिखो, नीचे जवाब।",
+     "text": "Har topic ke upar ek sawaal likho, neeche jawaab.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "रंग और चार्ट इस्तेमाल करो, दिमाग को आसान पड़ता है।",
+     "text": "Rang aur chart istemaal karo, dimaag ko aasaan padta hai.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "फिर दोस्त को समझा के देखो, सब पक्का हो जाएगा।",
+     "text": "Phir dost ko samjha ke dekho, sab pakka ho jaayega.",
+     "action": "shrug",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Apne words mein notes, sawaal-jawaab style, aur dost ko samjhana: best revision.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 108,
+   "badge": "TIP 8",
+   "card": "Entrance ki tayari?",
+   "title": "Entrance prep ki neev",
+   "location": "sector_cafe",
+   "lines": [
+    {
+     "say": "एंट्रेंस की तैयारी वाले ट्राइसिटी स्टूडेंट्स, ध्यान से सुनो!",
+     "text": "Entrance ki tayari wale Tricity students, dhyaan se suno!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "पहले बेसिक्स पक्के करो, स्कूल की किताबों से शुरू करो।",
+     "text": "Pehle basics pakke karo, school ki kitaabon se shuru karo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "हर दिन थोड़ा थोड़ा करो, एक दिन में सब नहीं।",
+     "text": "Har din thoda thoda karo, ek din mein sab nahi.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "टिके रहो, मेहनत देर से सही पर रंग लाती है।",
+     "text": "Tike raho, mehnat der se sahi par rang laati hai.",
+     "action": "laugh",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Entrance prep: basics, roz thoda, aur apni raftaar. Consistency jeet'ti hai.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 109,
+   "badge": "TIP 9",
+   "card": "Mock test dete ho?",
+   "title": "Mock test ka fayda",
+   "location": "elante_mall",
+   "lines": [
+    {
+     "say": "एलांटे मॉल में नहीं, घर पर मॉक टेस्ट दो, मेरे यार!",
+     "text": "Elante Mall mein nahi, ghar par mock test do, mere yaar!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "असली पेपर जितना टाइम लगाकर पूरा टेस्ट हल करो।",
+     "text": "Asli paper jitna time lagakar poora test hal karo.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "फिर देखो कि कहाँ गलती हुई और क्यों हुई।",
+     "text": "Phir dekho ki kahan galti hui aur kyun hui.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "वही गलतियाँ अलग कॉपी में लिखो, बार बार देखो।",
+     "text": "Wahi galtiyan alag copy mein likho, baar baar dekho.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "टेस्ट देने से डर कम होता है, पक्का।",
+     "text": "Test dene se dar kam hota hai, pakka.",
+     "action": "walk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Timed mock tests + galtiyon ka analysis = confidence.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 110,
+   "badge": "TIP 10",
+   "card": "Board ka sample paper",
+   "title": "Sample paper hal karo",
+   "location": "sector17_plaza",
+   "lines": [
+    {
+     "say": "सेक्टर सत्रह की रौनक से दूर, बोर्ड वालों को ये बात कहनी है!",
+     "text": "Sector satrah ki raunak se door, board walon ko ye baat kehni hai!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "सैंपल पेपर घड़ी लगाकर हल करो, जैसे असली एग्ज़ाम हो।",
+     "text": "Sample paper ghadi lagakar hal karo, jaise asli exam ho.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "लिखने की स्पीड बनती है और टाइम की समझ आती है।",
+     "text": "Likhne ki speed banti hai aur time ki samajh aati hai.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "पहले आसान सवाल करो, मुश्किल बाद में, ठीक है?",
+     "text": "Pehle aasaan sawaal karo, mushkil baad mein, theek hai?",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Sample paper timer ke saath. Speed, presentation aur planning teeno sudhrenge.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 111,
+   "badge": "TIP 11",
+   "card": "Internship chahiye?",
+   "title": "Internship ke liye profile",
+   "location": "sector_cafe",
+   "lines": [
+    {
+     "say": "कॉलेज वालो, इंटर्नशिप चाहिए तो पहले अपनी प्रोफाइल बनाओ!",
+     "text": "College walo, internship chahiye toh pehle apni profile banao!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "एक सादा सी सीवी बनाओ, एक पेज में, साफ सुथरी।",
+     "text": "Ek saada si CV banao, ek page mein, saaf suthri.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "अपने प्रोजेक्ट और स्किल्स उसमें ज़रूर लिखो।",
+     "text": "Apne project aur skills usme zaroor likho.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "फिर छोटी कंपनियों और संस्थाओं को सीधे मेल करो।",
+     "text": "Phir chhoti companies aur sansthaon ko seedhe mail karo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "मना हो जाए तो भी रुकना नहीं, अगली कोशिश करो।",
+     "text": "Mana ho jaaye toh bhi rukna nahi, agli koshish karo.",
+     "action": "point",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Internship: one-page CV, projects likho, seedhe apply karo. Reject se mat ruko.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 112,
+   "badge": "TIP 12",
+   "card": "Free course chahiye?",
+   "title": "Free course SWAYAM par",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "ओए, नई स्किल सीखनी है, वो भी फ्री में?",
+     "text": "Oye, nayi skill seekhni hai, woh bhi free mein?",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "शिक्षा मंत्रालय का स्वयं पोर्टल देखो, स्वयम डॉट गव डॉट इन।",
+     "text": "Shiksha Mantralaya ka SWAYAM portal dekho, swayam dot gov dot in.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "वहाँ कई विषयों के ऑनलाइन कोर्स मिलते हैं।",
+     "text": "Wahan kai vishayon ke online course milte hain.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "अपनी रुचि का एक कोर्स चुनो और आज ही शुरू करो!",
+     "text": "Apni ruchi ka ek course chuno aur aaj hi shuru karo!",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "SWAYAM (swayam.gov.in) Ministry of Education ka online learning platform. Ek course se shuruaat karo. (Not affiliated)",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 113,
+   "badge": "TIP 13",
+   "card": "Naukri ka sahi portal",
+   "title": "NCS portal jaano",
+   "location": "sector17_plaza",
+   "lines": [
+    {
+     "say": "पढ़ाई पूरी होने वाली है? नौकरी का सही पोर्टल जान लो!",
+     "text": "Padhai poori hone wali hai? Naukri ka sahi portal jaan lo!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "भारत सरकार का नेशनल करियर सर्विस पोर्टल है, एन सी एस डॉट गव डॉट इन।",
+     "text": "Bharat Sarkar ka National Career Service portal hai, ncs dot gov dot in.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "वहाँ नौकरी खोज और करियर की जानकारी मिलती है।",
+     "text": "Wahan naukri khoj aur career ki jaankari milti hai.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "यहाँ पैसे नहीं लगते, कोई माँगे तो सावधान हो जाओ!",
+     "text": "Yahan paise nahi lagte, koi maange toh savdhan ho jao!",
+     "action": "think",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "NCS portal (ncs.gov.in): official aur free job search. Paise maange toh savdhan! (Not affiliated)",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 114,
+   "badge": "TIP 14",
+   "card": "Shaant jagah chahiye?",
+   "title": "Library ka fayda",
+   "location": "sector17_plaza",
+   "lines": [
+    {
+     "say": "घर में शोर है? पढ़ने के लिए शांत जगह चाहिए?",
+     "text": "Ghar mein shor hai? Padhne ke liye shaant jagah chahiye?",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "चंडीगढ़ में सेक्टर सत्रह में टी एस सेंट्रल स्टेट लाइब्रेरी है।",
+     "text": "Chandigarh mein Sector satrah mein T S Central State Library hai.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "वहाँ जाकर सदस्यता के नियम पहले पूछ लेना।",
+     "text": "Wahan jaakar sadasyata ke niyam pehle poochh lena.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "किताबें, अखबार और पढ़ने का माहौल, तीनों मिलेंगे।",
+     "text": "Kitaabein, akhbaar aur padhne ka maahaul, teeno milenge.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "आज ही दोस्त के साथ चक्कर लगा आओ।",
+     "text": "Aaj hi dost ke saath chakkar laga aao.",
+     "action": "shrug",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Padhne ke liye library: T.S. Central State Library, Sector 17 Chandigarh. Membership rules wahin poochho.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 115,
+   "badge": "TIP 15",
+   "card": "Library ka naya address",
+   "title": "Sector 34 ki library",
+   "location": "sector_cafe",
+   "lines": [
+    {
+     "say": "दक्षिण सेक्टर वालो, तुम्हारे पास भी एक लाइब्रेरी है!",
+     "text": "Dakshin sector walo, tumhare paas bhi ek library hai!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "चंडीगढ़ के सेक्टर चौंतीस में डिविज़नल लाइब्रेरी है।",
+     "text": "Chandigarh ke Sector chauntis mein Divisional Library hai.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "वहाँ जाकर पढ़ने का नियमित टाइम बना लो।",
+     "text": "Wahan jaakar padhne ka niyamit time bana lo.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "नियम और टाइम वहीं से पता कर लेना।",
+     "text": "Niyam aur time wahin se pata kar lena.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "अच्छी आदत बनाओ, आराम से पढ़ाई बनेगी।",
+     "text": "Achhi aadat banao, aaram se padhai banegi.",
+     "action": "laugh",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Chandigarh Education Department ki list mein Sector 34 ki library bhi hai. Timing wahin se confirm karo.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 116,
+   "badge": "TIP 16",
+   "card": "Scholarship ka sahi rasta",
+   "title": "Scholarship portal",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "स्कॉलरशिप ढूँढ रहे हो? सही और सरकारी रास्ता जान लो!",
+     "text": "Scholarship dhoondh rahe ho? Sahi aur sarkari rasta jaan lo!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "नेशनल स्कॉलरशिप पोर्टल है, स्कॉलरशिप्स डॉट गव डॉट इन।",
+     "text": "National Scholarship Portal hai, scholarships dot gov dot in.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "वहाँ केंद्र और राज्य की कई योजनाएँ मिलती हैं।",
+     "text": "Wahan kendra aur rajya ki kai yojnaayein milti hain.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "अपनी योग्यता खुद देखो और दस्तावेज़ तैयार रखो।",
+     "text": "Apni yogyata khud dekho aur dastavez taiyaar rakho.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "आखिरी तारीख का इंतज़ार नहीं, पहले से तैयारी करो।",
+     "text": "Aakhri taareekh ka intezaar nahi, pehle se taiyari karo.",
+     "action": "walk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "NSP (scholarships.gov.in) official portal hai. Scheme ki details aur eligibility wahin check karo.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 117,
+   "badge": "TIP 17",
+   "card": "Fake scholarship alert",
+   "title": "Fake scholarship se bacho",
+   "location": "elante_mall",
+   "lines": [
+    {
+     "say": "मॉल की सेल जैसे मैसेज आएँ, तो स्कॉलरशिप के नाम पर सावधान!",
+     "text": "Mall ki sale jaise message aayein, toh scholarship ke naam par savdhan!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "कोई कहे पैसे भेजो, तभी स्कॉलरशिप मिलेगी, तो रुक जाओ।",
+     "text": "Koi kahe paise bhejo, tabhi scholarship milegi, toh ruk jao.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "लिंक पर क्लिक करने से पहले वेबसाइट का पता देखो।",
+     "text": "Link par click karne se pehle website ka pata dekho.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "शक हो तो टीचर या घर में पूछ लो।",
+     "text": "Shak ho toh teacher ya ghar mein poochh lo.",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Scholarship ke naam par paise maange toh scam ho sakta hai. Address khud type karo.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 118,
+   "badge": "TIP 18",
+   "card": "Naukri ka scam",
+   "title": "Fake naukri ka jaal",
+   "location": "sector17_plaza",
+   "lines": [
+    {
+     "say": "घर बैठे कमाओ, रोज़ हज़ारों! ऐसे मैसेज से दूर रहो।",
+     "text": "Ghar baithe kamao, roz hazaaron! Aise message se door raho.",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "असली नौकरी देने वाले, ज्वॉइनिंग से पहले पैसे नहीं माँगते।",
+     "text": "Asli naukri dene wale, joining se pehle paise nahi maangte.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "किटी, ट्रेनिंग या फाइल चार्ज के नाम पर पैसे मत दो।",
+     "text": "Kit, training ya file charge ke naam par paise mat do.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "अपने मम्मी पापा को भी बताओ, फिर कदम उठाओ।",
+     "text": "Apne mummy papa ko bhi batao, phir kadam uthao.",
+     "action": "point",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Fake job offer pehchano: advance paise maange toh door raho aur ghar mein batao.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 119,
+   "badge": "TIP 19",
+   "card": "Admission scam!",
+   "title": "Fake admission ka jaal",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "सीधे एडमिशन की गारंटी? पक्का फर्ज़ी वादा हो सकता है!",
+     "text": "Seedhe admission ki guarantee? Pakka farzi wada ho sakta hai!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "एडमिशन सिर्फ कॉलेज या यूनिवर्सिटी की असली वेबसाइट से करो।",
+     "text": "Admission sirf college ya university ki asli website se karo.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "किसी दलाल को बैंक में पैसे मत डालो।",
+     "text": "Kisi dalaal ko bank mein paise mat daalo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "रसीद सिर्फ ऑफिशियल सिस्टम से ही लो।",
+     "text": "Raseed sirf official system se hi lo.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "घर के बड़ों के साथ जाकर पूछताछ करो।",
+     "text": "Ghar ke badon ke saath jaakar poochhtaachh karo.",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Admission ki guarantee wale logon se savdhan. Official website aur ghar walon ke saath check karo.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 120,
+   "badge": "TIP 20",
+   "card": "OTP kabhi share na ho",
+   "title": "OTP kisi ko mat do",
+   "location": "elante_mall",
+   "lines": [
+    {
+     "say": "ओए, फोन पर कोई बैंक बनकर ओटीपी माँगे तो सीधे काट दो!",
+     "text": "Oye, phone par koi bank bankar OTP maange toh seedhe kaat do!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "ओटीपी, पिन और पासवर्ड किसी को नहीं बताने।",
+     "text": "OTP, PIN aur password kisi ko nahi batane.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "कोई कितना भी दबाव डाले, घबराओ मत।",
+     "text": "Koi kitna bhi dabaav daale, ghabrao mat.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "बैंक असल में ओटीपी नहीं पूछता, ये याद रखना।",
+     "text": "Bank asal mein OTP nahi poochhta, ye yaad rakhna.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "दोस्तों के ग्रुप में भी ये बात शेयर करो।",
+     "text": "Doston ke group mein bhi ye baat share karo.",
+     "action": "think",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "OTP/PIN kisi ko nahi. Kisi ka pressure aaye toh call kaat do aur ghar mein batao.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 121,
+   "badge": "TIP 21",
+   "card": "Paise gaye? 1930",
+   "title": "Cyber fraud ho gaya toh",
+   "location": "elante_mall",
+   "lines": [
+    {
+     "say": "ऑनलाइन ठगी हो गई? घबराओ मत, तुरंत एक नौ तीन शून्य डायल करो!",
+     "text": "Online thagi ho gayi? Ghabrao mat, turant ek nau teen shoonya dial karo!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "ये राष्ट्रीय साइबर क्राइम हेल्पलाइन है।",
+     "text": "Ye rashtriya cyber crime helpline hai.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "साथ में साइबर क्राइम डॉट गव डॉट इन पर शिकायत भी दर्ज करो।",
+     "text": "Saath mein cybercrime dot gov dot in par shikayat bhi darj karo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "स्क्रीनशॉट और लेन देन की डिटेल संभालकर रखो।",
+     "text": "Screenshot aur len den ki detail sambhalkar rakho.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "जितनी जल्दी बताओगे, उतना बेहतर रहेगा।",
+     "text": "Jitni jaldi bataoge, utna behtar rahega.",
+     "action": "shrug",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Cyber fraud: 1930 helpline aur cybercrime.gov.in. Jaldi report karo, screenshots rakho.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 122,
+   "badge": "TIP 22",
+   "card": "Profile private karo",
+   "title": "Social media privacy",
+   "location": "rock_garden",
+   "lines": [
+    {
+     "say": "रॉक गार्डन की कलाकारी जैसी प्रोफाइल बनाओ, पर प्राइवेसी के साथ!",
+     "text": "Rock Garden ki kalakaari jaisi profile banao, par privacy ke saath!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "अपना अकाउंट प्राइवेट रखो और अनजान लोगों को मत जोड़ो।",
+     "text": "Apna account private rakho aur anjaan logon ko mat jodo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "घर का पता, स्कूल का टाइम और लोकेशन मत डालो।",
+     "text": "Ghar ka pata, school ka time aur location mat daalo.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "और बड़ों को तुरंत बताओ, चुप मत रहो।",
+     "text": "Aur badon ko turant batao, chup mat raho.",
+     "action": "laugh",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Account private, location band, anjaan se door. Pareshani ho toh block, report aur bado ko batao.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 123,
+   "badge": "TIP 23",
+   "card": "Password strong hai?",
+   "title": "Mazboot password",
+   "location": "sector_cafe",
+   "lines": [
+    {
+     "say": "सब अकाउंट में एक ही पासवर्ड? चलो ये आदत आज बदलो!",
+     "text": "Sab account mein ek hi password? Chalo ye aadat aaj badlo!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "लंबा पासवर्ड बनाओ, कई शब्द और अंक मिलाकर।",
+     "text": "Lamba password banao, kai shabd aur ank milakar.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "नाम या जन्मतारीख बिलकुल मत रखो।",
+     "text": "Naam ya janamtaareekh bilkul mat rakho.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "हर अकाउंट के लिए अलग पासवर्ड रखो।",
+     "text": "Har account ke liye alag password rakho.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "और टू स्टेप वेरिफिकेशन चालू कर लो, सुरक्षा दोगुनी।",
+     "text": "Aur two step verification chalu kar lo, suraksha doguni.",
+     "action": "walk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "Lamba, alag password aur two-step verification. Cyber safety ka pehla kadam.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 124,
+   "badge": "TIP 24",
+   "card": "Free WiFi safe hai?",
+   "title": "Public WiFi ka khatra",
+   "location": "elante_mall",
+   "lines": [
+    {
+     "say": "मॉल का फ्री वाईफाई देखकर खुश हो गए? रुको ज़रा!",
+     "text": "Mall ka free WiFi dekhkar khush ho gaye? Ruko zara!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "पब्लिक वाईफाई पर बैंकिंग या पेमेंट बिल्कुल मत करो।",
+     "text": "Public WiFi par banking ya payment bilkul mat karo.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "ज़रूरी लॉगिन अपने मोबाइल डेटा पर ही करो।",
+     "text": "Zaroori login apne mobile data par hi karo.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "ऑटो कनेक्ट बंद रखो और कनेक्शन के बाद डिस्कनेक्ट करो।",
+     "text": "Auto connect band rakho aur kaam ke baad disconnect karo.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "थोड़ी सावधानी, बड़ा बचाव, समझ गए?",
+     "text": "Thodi savdhaani, bada bachaav, samajh gaye?",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Public WiFi par banking nahi. Zaroori kaam mobile data par.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 125,
+   "badge": "TIP 25",
+   "card": "Helmet lagana zaroori",
+   "title": "Helmet pehno",
+   "location": "sector17_plaza",
+   "lines": [
+    {
+     "say": "ओए बाइक वालो, गाड़ी निकालने से पहले हेलमेट उठाओ!",
+     "text": "Oye bike walo, gaadi nikaalne se pehle helmet uthao!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "मोटर वाहन कानून में हेलमेट पहनना ज़रूरी है।",
+     "text": "Motor Vehicles Act mein helmet pehenna zaroori hai.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "हेलमेट का पट्टा ठीक से बंद करो, सिर्फ रखना काफी नहीं।",
+     "text": "Helmet ka patta theek se band karo, sirf rakhna kaafi nahi.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "पीछे बैठने वाले को भी हेलमेट पहनाओ।",
+     "text": "Peeche baithne wale ko bhi helmet pehnao.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "सिर बचेगा तभी तो आगे पढ़ाई होगी!",
+     "text": "Sir bachega tabhi toh aage padhai hogi!",
+     "action": "point",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Helmet sirf challan se bachne ke liye nahi, jaan bachane ke liye. Strap band karo.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 126,
+   "badge": "TIP 26",
+   "card": "Safe sawari ke rules",
+   "title": "Road safety rules",
+   "location": "sector17_plaza",
+   "lines": [
+    {
+     "say": "मोहाली से चंडीगढ़ रोज़ आने वालो, सड़क के ये नियम याद रखो!",
+     "text": "Mohali se Chandigarh roz aane walo, sadak ke ye niyam yaad rakho!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "गाड़ी चलाते वक्त फोन बिल्कुल मत देखो।",
+     "text": "Gaadi chalate waqt phone bilkul mat dekho.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "एक बाइक पर तीन सवारी मत बैठाओ।",
+     "text": "Ek bike par teen sawari mat baithao.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "बिना लाइसेंस के गाड़ी मत चलाओ, ये खतरनाक भी है।",
+     "text": "Bina licence ke gaadi mat chalao, ye khatarnaak bhi hai.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "रेड लाइट पर रुकना ही असली हीरोपन है।",
+     "text": "Red light par rukna hi asli heropan hai.",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "Phone nahi, triple riding nahi, bina licence gaadi nahi. Safe pahunchna zaroori.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 127,
+   "badge": "TIP 27",
+   "card": "Emergency? Dial 112",
+   "title": "Emergency mein 112",
+   "location": "sector17_plaza",
+   "lines": [
+    {
+     "say": "कोई मुसीबत में हो, तो एक एक दो डायल करना याद रखो!",
+     "text": "Koi museebat mein ho, toh ek ek do dial karna yaad rakho!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "ये पूरे भारत का एक आपातकालीन नंबर है।",
+     "text": "Ye poore Bharat ka ek aapatkaaleen number hai.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "पुलिस, एम्बुलेंस और फायर की मदद इसी से जुड़ती है।",
+     "text": "Police, ambulance aur fire ki madad isi se judti hai.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "नंबर अपने दोस्तों को भी याद करवा दो।",
+     "text": "Number apne doston ko bhi yaad karwa do.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "मदद माँगने में कभी शर्म मत करना।",
+     "text": "Madad maangne mein kabhi sharm mat karna.",
+     "action": "think",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Emergency: 112. Police, ambulance, fire. Number yaad rakho aur doston ko bhi batao.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 128,
+   "badge": "TIP 28",
+   "card": "PG dhundh rahe ho?",
+   "title": "PG lene se pehle",
+   "location": "sector_cafe",
+   "lines": [
+    {
+     "say": "पंचकूला मोहाली में पीजी ढूँढ रहे हो? ये चेकलिस्ट पकड़ो!",
+     "text": "Panchkula Mohali mein PG dhoondh rahe ho? Ye checklist pakdo!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "पहले खुद जाकर कमरा, खाना और सुरक्षा देखो।",
+     "text": "Pehle khud jaakar kamra, khaana aur suraksha dekho.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "किराए के कागज़ पूरे पढ़ो, लिखित में सब पक्का करो।",
+     "text": "Kiraaye ke kaagaz poore padho, likhit mein sab pakka karo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "आसपास रहने वालों से पूछो कि जगह कैसी है।",
+     "text": "Aaspaas rehne walon se poochho ki jagah kaisi hai.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "घर वालों को पता और लोकेशन ज़रूर भेजो।",
+     "text": "Ghar walon ko pata aur location zaroor bhejo.",
+     "action": "shrug",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "PG lene se pehle khud visit, agreement padho, aur ghar walon ko address do.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 129,
+   "badge": "TIP 29",
+   "card": "Hostel mein ye karo",
+   "title": "Hostel life routine",
+   "location": "rock_garden",
+   "lines": [
+    {
+     "say": "पहली बार हॉस्टल जा रहे हो? ये बातें गाँठ बाँध लो!",
+     "text": "Pehli baar hostel ja rahe ho? Ye baatein gaanth baandh lo!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "अपना सामान ताले में रखो और कीमती चीज़ें संभालो।",
+     "text": "Apna saamaan taale mein rakho aur keemti cheezein sambhalo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "खाना और सोना, दोनों का टाइम तय रखो।",
+     "text": "Khaana aur sona, dono ka time tay rakho.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "और घर वालों से रोज़ थोड़ी बात ज़रूर करो।",
+     "text": "Aur ghar walon se roz thodi baat zaroor karo.",
+     "action": "laugh",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "Hostel routine: taale, time table, roommate ke saath clear baat, aur ghar se contact.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 130,
+   "badge": "TIP 30",
+   "card": "Paisa kahan gaya?",
+   "title": "Kharcha likhna seekho",
+   "location": "elante_mall",
+   "lines": [
+    {
+     "say": "महीने के आखिर में सोचते हो, पैसे कहाँ गए?",
+     "text": "Mahine ke aakhir mein sochte ho, paise kahan gaye?",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "पॉकेट मनी मिलते ही उसे तीन हिस्सों में बाँटो।",
+     "text": "Pocket money milte hi use teen hisson mein baanto.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "ज़रूरी खर्च, मौज और बचत, तीनों का हिस्सा तय करो।",
+     "text": "Zaroori kharcha, mauj aur bachat, teeno ka hissa tay karo.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "रोज़ का खर्च मोबाइल में या डायरी में लिख लो।",
+     "text": "Roz ka kharcha mobile mein ya diary mein likh lo.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "थोड़ी बचत भी करो, आगे काम आएगी।",
+     "text": "Thodi bachat bhi karo, aage kaam aayegi.",
+     "action": "walk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Pocket money ko teen hisson mein baanto: zaroorat, mauj, bachat. Kharcha likho.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 131,
+   "badge": "TIP 31",
+   "card": "Sale mein mat fanso",
+   "title": "Impulse buying",
+   "location": "elante_mall",
+   "lines": [
+    {
+     "say": "सेल का बोर्ड दिखा और जेब खाली? ये तरीका आज़माओ!",
+     "text": "Sale ka board dikha aur jeb khaali? Ye tareeka aazmao!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "कुछ भी खरीदने से पहले चौबीस घंटे रुक जाओ।",
+     "text": "Kuch bhi khareedne se pehle chaubees ghante ruk jao.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "फिर सोचो, ये सचमुच चाहिए या बस अच्छा लगा?",
+     "text": "Phir socho, ye sachmuch chahiye ya bas achha laga?",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "फालतू सब्सक्रिप्शन और ऑनलाइन ऑर्डर पर भी नज़र रखो।",
+     "text": "Faltu subscription aur online order par bhi nazar rakho.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "समझदारी से खर्च करो, खुश रहो।",
+     "text": "Samajhdaari se kharch karo, khush raho.",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Kharidne se pehle 24 ghante ruko. Zaroorat vs shauq pehchano.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 132,
+   "badge": "TIP 32",
+   "card": "Mann bhaari hai?",
+   "title": "Tele MANAS helpline",
+   "location": "rose_garden",
+   "lines": [
+    {
+     "say": "मन बहुत भारी हो, तो ये मत सोचना कि तुम अकेले हो!",
+     "text": "Mann bahut bhaari ho, toh ye mat sochna ki tum akele ho!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "भारत सरकार की टेली मानस हेल्पलाइन है, एक चार चार एक छह।",
+     "text": "Bharat Sarkar ki Tele MANAS helpline hai, ek chaar chaar ek chhe.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "ये चौबीस घंटे चलती है और बात गोपनीय रहती है।",
+     "text": "Ye chaubees ghante chalti hai aur baat gopniya rehti hai.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "मदद माँगना हिम्मत की बात है, याद रखना।",
+     "text": "Madad maangna himmat ki baat hai, yaad rakhna.",
+     "action": "point",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "Tele MANAS: 14416 ya 1800-891-4416. 24x7, free, confidential. Madad maangna himmat hai.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 133,
+   "badge": "TIP 33",
+   "card": "Stress ho toh baat karo",
+   "title": "Stress ho toh baat karo",
+   "location": "sukhna_lake",
+   "lines": [
+    {
+     "say": "पढ़ाई का स्ट्रेस बढ़ गया है? सुखना झील पर टहलो और सुनो!",
+     "text": "Padhai ka stress badh gaya hai? Sukhna Jheel par tehlo aur suno!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "अपने मन की बात किसी भरोसे वाले से कह दो।",
+     "text": "Apne man ki baat kisi bharose wale se keh do.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "वो मम्मी पापा हों, टीचर हों या कोई बड़े।",
+     "text": "Woh mummy papa hon, teacher hon ya koi bade.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "अपने आप पर दया रखो, नंबर ही सब कुछ नहीं।",
+     "text": "Apne aap par daya rakho, number hi sab kuch nahi.",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Stress: bharose ke insaan se baat, walk, paani, neend. Numbers sab kuch nahi.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 134,
+   "badge": "TIP 34",
+   "card": "Ragging ho rahi hai?",
+   "title": "Ragging ke khilaf helpline",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "कैंपस में कोई रैगिंग करे, तो चुप मत रहना!",
+     "text": "Campus mein koi ragging kare, toh chup mat rehna!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "यूजीसी की राष्ट्रीय एंटी रैगिंग हेल्पलाइन है, एक आठ शून्य शून्य, एक आठ शून्य, पाँच पाँच दो दो।",
+     "text": "UGC ki rashtriya anti-ragging helpline hai, ek aath shoonya shoonya, ek aath shoonya, paanch paanch do do.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "ये मुफ्त है और चौबीस घंटे चलती है।",
+     "text": "Ye muft hai aur chaubees ghante chalti hai.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "डरना मत, तुम्हारी गलती नहीं है।",
+     "text": "Darna mat, tumhari galti nahi hai.",
+     "action": "think",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Ragging: UGC helpline 1800-180-5522 (24x7) aur antiragging.in. Chup mat raho.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 135,
+   "badge": "TIP 35",
+   "card": "Senior se dar mat",
+   "title": "Ragging se kaise bachein",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "नए कॉलेज में जाकर सीनियर्स से डर लगता है?",
+     "text": "Naye college mein jaakar seniors se dar lagta hai?",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "मज़ाक और तंग करने में फर्क पहचानो।",
+     "text": "Mazaak aur tang karne mein fark pehchano.",
+     "action": "point",
+     "framing": "medium"
+    },
+    {
+     "say": "कोई बेइज़्ज़त करे या मजबूर करे, तो साफ मना कर दो।",
+     "text": "Koi beizzat kare ya majboor kare, toh saaf mana kar do.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "एंटी रैगिंग डॉट इन पर भी शिकायत दर्ज हो सकती है।",
+     "text": "antiragging dot in par bhi shikayat darj ho sakti hai.",
+     "action": "shrug",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "Ragging ko normal mat maano. Parents, committee aur antiragging.in ko batao.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 136,
+   "badge": "TIP 36",
+   "card": "Career confuse?",
+   "title": "Career kaise chunein",
+   "location": "rock_garden",
+   "lines": [
+    {
+     "say": "दसवीं बारहवीं के बाद कन्फ्यूज़ हो? आराम से सुनो!",
+     "text": "Dasvin barahvin ke baad confuse ho? Aaram se suno!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "पहले अपनी रुचि और ताकत एक कागज़ पर लिख लो।",
+     "text": "Pehle apni ruchi aur taakat ek kaagaz par likh lo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "फिर उस क्षेत्र में काम करने वालों से बात करो।",
+     "text": "Phir us kshetra mein kaam karne walon se baat karo.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "सिर्फ दोस्तों की देखा देखी कोई स्ट्रीम मत चुनो।",
+     "text": "Sirf doston ki dekha dekhi koi stream mat chuno.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "जल्दी नहीं, सोच समझकर फैसला करो।",
+     "text": "Jaldi nahi, soch samajhkar faisla karo.",
+     "action": "laugh",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Career choice: ruchi aur skills likho, professionals se baat, dosto ki dekha-dekhi nahi.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 137,
+   "badge": "TIP 37",
+   "card": "Seniors se poocho",
+   "title": "Seniors se seekho",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "चाहे पीईसी हो या पंजाब यूनिवर्सिटी, सीनियर्स से सीखना मत भूलना!",
+     "text": "Chaahe PEC ho ya Panjab University, seniors se seekhna mat bhoolna!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "किसी भी कॉलेज में सीनियर्स का अनुभव बड़े काम आता है।",
+     "text": "Kisi bhi college mein seniors ka anubhav bade kaam aata hai.",
+     "action": "think",
+     "framing": "medium"
+    },
+    {
+     "say": "उनसे पूछो कि कौन सी किताब और कौन सा तरीका चला।",
+     "text": "Unse poochho ki kaun si kitaab aur kaun sa tareeka chala.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "पर आँख बंद करके सब मत मानो, खुद भी सोचो।",
+     "text": "Par aankh band karke sab mat maano, khud bhi socho.",
+     "action": "walk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Seniors se seekho, sawaal poochho, par khud bhi soch kar faisla lo. (Koi affiliation nahi)",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 138,
+   "badge": "TIP 38",
+   "card": "Club join karo",
+   "title": "Campus life aur clubs",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "कैंपस में सिर्फ क्लास नहीं, बहुत कुछ करने को है!",
+     "text": "Campus mein sirf class nahi, bahut kuch karne ko hai!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "क्लब, सोसाइटी या खेल में कुछ ज़रूर जॉइन करो।",
+     "text": "Club, society ya khel mein kuch zaroor join karo.",
+     "action": "shrug",
+     "framing": "medium"
+    },
+    {
+     "say": "टीम में काम करना और बोलना सीखोगे।",
+     "text": "Team mein kaam karna aur bolna seekhoge.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "पर पढ़ाई और इन सब का संतुलन बनाकर रखना।",
+     "text": "Par padhai aur in sab ka santulan banakar rakhna.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "कैंपस का हर पल जी भरके जियो, सीखते हुए!",
+     "text": "Campus ka har pal ji bharke jiyo, seekhte hue!",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपनी क्लास के साथी को शेयर करो, और स्कूल या कॉलेज का नाम कमेंट करो!",
+    "text": "Apni class ke saathi ko share karo, aur school ya college ka naam comment karo!"
+   },
+   "caption": "Campus life: ek club/activity join karo, padhai ke saath balance rakho.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 139,
+   "badge": "TIP 39",
+   "card": "Phone kitna dekhte ho?",
+   "title": "Screen time ka control",
+   "location": "rock_garden",
+   "lines": [
+    {
+     "say": "ओए, दिन में कितने घंटे फोन पर जाते हैं, कभी गिना?",
+     "text": "Oye, din mein kitne ghante phone par jaate hain, kabhi gina?",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "फोन की स्क्रीन टाइम सेटिंग खोलो और देखो।",
+     "text": "Phone ki screen time setting kholo aur dekho.",
+     "action": "laugh",
+     "framing": "medium"
+    },
+    {
+     "say": "पढ़ाई के टाइम पर ऐप्स का टाइमर लगा दो।",
+     "text": "Padhai ke time par apps ka timer laga do.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "खाना खाते और सोने से पहले फोन दूर रखो।",
+     "text": "Khaana khaate aur sone se pehle phone door rakho.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "वो समय असली दोस्तों और अपने शौक को दो।",
+     "text": "Woh samay asli doston aur apne shauk ko do.",
+     "action": "point",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "अपना कॉलेज या स्कूल कमेंट करो, और क्लासमेट को शेयर करो!",
+    "text": "Apna college ya school comment karo, aur classmate ko share karo!"
+   },
+   "caption": "Screen time check karo, app timer lagao, aur offline hobbies ko time do.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 140,
+   "badge": "TIP 40",
+   "card": "Mushkil mein ho? 1098",
+   "title": "Bachon ke liye 1098",
+   "location": "rose_garden",
+   "lines": [
+    {
+     "say": "अगर कोई बच्चा परेशानी में हो, तो ये नंबर याद रखो!",
+     "text": "Agar koi bachcha pareshaani mein ho, toh ye number yaad rakho!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "चाइल्डलाइन का नंबर है एक शून्य नौ आठ।",
+     "text": "Childline ka number hai ek shoonya nau aath.",
+     "action": "walk",
+     "framing": "medium"
+    },
+    {
+     "say": "बच्चा खुद या कोई और उसके लिए फोन कर सकता है।",
+     "text": "Bachcha khud ya koi aur uske liye phone kar sakta hai.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "और भरोसे के बड़े को ज़रूर बताओ।",
+     "text": "Aur bharose ke bade ko zaroor batao.",
+     "action": "talk",
+     "framing": "close"
+    }
+   ],
+   "cta": {
+    "say": "कौन सा कॉलेज या स्कूल है? कमेंट करो, दोस्त को टैग और शेयर करो!",
+    "text": "Kaun sa college ya school hai? Comment karo, dost ko tag aur share karo!"
+   },
+   "caption": "Child in trouble: Childline 1098; immediate danger mein 112. Kisi bharose ke bade ko batao.",
+   "hashtags": [
+    "#Chandigarh",
+    "#Tricity",
+    "#ChandigarhStudents",
+    "#StudentTips",
+    "#ViralReels"
+   ]
+  }
+ ]
+}

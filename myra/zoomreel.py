@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import textwrap
 from pathlib import Path
 
@@ -83,22 +84,33 @@ def post(folder) -> dict:
     b = json.loads((folder / "brief.json").read_text(encoding="utf-8"))
     reel = build(folder / "reel.mp4", b["hook"], dt.date.today().toordinal() + n_today)
     cap = daily.caption_text(b)
-    cid = instagram.create_video(reel, "reel", cap)
-    instagram.wait(cid)
+    for attempt in (1, 2, 3):   # a rejected upload is certainly not live, so it is safe to send again
+        try:
+            cid = instagram.create_video(reel, "reel", cap)
+            break
+        except instagram.InstagramError as e:
+            if "Upload failed" not in str(e) or attempt == 3:
+                raise
+            time.sleep(60 * attempt)
+    instagram.wait(cid, tries=60)
     media = instagram.publish(cid)
     try:
         link = instagram.permalink(media)
     except Exception:
         link = None
+    # written down the moment Instagram has it, so a hang or kill during Facebook can never cause a second post
+    record = {"day": today, "theme": b["theme"], "writer": b.get("writer"), "source": b.get("source"), "track": None, "link": link, "facebook": None}
+    st["posted"].append(record)
+    if b.get("source"):
+        st["used_sources"].append(b["source"])
+    daily.save_state(st)
     fb = None
     if facebook.connected():
         try:
             fb = facebook.post_reel(reel, cap)["link"]
         except Exception as e: # Instagram is already out; a Facebook problem must not fail the run or be retried
             print(f"Facebook did not take the Reel: {e}", file=sys.stderr)
-    st["posted"].append({"day": today, "theme": b["theme"], "writer": b.get("writer"), "source": b.get("source"), "track": None, "link": link, "facebook": fb})
-    if b.get("source"):
-        st["used_sources"].append(b["source"])
+    record["facebook"] = fb
     daily.save_state(st)
     return {"posted": True, "link": link, "facebook": fb, "theme": b["theme"]}
 

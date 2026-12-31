@@ -30,7 +30,10 @@ def page_token():
 
 def main():
     db.init()
-    page_token()
+    try:
+        page_token()
+    except Exception as e:  # Instagram does not need the Page token
+        print(f"warning: no Page token: {str(e)[:200]}")
     day, failed = HERE / "output" / dt.date.today().isoformat(), []
     jobs = []
     for meta in day.glob("curiosity/*/metadata.json"):
@@ -55,6 +58,8 @@ def main():
                     failed.append(name)
                     break
                 time.sleep(60)
+    if failed and all(n == "fact story" for n in failed):
+        return print("warning: only the Story failed; the Reels are up, so the run is not marked failed.")
     if failed:
         sys.exit(f"Failed: {', '.join(failed)}")
 

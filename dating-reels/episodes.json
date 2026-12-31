@@ -1,88 +1,2584 @@
-{"episodes":[
-{"day":1,"title":"Pehli mulaqat public jagah par","location":"sukhna_lake",
-"lines":[
-{"say":"ओए चंडीगढ़ वालो, सुखना झील से एक सच्ची बात सुनो!","text":"Oye Chandigarh walo, Sukhna Jheel se ek sachchi baat suno!","action":"wave","framing":"wide"},
-{"say":"पहली मुलाकात हमेशा पब्लिक जगह पर रखो, जैसे यहाँ।","text":"Pehli mulaqat hamesha public jagah par rakho, jaise yahan.","action":"point","framing":"medium"},
-{"say":"घरवालों या दोस्त को बता दो कि कहाँ जा रहे हो।","text":"Gharwalon ya dost ko bata do ki kahan ja rahe ho.","action":"talk","framing":"medium"},
-{"say":"और अगर मन न माने, तो प्यार से ना कह दो।","text":"Aur agar man na maane, toh pyaar se na keh do.","action":"shrug","framing":"close"}],
-"cta":{"say":"सिंगल हो और चंडीगढ़ से? फॉलो, कमेंट, लाइक और शेयर करो!","text":"Single ho aur Chandigarh se? Follow, comment, like aur share karo!"},
-"caption":"Pehli date? Public jagah choose karo, kisi apne ko batao, aur apni comfort sabse upar rakho.",
-"hashtags":["#Chandigarh","#DatingTips","#SukhnaLake","#SingleInChandigarh","#Reels"]},
-{"day":2,"title":"Saaf bolo, kya chahiye","location":"rock_garden",
-"lines":[
-{"say":"सुनो सुनो! रॉक गार्डन में पत्थर भी सीधी बात करते हैं।","text":"Suno suno! Rock Garden mein patthar bhi seedhi baat karte hain.","action":"laugh","framing":"wide"},
-{"say":"तो तुम भी पहले दिन ईमानदारी से बताओ, तुम्हें क्या चाहिए।","text":"Toh tum bhi pehle din imaandaari se batao, tumhe kya chahiye.","action":"talk","framing":"medium"},
-{"say":"सीरियस रिश्ता या बस दोस्ती, दोनों ठीक हैं, बस सच बोलो।","text":"Serious rishta ya bas dosti, dono theek hain, bas sach bolo.","action":"think","framing":"medium"},
-{"say":"झूठ पर बना रिश्ता, रेत के महल जैसा होता है।","text":"Jhooth par bana rishta, ret ke mahal jaisa hota hai.","action":"shrug","framing":"close"}],
-"cta":{"say":"चंडीगढ़ में सिंगल हो? कमेंट में बताओ, फिर फॉलो, लाइक, शेयर करो!","text":"Chandigarh mein single ho? Comment mein batao, phir follow, like, share karo!"},
-"caption":"Honesty first. Pehle din bol do tum kya dhoondh rahe ho, dono ka time bachega.",
-"hashtags":["#Chandigarh","#RockGarden","#HonestyMatters","#RelationshipTips","#ChandigarhReels"]},
-{"day":3,"title":"Na ka matlab na","location":"sector17_plaza",
-"lines":[
-{"say":"सेक्टर सत्रह की रौनक देखी? यहाँ आज एक ज़रूरी बात है!","text":"Sector seventeen ki raunak dekhi? Yahan aaj ek zaroori baat hai!","action":"wave","framing":"wide"},
-{"say":"अगर कोई ना बोले, तो बात वहीं खत्म, बिना बहस के।","text":"Agar koi na bole, toh baat wahin khatam, bina behes ke.","action":"point","framing":"medium"},
-{"say":"ना सुनकर मुस्कुरा के पीछे हटना, यही असली स्टाइल है।","text":"Na sunkar muskura ke peeche hatna, yahi asli style hai.","action":"wink","framing":"medium"},
-{"say":"रिस्पेक्ट वाला बंदा हमेशा याद रहता है।","text":"Respect wala banda hamesha yaad rehta hai.","action":"heart","framing":"close"}],
-"cta":{"say":"क्या तुम भी रिस्पेक्ट मानते हो? फॉलो, कमेंट, लाइक, शेयर करो, चंडीगढ़ वालो!","text":"Kya tum bhi respect maante ho? Follow, comment, like, share karo, Chandigarh walo!"},
-"caption":"No means no. Respect karna sabse attractive cheez hai.",
-"hashtags":["#Chandigarh","#Sector17","#RespectAlways","#DatingAdvice","#ChandigarhLife"]},
-{"day":4,"title":"Plan milke banao","location":"elante_mall",
-"lines":[
-{"say":"मॉल में घूमते हुए सोचा, डेट का प्लान कौन बनाए?","text":"Mall mein ghoomte hue socha, date ka plan kaun banaye?","action":"think","framing":"medium"},
-{"say":"जवाब आसान है, दोनों मिलके! पूछो, तुम्हें क्या पसंद है?","text":"Jawab aasaan hai, dono milke! Poochho, tumhe kya pasand hai?","action":"talk","framing":"medium"},
-{"say":"बजट पहले ही खुलकर बात कर लो, कोई शर्म नहीं।","text":"Budget pehle hi khulkar baat kar lo, koi sharm nahin.","action":"point","framing":"close"},
-{"say":"जब दोनों की मर्ज़ी हो, तभी तो असली मज़ा आता है।","text":"Jab dono ki marzi ho, tabhi toh asli maza aata hai.","action":"laugh","framing":"wide"}],
-"cta":{"say":"सिंगल और चंडीगढ़ से हो? अपना फेवरेट डेट स्पॉट कमेंट करो, फॉलो और शेयर भी!","text":"Single aur Chandigarh se ho? Apna favourite date spot comment karo, follow aur share bhi!"},
-"caption":"Date plan ek team kaam hai. Poochho, suno, aur milke decide karo.",
-"hashtags":["#Chandigarh","#DateIdeas","#MallDate","#CoupleGoals","#ChandigarhReels"]},
-{"day":5,"title":"Poochkar hi chhuo","location":"rose_garden",
-"lines":[
-{"say":"गुलाबों के बीच खड़ी हूँ, और एक बात गुलाब जैसी मीठी बोलूँगी।","text":"Gulabon ke beech khadi hoon, aur ek baat gulab jaisi meethi bolungi.","action":"heart","framing":"wide"},
-{"say":"हाथ पकड़ना हो या फोटो खींचनी हो, पहले पूछो।","text":"Haath pakadna ho ya photo kheenchni ho, pehle poochho.","action":"point","framing":"medium"},
-{"say":"हाँ मिले तो बढ़िया, ना मिले तो भी मुस्कुराओ।","text":"Haan mile toh badhiya, na mile toh bhi muskurao.","action":"wink","framing":"medium"},
-{"say":"सहमति से हर पल और खूबसूरत बन जाता है।","text":"Sehmati se har pal aur khoobsurat ban jaata hai.","action":"talk","framing":"close"}],
-"cta":{"say":"है कोई सिंगल चंडीगढ़िया? फॉलो करो, कमेंट करो, लाइक और शेयर भी करो!","text":"Hai koi single Chandigarhiya? Follow karo, comment karo, like aur share bhi karo!"},
-"caption":"Consent is cute. Hamesha pooch ke aage badho.",
-"hashtags":["#Chandigarh","#RoseGarden","#ConsentMatters","#HealthyRelationships","#Reels"]},
-{"day":6,"title":"Ghosting nahin, saaf jawab","location":"sector_cafe",
-"lines":[
-{"say":"कैफ़े में चाय के साथ आज की टिप गरमा-गरम है!","text":"Cafe mein chai ke saath aaj ki tip garma-garam hai!","action":"laugh","framing":"medium"},
-{"say":"अगर बात आगे नहीं बढ़ानी, तो गायब मत हो जाओ।","text":"Agar baat aage nahin badhani, toh gayab mat ho jao.","action":"shrug","framing":"medium"},
-{"say":"एक सीधा, नरम सा मैसेज भेज दो, धन्यवाद, पर मुझे नहीं जमा।","text":"Ek seedha, naram sa message bhej do, dhanyavaad, par mujhe nahin jama.","action":"talk","framing":"close"},
-{"say":"सामने वाले का वक़्त और दिल, दोनों की इज़्ज़त करो।","text":"Saamne wale ka waqt aur dil, dono ki izzat karo.","action":"heart","framing":"close"}],
-"cta":{"say":"क्या तुमने कभी घोस्टिंग झेली है? कमेंट करो, और फॉलो, लाइक, शेयर करो!","text":"Kya tumne kabhi ghosting jheli hai? Comment karo, aur follow, like, share karo!"},
-"caption":"Ghosting se better hai ek kind, clear message. Chai peete peete yaad rakhna.",
-"hashtags":["#Chandigarh","#CafeVibes","#NoGhosting","#DatingTips","#ChandigarhReels"]},
-{"day":7,"title":"Dheere dheere jaano","location":"panjab_university",
-"lines":[
-{"say":"पंजाब यूनिवर्सिटी की सड़कों पर चलते हुए एक सबक याद आया।","text":"Panjab University ki sadkon par chalte hue ek sabak yaad aaya.","action":"walk","framing":"wide"},
-{"say":"किसी को जानने में जल्दी मत करो, वक़्त दो।","text":"Kisi ko jaanne mein jaldi mat karo, waqt do.","action":"talk","framing":"medium"},
-{"say":"बार-बार पीछा करना या चेक करना, यह प्यार नहीं, बेचैनी है।","text":"Baar-baar peecha karna ya check karna, yeh pyaar nahin, bechaini hai.","action":"point","framing":"medium"},
-{"say":"भरोसा धीरे-धीरे बनता है, और यही टिकता है।","text":"Bharosa dheere-dheere banta hai, aur yahi tikta hai.","action":"heart","framing":"close"}],
-"cta":{"say":"सिंगल हो, चंडीगढ़ से हो? इस हफ़्ते की सीरीज़ पसंद आई तो फॉलो, लाइक, शेयर करो, कमेंट में बताओ!","text":"Single ho, Chandigarh se ho? Is hafte ki series pasand aayi toh follow, like, share karo, comment mein batao!"},
-"caption":"Trust ko time do. Control nahin, comfort banao. Week one complete, aage aur episodes aa rahe hain!",
-"hashtags":["#Chandigarh","#PanjabUniversity","#TrustTakesTime","#RelationshipAdvice","#SingleInChandigarh"]},
-{"day": 8, "title": "Location dost ko bhejo", "location": "sukhna_lake", "lines": [{"say": "ओए! सुखना झील पर मेरी सहेली बोली, डेट पर जा रही हूँ, पर किसी को बताया नहीं।", "text": "Oye! Sukhna Jheel par meri saheli boli, date par ja rahi hoon, par kisi ko bataya nahin.", "action": "wave", "framing": "wide"}, {"say": "मैंने कहा, पागल है क्या? पहले दोस्त को बता।", "text": "Maine kaha, pagal hai kya? Pehle dost ko bata.", "action": "laugh", "framing": "medium"}, {"say": "जगह का नाम और टाइम भेज दो, चाहो तो लाइव लोकेशन भी।", "text": "Jagah ka naam aur time bhej do, chaho toh live location bhi.", "action": "point", "framing": "medium"}, {"say": "सुरक्षा कोई शक नहीं, समझदारी है।", "text": "Suraksha koi shak nahin, samajhdaari hai.", "action": "wink", "framing": "close"}], "cta": {"say": "आखिरी बार किसे बताकर डेट पर गए थे? कमेंट करो, फिर फॉलो, लाइक, शेयर करो!", "text": "Aakhri baar kise bata kar date par gaye the? Comment karo, phir follow, like, share karo!"}, "caption": "Date se pehle kisi apne ko jagah aur time batao. Safety is smart.", "hashtags": ["#Chandigarh", "#DateSafety", "#SukhnaLake", "#DatingTips", "#SingleInChandigarh"]},
-{"day": 9, "title": "Tareef insaan ki, body ki nahin", "location": "rock_garden", "lines": [{"say": "सुनो सुनो! रॉक गार्डन में एक भाई साहब ने तारीफ करने की कोशिश की, और गड़बड़ हो गई।", "text": "Suno suno! Rock Garden mein ek bhai sahab ne tareef karne ki koshish ki, aur gadbad ho gayi.", "action": "laugh", "framing": "wide"}, {"say": "तारीफ करनी है तो इंसान की करो, शरीर की नहीं।", "text": "Tareef karni hai toh insaan ki karo, sharir ki nahin.", "action": "talk", "framing": "medium"}, {"say": "जैसे, तुम्हारी हँसी बहुत प्यारी है, या तुम्हारी बातें मज़ेदार हैं।", "text": "Jaise, tumhari hansi bahut pyaari hai, ya tumhari baatein mazedaar hain.", "action": "point", "framing": "medium"}, {"say": "सच्ची तारीफ दिल छूती है, बेहूदा बात नहीं।", "text": "Sachchi tareef dil chhooti hai, behooda baat nahin.", "action": "wink", "framing": "close"}], "cta": {"say": "आखिरी बार किसने तुम्हारी कौन सी बात की तारीफ की? कमेंट में बताओ, फॉलो, लाइक, शेयर करो!", "text": "Aakhri baar kisne tumhari kaun si baat ki tareef ki? Comment mein batao, follow, like, share karo!"}, "caption": "Compliment the person, not the body. Simple, kind, respectful.", "hashtags": ["#Chandigarh", "#RockGarden", "#RespectfulDating", "#Compliments", "#ChandigarhReels"]},
-{"day": 10, "title": "Pehli coffee, phone door", "location": "sector17_plaza", "lines": [{"say": "ओए सेक्टर सत्रह वालो! आज का किस्सा फोन के बारे में है।", "text": "Oye Sector seventeen walo! Aaj ka kissa phone ke baare mein hai.", "action": "wave", "framing": "wide"}, {"say": "कल एक जोड़ा दिखा, दोनों फोन में, कॉफी ठंडी हो गई।", "text": "Kal ek joda dikha, dono phone mein, coffee thandi ho gayi.", "action": "laugh", "framing": "medium"}, {"say": "पहली कॉफी पर फोन जेब में रखो, सामने वाले को पूरा ध्यान दो।", "text": "Pehli coffee par phone jeb mein rakho, saamne wale ko poora dhyan do.", "action": "point", "framing": "medium"}, {"say": "ध्यान देना सबसे बड़ी तारीफ है।", "text": "Dhyan dena sabse badi tareef hai.", "action": "heart", "framing": "close"}], "cta": {"say": "तुम डेट पर फोन कितनी बार देखते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Tum date par phone kitni baar dekhte ho? Comment karo, follow, like, share karo!"}, "caption": "Phone away for the first coffee. Full attention is the best compliment.", "hashtags": ["#Chandigarh", "#Sector17", "#PhoneDown", "#DatingTips", "#SingleInChandigarh"]},
-{"day": 11, "title": "Purane ki tulna nahin", "location": "elante_mall", "lines": [{"say": "एलांते मॉल में आज मैंने एक अजीब बात सुनी।", "text": "Elante Mall mein aaj maine ek ajeeb baat suni.", "action": "walk", "framing": "wide"}, {"say": "एक बंदा बोल रहा था, मेरी एक्स तो ऐसा नहीं करती थी।", "text": "Ek banda bol raha tha, meri ex toh aisa nahin karti thi.", "action": "shrug", "framing": "medium"}, {"say": "नए इंसान की पुराने से तुलना मत करो, यह अन्याय है।", "text": "Naye insaan ki purane se tulna mat karo, yeh anyay hai.", "action": "think", "framing": "medium"}, {"say": "हर कहानी अलग है, नए पन्ने को मौका दो।", "text": "Har kahani alag hai, naye panne ko mauka do.", "action": "wink", "framing": "close"}], "cta": {"say": "पुरानी बातें भूलकर नया शुरू करना आसान है या मुश्किल? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Purani baatein bhool kar naya shuru karna aasaan hai ya mushkil? Comment karo, follow, like, share karo!"}, "caption": "Do not compare your date to your ex. Give the new person a fair chance.", "hashtags": ["#Chandigarh", "#ElanteMall", "#NewBeginnings", "#RelationshipAdvice", "#ChandigarhReels"]},
-{"day": 12, "title": "Bill ki baat saaf", "location": "rose_garden", "lines": [{"say": "ओए! रोज़ गार्डन में एक सवाल मिला, बिल कौन देगा?", "text": "Oye! Rose Garden mein ek sawaal mila, bill kaun dega?", "action": "wave", "framing": "wide"}, {"say": "मेरा जवाब सीधा है, जो दोनों को ठीक लगे, वही सही।", "text": "Mera jawab seedha hai, jo dono ko theek lage, wahi sahi.", "action": "talk", "framing": "medium"}, {"say": "चाहो तो बराबर बाँट लो, या बारी-बारी से दो, बस प्यार से पूछ लो।", "text": "Chaho toh barabar baant lo, ya baari-baari se do, bas pyaar se puchh lo.", "action": "point", "framing": "medium"}, {"say": "बात साफ हो तो मन भी साफ रहता है।", "text": "Baat saaf ho toh man bhi saaf rehta hai.", "action": "heart", "framing": "close"}], "cta": {"say": "तुम्हारे हिसाब से बिल कैसे बँटना चाहिए? कमेंट में लड़ो मत, बताओ! फॉलो, लाइक, शेयर करो!", "text": "Tumhare hisaab se bill kaise bantna chahiye? Comment mein ladho mat, batao! Follow, like, share karo!"}, "caption": "Split the bill, take turns, or one treats. Just agree kindly, no assumptions.", "hashtags": ["#Chandigarh", "#RoseGarden", "#DateEtiquette", "#DatingTips", "#SingleInChandigarh"]},
-{"day": 13, "title": "Busy ho toh bata do", "location": "sector_cafe", "lines": [{"say": "चाय की भाप के साथ आज एक किस्सा, सेक्टर कैफे से!", "text": "Chai ki bhaap ke saath aaj ek kissa, Sector cafe se!", "action": "wave", "framing": "wide"}, {"say": "मेरी दोस्त को तीन दिन से जवाब नहीं मिला, और वह बैठी सोच रही है।", "text": "Meri dost ko teen din se jawab nahin mila, aur woh baithi soch rahi hai.", "action": "shrug", "framing": "medium"}, {"say": "अगर काम में फँसे हो, तो बस लिख दो, आज बिज़ी हूँ, शाम को बात करता हूँ।", "text": "Agar kaam mein phanse ho, toh bas likh do, aaj busy hoon, shaam ko baat karta hoon.", "action": "talk", "framing": "medium"}, {"say": "चुप्पी से बेहतर एक सच्चा मैसेज है।", "text": "Chuppi se behtar ek sachcha message hai.", "action": "wink", "framing": "close"}], "cta": {"say": "तुमने कभी जवाब देने में देर की है? सच बताओ, कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Tumne kabhi jawab dene mein der ki hai? Sach batao, comment karo, follow, like, share karo!"}, "caption": "If you are busy, say so. One honest line beats days of silence.", "hashtags": ["#Chandigarh", "#NoGhosting", "#TextEtiquette", "#RelationshipTips", "#ChandigarhReels"]},
-{"day": 14, "title": "Sawaal pucho, dhyan se suno", "location": "panjab_university", "lines": [{"say": "पंजाब यूनिवर्सिटी की बेंच पर बैठकर एक राज़ बताती हूँ।", "text": "Panjab University ki bench par baithkar ek raaz batati hoon.", "action": "walk", "framing": "wide"}, {"say": "अच्छी बातचीत का राज़ है, खुले सवाल पूछो, फिर पूरे ध्यान से सुनो।", "text": "Achchhi baatcheet ka raaz hai, khule sawaal puchho, phir poore dhyan se suno.", "action": "talk", "framing": "medium"}, {"say": "हाँ या ना वाले सवाल नहीं, जैसे, तुम्हें क्या करना सबसे ज़्यादा पसंद है?", "text": "Haan ya na wale sawaal nahin, jaise, tumhe kya karna sabse zyada pasand hai?", "action": "think", "framing": "medium"}, {"say": "जो सुनता है, वही दिल जीतता है।", "text": "Jo sunta hai, wahi dil jeetta hai.", "action": "heart", "framing": "close"}], "cta": {"say": "आज तुम कौन सा सवाल पूछोगे? कमेंट में लिखो, फिर फॉलो, लाइक, शेयर करो!", "text": "Aaj tum kaun sa sawaal puchhoge? Comment mein likho, phir follow, like, share karo!"}, "caption": "Ask open questions and really listen. Listening wins hearts.", "hashtags": ["#Chandigarh", "#PanjabUniversity", "#GoodConversation", "#DatingTips", "#SingleInChandigarh"]},
-{"day": 15, "title": "Green flag, red flag", "location": "sukhna_lake", "lines": [{"say": "ओए सुखना झील! आज झंडों की बात होगी, हरे और लाल!", "text": "Oye Sukhna Jheel! Aaj jhandon ki baat hogi, hare aur laal!", "action": "wave", "framing": "wide"}, {"say": "हरा झंडा, जो तुम्हारी ना सुनकर मान ले और तुम्हारा वक़्त माने।", "text": "Hara jhanda, jo tumhari na sunkar maan le aur tumhara waqt maane.", "action": "point", "framing": "medium"}, {"say": "लाल झंडा, जो बात-बात पर चिल्लाए, झूठ बोले या तुम्हें अकेला करे।", "text": "Laal jhanda, jo baat-baat par chillaye, jhooth bole ya tumhe akela kare.", "action": "shrug", "framing": "medium"}, {"say": "लाल झंडा दिखे तो रुको, सोचो, और ज़रूरत हो तो दूर हो जाओ।", "text": "Laal jhanda dikhe toh ruko, socho, aur zaroorat ho toh door ho jao.", "action": "wink", "framing": "close"}], "cta": {"say": "एक हरा झंडा कमेंट में लिखो जो तुम्हें पसंद है! फॉलो, लाइक, शेयर भी करो!", "text": "Ek hara jhanda comment mein likho jo tumhe pasand hai! Follow, like, share bhi karo!"}, "caption": "Green flags: respect, honesty, listening. Red flags: shouting, lies, isolating you.", "hashtags": ["#Chandigarh", "#GreenFlags", "#RedFlags", "#RelationshipAdvice", "#ChandigarhReels"]},
-{"day": 16, "title": "Apni seema pehle jaano", "location": "rock_garden", "lines": [{"say": "रॉक गार्डन में एक मेहराब से गुज़रते हुए सोचा, आज सीमाओं की बात करूँ।", "text": "Rock Garden mein ek mehraab se guzarte hue socha, aaj seemaon ki baat karun.", "action": "walk", "framing": "wide"}, {"say": "डेट से पहले खुद से पूछो, मुझे क्या ठीक लगता है और क्या नहीं?", "text": "Date se pehle khud se puchho, mujhe kya theek lagta hai aur kya nahin?", "action": "think", "framing": "medium"}, {"say": "जो ठीक न लगे, उसे साफ़ और प्यार से कह दो, यह तुम्हारा हक़ है।", "text": "Jo theek na lage, use saaf aur pyaar se keh do, yeh tumhara haq hai.", "action": "talk", "framing": "medium"}, {"say": "तुम्हारी सीमा तुम्हारी इज़्ज़त है।", "text": "Tumhari seema tumhari izzat hai.", "action": "heart", "framing": "close"}], "cta": {"say": "तुम्हारी एक सीमा क्या है जो तुम हमेशा रखते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Tumhari ek seema kya hai jo tum hamesha rakhte ho? Comment karo, follow, like, share karo!"}, "caption": "Know your boundaries before the date and say them kindly. They are your right.", "hashtags": ["#Chandigarh", "#Boundaries", "#RockGarden", "#SelfRespect", "#SingleInChandigarh"]},
-{"day": 17, "title": "I love you ko time do", "location": "sector17_plaza", "lines": [{"say": "ओए सेक्टर सत्रह! फव्वारे के पास एक फिल्मी सीन देखा, तीसरी मुलाकात और बंदा बोला, आई लव यू!", "text": "Oye Sector seventeen! Fawware ke paas ek filmi scene dekha, teesri mulaqat aur banda bola, I love you!", "action": "laugh", "framing": "wide"}, {"say": "मैं भी फिल्मी हूँ, पर असली प्यार जल्दी में नहीं बोला जाता।", "text": "Main bhi filmi hoon, par asli pyaar jaldi mein nahin bola jaata.", "action": "shrug", "framing": "medium"}, {"say": "जब तक तुम सच में समझो नहीं, तब तक यह शब्द संभालकर रखो।", "text": "Jab tak tum sach mein samjho nahin, tab tak yeh shabd sambhal kar rakho.", "action": "talk", "framing": "medium"}, {"say": "सच्चे शब्द देर से आएँ, तो भी कीमती होते हैं।", "text": "Sachche shabd der se aayein, toh bhi keemti hote hain.", "action": "heart", "framing": "close"}], "cta": {"say": "तुम्हारे हिसाब से आई लव यू कब कहना चाहिए? कमेंट में बताओ, फॉलो, लाइक, शेयर करो!", "text": "Tumhare hisaab se I love you kab kehna chahiye? Comment mein batao, follow, like, share karo!"}, "caption": "Do not rush I love you. Let feelings grow honestly and say it when you mean it.", "hashtags": ["#Chandigarh", "#Sector17", "#SlowLove", "#RelationshipAdvice", "#ChandigarhReels"]},
-{"day": 18, "title": "Parivaar se milna kab", "location": "elante_mall", "lines": [{"say": "ओए एलांते वालो! आज एक बड़ा सवाल, घरवालों से कब मिलवाएँ?", "text": "Oye Elante walo! Aaj ek bada sawaal, gharwalon se kab milwayein?", "action": "wave", "framing": "wide"}, {"say": "जब रिश्ता कुछ महीने पुराना हो, और दोनों इसे गंभीर मानें, तब।", "text": "Jab rishta kuch mahine purana ho, aur dono ise gambheer maanein, tab.", "action": "think", "framing": "medium"}, {"say": "पहले बात कर लो कि सामने वाला भी तैयार है या नहीं, किसी पर दबाव मत डालो।", "text": "Pehle baat kar lo ki saamne wala bhi taiyaar hai ya nahin, kisi par dabaav mat daalo.", "action": "point", "framing": "medium"}, {"say": "सही वक़्त पर मिलना, सही रिश्ते की निशानी है।", "text": "Sahi waqt par milna, sahi rishte ki nishaani hai.", "action": "wink", "framing": "close"}], "cta": {"say": "तुम्हारे घर में पहली बार किसे बताओगे? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Tumhare ghar mein pehli baar kise bataoge? Comment karo, follow, like, share karo!"}, "caption": "Meet family when both are ready. No pressure, only honest talk.", "hashtags": ["#Chandigarh", "#ElanteMall", "#FamilyFirst", "#RelationshipTips", "#SingleInChandigarh"]},
-{"day": 19, "title": "Door ka rishta, sachchi baat", "location": "rose_garden", "lines": [{"say": "गुलाबों के बीच एक सच्ची चिट्ठी, चंडीगढ़ से परदेस तक!", "text": "Gulabon ke beech ek sachchi chitthi, Chandigarh se pardes tak!", "action": "wave", "framing": "wide"}, {"say": "दूर रहने वाले रिश्ते में सबसे ज़रूरी है ईमानदारी और भरोसा।", "text": "Door rehne wale rishte mein sabse zaroori hai imaandaari aur bharosa.", "action": "talk", "framing": "medium"}, {"say": "टाइम ज़ोन बता दो, बात का समय तय करो, और जो वादा करो, निभाओ।", "text": "Time zone bata do, baat ka samay tay karo, aur jo wada karo, nibhao.", "action": "point", "framing": "medium"}, {"say": "दूरी मील की होती है, दिल की नहीं।", "text": "Doori meel ki hoti hai, dil ki nahin.", "action": "heart", "framing": "close"}], "cta": {"say": "दूर के रिश्ते में तुम्हें सबसे मुश्किल क्या लगता है? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Door ke rishte mein tumhe sabse mushkil kya lagta hai? Comment karo, follow, like, share karo!"}, "caption": "Long distance works with honesty, clear timings and kept promises.", "hashtags": ["#Chandigarh", "#LongDistance", "#RoseGarden", "#HonestyMatters", "#ChandigarhReels"]},
-{"day": 20, "title": "Sorry jo sachcha ho", "location": "sector_cafe", "lines": [{"say": "सेक्टर कैफे में चाय पर आज एक माफ़ी की कहानी।", "text": "Sector cafe mein chai par aaj ek maafi ki kahani.", "action": "wave", "framing": "wide"}, {"say": "दोस्त बोला, सॉरी, पर अगर तुम बुरा मानो तो। यह माफ़ी नहीं, बहाना है।", "text": "Dost bola, sorry, par agar tum bura maano toh. Yeh maafi nahin, bahana hai.", "action": "shrug", "framing": "medium"}, {"say": "सच्ची माफ़ी में बोलो, मुझसे गलती हुई, और मैं आगे ध्यान रखूँगा।", "text": "Sachchi maafi mein bolo, mujhse galti hui, aur main aage dhyan rakhunga.", "action": "talk", "framing": "medium"}, {"say": "दिल से माफ़ी माँगना कमज़ोरी नहीं, हिम्मत है।", "text": "Dil se maafi maangna kamzori nahin, himmat hai.", "action": "heart", "framing": "close"}], "cta": {"say": "आखिरी बार किसे सॉरी बोला था? कमेंट में बताओ, फॉलो, लाइक, शेयर करो!", "text": "Aakhri baar kise sorry bola tha? Comment mein batao, follow, like, share karo!"}, "caption": "A real apology owns the mistake. No if, no but.", "hashtags": ["#Chandigarh", "#SayingSorry", "#RelationshipAdvice", "#EmotionalMaturity", "#SingleInChandigarh"]},
-{"day": 21, "title": "Jalan ho toh baat karo", "location": "panjab_university", "lines": [{"say": "पंजाब यूनिवर्सिटी में दो दोस्तों का झगड़ा सुना, वजह थी जलन।", "text": "Panjab University mein do doston ka jhagda suna, wajah thi jalan.", "action": "walk", "framing": "wide"}, {"say": "जलन आए तो इंसान है, पर रोक-टोक करना और हुक्म चलाना गलत है।", "text": "Jalan aaye toh insaan hai, par rok-tok karna aur hukm chalana galat hai.", "action": "point", "framing": "medium"}, {"say": "शांति से कहो, मुझे ऐसा लगा, और सामने वाले की बात भी सुनो।", "text": "Shanti se kaho, mujhe aisa laga, aur saamne wale ki baat bhi suno.", "action": "talk", "framing": "medium"}, {"say": "बात करने से भरोसा बढ़ता है, कंट्रोल से टूटता है।", "text": "Baat karne se bharosa badhta hai, control se tootta hai.", "action": "heart", "framing": "close"}], "cta": {"say": "जलन होने पर तुम क्या करते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Jalan hone par tum kya karte ho? Comment karo, follow, like, share karo!"}, "caption": "Jealousy is a feeling, not a licence. Talk calmly, never control.", "hashtags": ["#Chandigarh", "#PanjabUniversity", "#HealthyRelationships", "#TalkItOut", "#ChandigarhReels"]},
-{"day": 22, "title": "Phone mat kholo", "location": "sukhna_lake", "lines": [{"say": "ओए सुखना झील! आज एक सीधी बात, किसी का फोन चुपके से मत देखो।", "text": "Oye Sukhna Jheel! Aaj ek seedhi baat, kisi ka phone chupke se mat dekho.", "action": "wave", "framing": "wide"}, {"say": "शक हो तो पूछ लो, फोन खँगालना भरोसे की चोरी है।", "text": "Shak ho toh puchh lo, phone khangalna bharose ki chori hai.", "action": "shrug", "framing": "medium"}, {"say": "हर किसी की अपनी प्राइवेसी होती है, उसकी इज़्ज़त करो।", "text": "Har kisi ki apni privacy hoti hai, uski izzat karo.", "action": "talk", "framing": "medium"}, {"say": "भरोसा माँगा नहीं जाता, कमाया जाता है।", "text": "Bharosa maanga nahin jaata, kamaya jaata hai.", "action": "wink", "framing": "close"}], "cta": {"say": "क्या प्राइवेसी रिश्ते में ज़रूरी है? कमेंट में हाँ या ना, फिर फॉलो, लाइक, शेयर करो!", "text": "Kya privacy rishte mein zaroori hai? Comment mein haan ya na, phir follow, like, share karo!"}, "caption": "Do not read their phone. Ask, talk, and respect privacy.", "hashtags": ["#Chandigarh", "#SukhnaLake", "#Privacy", "#TrustMatters", "#SingleInChandigarh"]},
-{"day": 23, "title": "Paise ki baat pyaar se", "location": "rock_garden", "lines": [{"say": "रॉक गार्डन में एक बात जो सब सोचते हैं, पर कहते नहीं, पैसे की!", "text": "Rock Garden mein ek baat jo sab sochte hain, par kehte nahin, paise ki!", "action": "laugh", "framing": "wide"}, {"say": "खर्च और बजट की बात जल्दी, पर प्यार से करो, ताकि कोई हैरान न हो।", "text": "Kharch aur budget ki baat jaldi, par pyaar se karo, taaki koi hairaan na ho.", "action": "talk", "framing": "medium"}, {"say": "और याद रखो, किसी से पैसे कभी मत माँगो, न ही किसी को भेजो।", "text": "Aur yaad rakho, kisi se paise kabhi mat maango, na hi kisi ko bhejo.", "action": "point", "framing": "medium"}, {"say": "साफ़ बात, साफ़ रिश्ता।", "text": "Saaf baat, saaf rishta.", "action": "wink", "framing": "close"}], "cta": {"say": "पैसे की बात पर तुम्हारी राय क्या है? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Paise ki baat par tumhari raay kya hai? Comment karo, follow, like, share karo!"}, "caption": "Talk about spending kindly and early. Never ask for or send money to a date.", "hashtags": ["#Chandigarh", "#RockGarden", "#MoneyTalk", "#DateSafety", "#ChandigarhReels"]},
-{"day": 24, "title": "Dost ho toh saaf bolo", "location": "sector17_plaza", "lines": [{"say": "सेक्टर सत्रह का फव्वारा देखो, और सुनो, एक दोस्त के साथ क्या हुआ!", "text": "Sector seventeen ka fawwara dekho, aur suno, ek dost ke saath kya hua!", "action": "wave", "framing": "wide"}, {"say": "उसे लगा कि सामने वाली उसे पसंद करती है, पर वह सिर्फ दोस्त थी।", "text": "Use laga ki saamne wali use pasand karti hai, par woh sirf dost thi.", "action": "shrug", "framing": "medium"}, {"say": "अगर तुम्हें सिर्फ दोस्ती चाहिए, तो प्यार से और साफ़ बता दो।", "text": "Agar tumhe sirf dosti chahiye, toh pyaar se aur saaf bata do.", "action": "talk", "framing": "medium"}, {"say": "सच्चा जवाब देर से भी दर्द कम देता है।", "text": "Sachcha jawab der se bhi dard kam deta hai.", "action": "heart", "framing": "close"}], "cta": {"say": "दोस्ती और प्यार में तुम क्या चुनोगे? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Dosti aur pyaar mein tum kya chunoge? Comment karo, follow, like, share karo!"}, "caption": "Only friends? Say it clearly and kindly. Clear answers hurt less.", "hashtags": ["#Chandigarh", "#Sector17", "#FriendZone", "#HonestyMatters", "#SingleInChandigarh"]},
-{"day": 25, "title": "Asli photo, asli tum", "location": "elante_mall", "lines": [{"say": "एलांते मॉल की रोशनी में एक सेल्फी, पर यह असली है!", "text": "Elante Mall ki roshni mein ek selfie, par yeh asli hai!", "action": "wink", "framing": "wide"}, {"say": "ऑनलाइन प्रोफाइल पर अपनी असली फोटो लगाओ, किसी और की नहीं।", "text": "Online profile par apni asli photo lagao, kisi aur ki nahin.", "action": "point", "framing": "medium"}, {"say": "और किसी की प्रोफाइल अजीब लगे, तो रिपोर्ट करो और उससे दूर रहो।", "text": "Aur kisi ki profile ajeeb lage, toh report karo aur usse door raho.", "action": "talk", "framing": "medium"}, {"say": "असली तुम, असली मुलाकात।", "text": "Asli tum, asli mulaqat.", "action": "heart", "framing": "close"}], "cta": {"say": "तुम्हारी सबसे असली फोटो कौन सी है? कमेंट में बताओ, फॉलो, लाइक, शेयर करो!", "text": "Tumhari sabse asli photo kaun si hai? Comment mein batao, follow, like, share karo!"}, "caption": "Use real photos on dating apps. Report fake profiles and stay safe online.", "hashtags": ["#Chandigarh", "#ElanteMall", "#OnlineDating", "#BeReal", "#ChandigarhReels"]},
-{"day": 26, "title": "Pehle video call", "location": "rose_garden", "lines": [{"say": "गुलाबों के बीच एक ज़रूरी टिप, ऑनलाइन मैच से मिलने से पहले!", "text": "Gulabon ke beech ek zaroori tip, online match se milne se pehle!", "action": "wave", "framing": "wide"}, {"say": "पहले वीडियो कॉल कर लो, ताकि पता चले कि इंसान असली है और जैसा बताया वैसा है।", "text": "Pehle video call kar lo, taaki pata chale ki insaan asli hai aur jaisa bataya waisa hai.", "action": "point", "framing": "medium"}, {"say": "और कॉल पर अपना पता, बैंक या ओटीपी कभी मत बताओ।", "text": "Aur call par apna pata, bank ya OTP kabhi mat batao.", "action": "shrug", "framing": "medium"}, {"say": "पहले स्क्रीन पर मिलो, फिर सामने।", "text": "Pehle screen par milo, phir saamne.", "action": "wink", "framing": "close"}], "cta": {"say": "क्या तुमने कभी वीडियो कॉल से पहले किसी से मुलाकात की है? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Kya tumne kabhi video call se pehle kisi se mulaqat ki hai? Comment karo, follow, like, share karo!"}, "caption": "Video call before meeting an online match. Never share OTP or bank details.", "hashtags": ["#Chandigarh", "#RoseGarden", "#OnlineSafety", "#DatingTips", "#SingleInChandigarh"]},
-{"day": 27, "title": "Waqt par pahuncho", "location": "sector_cafe", "lines": [{"say": "ओए! सेक्टर कैफे के बाहर एक बंदा भागता हुआ आया, चालीस मिनट देर से!", "text": "Oye! Sector cafe ke baahar ek banda bhagta hua aaya, chaalees minute der se!", "action": "laugh", "framing": "wide"}, {"say": "डेट पर समय पर पहुँचो, यह इज़्ज़त की पहली निशानी है।", "text": "Date par samay par pahuncho, yeh izzat ki pehli nishaani hai.", "action": "point", "framing": "medium"}, {"say": "और देर हो रही हो, तो पहले ही मैसेज कर दो, इंतज़ार मत करवाओ।", "text": "Aur der ho rahi ho, toh pehle hi message kar do, intezaar mat karwao.", "action": "talk", "framing": "medium"}, {"say": "समय देना, प्यार देना है।", "text": "Samay dena, pyaar dena hai.", "action": "heart", "framing": "close"}], "cta": {"say": "तुम डेट पर कितनी देर से पहुँचे हो? सच बताओ, कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Tum date par kitni der se pahunche ho? Sach batao, comment karo, follow, like, share karo!"}, "caption": "Be on time, and text early if you are late. Respect starts with time.", "hashtags": ["#Chandigarh", "#DateEtiquette", "#PunctualityMatters", "#DatingTips", "#ChandigarhReels"]},
-{"day": 28, "title": "Shaam ki date, roshan jagah", "location": "panjab_university", "lines": [{"say": "पंजाब यूनिवर्सिटी की शाम, सड़कें सुनहरी, और एक ज़रूरी बात!", "text": "Panjab University ki shaam, sadkein sunehri, aur ek zaroori baat!", "action": "walk", "framing": "wide"}, {"say": "शाम की डेट के लिए रोशनी वाली, भीड़ वाली जगह चुनो।", "text": "Shaam ki date ke liye roshni wali, bheed wali jagah chuno.", "action": "point", "framing": "medium"}, {"say": "लौटने का साधन पहले से सोच लो, और अपने भरोसे की किसी को खबर दो।", "text": "Lautne ka saadhan pehle se soch lo, aur apne bharose ki kisi ko khabar do.", "action": "talk", "framing": "medium"}, {"say": "सुरक्षित डेट ही सबसे मज़ेदार डेट है।", "text": "Surakshit date hi sabse mazedaar date hai.", "action": "wink", "framing": "close"}], "cta": {"say": "शाम की डेट के लिए तुम्हारी पसंदीदा जगह कौन सी है? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Shaam ki date ke liye tumhari pasandida jagah kaun si hai? Comment karo, follow, like, share karo!"}, "caption": "Pick a lit, busy place for evening dates and plan your ride home.", "hashtags": ["#Chandigarh", "#PanjabUniversity", "#SafeDates", "#EveningDate", "#SingleInChandigarh"]},
-{"day": 29, "title": "Apne shauk mat chhodo", "location": "sukhna_lake", "lines": [{"say": "सुखना झील पर सुबह की सैर, और मेरी एक सहेली अपना सारा शौक छोड़ बैठी थी।", "text": "Sukhna Jheel par subah ki sair, aur meri ek saheli apna saara shauk chhod baithi thi.", "action": "walk", "framing": "wide"}, {"say": "किसी को खुश करने के लिए अपने शौक मत छोड़ो।", "text": "Kisi ko khush karne ke liye apne shauk mat chhodo.", "action": "shrug", "framing": "medium"}, {"say": "जो तुम्हें तुम्हारे शौक के साथ अपनाए, वही सही है।", "text": "Jo tumhe tumhare shauk ke saath apnaye, wahi sahi hai.", "action": "point", "framing": "medium"}, {"say": "खुद जैसे रहो, वही सबसे खूबसूरत है।", "text": "Khud jaise raho, wahi sabse khoobsurat hai.", "action": "heart", "framing": "close"}], "cta": {"say": "तुम्हारा सबसे पसंदीदा शौक क्या है? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Tumhara sabse pasandida shauk kya hai? Comment karo, follow, like, share karo!"}, "caption": "Own your hobbies. The right person loves the real you.", "hashtags": ["#Chandigarh", "#SukhnaLake", "#BeYourself", "#OwnYourHobbies", "#ChandigarhReels"]},
-{"day": 30, "title": "Na sunna bhi seekho", "location": "rock_garden", "lines": [{"say": "रॉक गार्डन में एक पत्थर की मूर्ति देखी, उसकी तरह शांत रहना सीखो!", "text": "Rock Garden mein ek patthar ki murti dekhi, uski tarah shaant rehna seekho!", "action": "laugh", "framing": "wide"}, {"say": "अगर किसी ने मना कर दिया, तो बुरा लगना ठीक है, पर पीछा करना नहीं।", "text": "Agar kisi ne mana kar diya, toh bura lagna theek hai, par peecha karna nahin.", "action": "talk", "framing": "medium"}, {"say": "एक गहरी साँस लो, शुक्रिया बोलो, और आगे बढ़ो, यह तुम्हारी हार नहीं है।", "text": "Ek gehri saans lo, shukriya bolo, aur aage badho, yeh tumhari haar nahin hai.", "action": "think", "framing": "medium"}, {"say": "ना को इज़्ज़त देना, तुम्हें बड़ा बनाता है।", "text": "Na ko izzat dena, tumhe bada banata hai.", "action": "heart", "framing": "close"}], "cta": {"say": "मना होने पर तुम खुद को कैसे संभालते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!", "text": "Mana hone par tum khud ko kaise sambhalte ho? Comment karo, follow, like, share karo!"}, "caption": "Rejection hurts, but handle it with grace. Respect the no and move on.", "hashtags": ["#Chandigarh", "#RockGarden", "#Rejection", "#EmotionalStrength", "#SingleInChandigarh"]}
-]}
+{
+  "episodes": [
+    {
+      "day": 1,
+      "title": "Pehli mulaqat public jagah par",
+      "location": "sukhna_lake",
+      "lines": [
+        {
+          "say": "ओए चंडीगढ़ वालो, सुखना झील से एक सच्ची बात सुनो!",
+          "text": "Oye Chandigarh walo, Sukhna Jheel se ek sachchi baat suno!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "पहली मुलाकात हमेशा पब्लिक जगह पर रखो, जैसे यहाँ।",
+          "text": "Pehli mulaqat hamesha public jagah par rakho, jaise yahan.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "घरवालों या दोस्त को बता दो कि कहाँ जा रहे हो।",
+          "text": "Gharwalon ya dost ko bata do ki kahan ja rahe ho.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "और अगर मन न माने, तो प्यार से ना कह दो।",
+          "text": "Aur agar man na maane, toh pyaar se na keh do.",
+          "action": "shrug",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "सिंगल हो और चंडीगढ़ से? फॉलो, कमेंट, लाइक और शेयर करो!",
+        "text": "Single ho aur Chandigarh se? Follow, comment, like aur share karo!"
+      },
+      "caption": "Pehli date? Public jagah choose karo, kisi apne ko batao, aur apni comfort sabse upar rakho.",
+      "hashtags": [
+        "#Chandigarh",
+        "#DatingTips",
+        "#SukhnaLake",
+        "#SingleInChandigarh",
+        "#Reels"
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Saaf bolo, kya chahiye",
+      "location": "rock_garden",
+      "lines": [
+        {
+          "say": "सुनो सुनो! रॉक गार्डन में पत्थर भी सीधी बात करते हैं।",
+          "text": "Suno suno! Rock Garden mein patthar bhi seedhi baat karte hain.",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "तो तुम भी पहले दिन ईमानदारी से बताओ, तुम्हें क्या चाहिए।",
+          "text": "Toh tum bhi pehle din imaandaari se batao, tumhe kya chahiye.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "सीरियस रिश्ता या बस दोस्ती, दोनों ठीक हैं, बस सच बोलो।",
+          "text": "Serious rishta ya bas dosti, dono theek hain, bas sach bolo.",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "झूठ पर बना रिश्ता, रेत के महल जैसा होता है।",
+          "text": "Jhooth par bana rishta, ret ke mahal jaisa hota hai.",
+          "action": "shrug",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "चंडीगढ़ में सिंगल हो? कमेंट में बताओ, फिर फॉलो, लाइक, शेयर करो!",
+        "text": "Chandigarh mein single ho? Comment mein batao, phir follow, like, share karo!"
+      },
+      "caption": "Honesty first. Pehle din bol do tum kya dhoondh rahe ho, dono ka time bachega.",
+      "hashtags": [
+        "#Chandigarh",
+        "#RockGarden",
+        "#HonestyMatters",
+        "#RelationshipTips",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Na ka matlab na",
+      "location": "sector17_plaza",
+      "lines": [
+        {
+          "say": "सेक्टर सत्रह की रौनक देखी? यहाँ आज एक ज़रूरी बात है!",
+          "text": "Sector seventeen ki raunak dekhi? Yahan aaj ek zaroori baat hai!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "अगर कोई ना बोले, तो बात वहीं खत्म, बिना बहस के।",
+          "text": "Agar koi na bole, toh baat wahin khatam, bina behes ke.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "ना सुनकर मुस्कुरा के पीछे हटना, यही असली स्टाइल है।",
+          "text": "Na sunkar muskura ke peeche hatna, yahi asli style hai.",
+          "action": "wink",
+          "framing": "medium"
+        },
+        {
+          "say": "रिस्पेक्ट वाला बंदा हमेशा याद रहता है।",
+          "text": "Respect wala banda hamesha yaad rehta hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "क्या तुम भी रिस्पेक्ट मानते हो? फॉलो, कमेंट, लाइक, शेयर करो, चंडीगढ़ वालो!",
+        "text": "Kya tum bhi respect maante ho? Follow, comment, like, share karo, Chandigarh walo!"
+      },
+      "caption": "No means no. Respect karna sabse attractive cheez hai.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Sector17",
+        "#RespectAlways",
+        "#DatingAdvice",
+        "#ChandigarhLife"
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Plan milke banao",
+      "location": "elante_mall",
+      "lines": [
+        {
+          "say": "मॉल में घूमते हुए सोचा, डेट का प्लान कौन बनाए?",
+          "text": "Mall mein ghoomte hue socha, date ka plan kaun banaye?",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "जवाब आसान है, दोनों मिलके! पूछो, तुम्हें क्या पसंद है?",
+          "text": "Jawab aasaan hai, dono milke! Poochho, tumhe kya pasand hai?",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "बजट पहले ही खुलकर बात कर लो, कोई शर्म नहीं।",
+          "text": "Budget pehle hi khulkar baat kar lo, koi sharm nahin.",
+          "action": "point",
+          "framing": "close"
+        },
+        {
+          "say": "जब दोनों की मर्ज़ी हो, तभी तो असली मज़ा आता है।",
+          "text": "Jab dono ki marzi ho, tabhi toh asli maza aata hai.",
+          "action": "laugh",
+          "framing": "wide"
+        }
+      ],
+      "cta": {
+        "say": "सिंगल और चंडीगढ़ से हो? अपना फेवरेट डेट स्पॉट कमेंट करो, फॉलो और शेयर भी!",
+        "text": "Single aur Chandigarh se ho? Apna favourite date spot comment karo, follow aur share bhi!"
+      },
+      "caption": "Date plan ek team kaam hai. Poochho, suno, aur milke decide karo.",
+      "hashtags": [
+        "#Chandigarh",
+        "#DateIdeas",
+        "#MallDate",
+        "#CoupleGoals",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Poochkar hi chhuo",
+      "location": "rose_garden",
+      "lines": [
+        {
+          "say": "गुलाबों के बीच खड़ी हूँ, और एक बात गुलाब जैसी मीठी बोलूँगी।",
+          "text": "Gulabon ke beech khadi hoon, aur ek baat gulab jaisi meethi bolungi.",
+          "action": "heart",
+          "framing": "wide"
+        },
+        {
+          "say": "हाथ पकड़ना हो या फोटो खींचनी हो, पहले पूछो।",
+          "text": "Haath pakadna ho ya photo kheenchni ho, pehle poochho.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "हाँ मिले तो बढ़िया, ना मिले तो भी मुस्कुराओ।",
+          "text": "Haan mile toh badhiya, na mile toh bhi muskurao.",
+          "action": "wink",
+          "framing": "medium"
+        },
+        {
+          "say": "सहमति से हर पल और खूबसूरत बन जाता है।",
+          "text": "Sehmati se har pal aur khoobsurat ban jaata hai.",
+          "action": "talk",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "है कोई सिंगल चंडीगढ़िया? फॉलो करो, कमेंट करो, लाइक और शेयर भी करो!",
+        "text": "Hai koi single Chandigarhiya? Follow karo, comment karo, like aur share bhi karo!"
+      },
+      "caption": "Consent is cute. Hamesha pooch ke aage badho.",
+      "hashtags": [
+        "#Chandigarh",
+        "#RoseGarden",
+        "#ConsentMatters",
+        "#HealthyRelationships",
+        "#Reels"
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Ghosting nahin, saaf jawab",
+      "location": "sector_cafe",
+      "lines": [
+        {
+          "say": "कैफ़े में चाय के साथ आज की टिप गरमा-गरम है!",
+          "text": "Cafe mein chai ke saath aaj ki tip garma-garam hai!",
+          "action": "laugh",
+          "framing": "medium"
+        },
+        {
+          "say": "अगर बात आगे नहीं बढ़ानी, तो गायब मत हो जाओ।",
+          "text": "Agar baat aage nahin badhani, toh gayab mat ho jao.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "एक सीधा, नरम सा मैसेज भेज दो, धन्यवाद, पर मुझे नहीं जमा।",
+          "text": "Ek seedha, naram sa message bhej do, dhanyavaad, par mujhe nahin jama.",
+          "action": "talk",
+          "framing": "close"
+        },
+        {
+          "say": "सामने वाले का वक़्त और दिल, दोनों की इज़्ज़त करो।",
+          "text": "Saamne wale ka waqt aur dil, dono ki izzat karo.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "क्या तुमने कभी घोस्टिंग झेली है? कमेंट करो, और फॉलो, लाइक, शेयर करो!",
+        "text": "Kya tumne kabhi ghosting jheli hai? Comment karo, aur follow, like, share karo!"
+      },
+      "caption": "Ghosting se better hai ek kind, clear message. Chai peete peete yaad rakhna.",
+      "hashtags": [
+        "#Chandigarh",
+        "#CafeVibes",
+        "#NoGhosting",
+        "#DatingTips",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 7,
+      "title": "Dheere dheere jaano",
+      "location": "panjab_university",
+      "lines": [
+        {
+          "say": "पंजाब यूनिवर्सिटी की सड़कों पर चलते हुए एक सबक याद आया।",
+          "text": "Panjab University ki sadkon par chalte hue ek sabak yaad aaya.",
+          "action": "walk",
+          "framing": "wide"
+        },
+        {
+          "say": "किसी को जानने में जल्दी मत करो, वक़्त दो।",
+          "text": "Kisi ko jaanne mein jaldi mat karo, waqt do.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "बार-बार पीछा करना या चेक करना, यह प्यार नहीं, बेचैनी है।",
+          "text": "Baar-baar peecha karna ya check karna, yeh pyaar nahin, bechaini hai.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "भरोसा धीरे-धीरे बनता है, और यही टिकता है।",
+          "text": "Bharosa dheere-dheere banta hai, aur yahi tikta hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "सिंगल हो, चंडीगढ़ से हो? इस हफ़्ते की सीरीज़ पसंद आई तो फॉलो, लाइक, शेयर करो, कमेंट में बताओ!",
+        "text": "Single ho, Chandigarh se ho? Is hafte ki series pasand aayi toh follow, like, share karo, comment mein batao!"
+      },
+      "caption": "Trust ko time do. Control nahin, comfort banao. Week one complete, aage aur episodes aa rahe hain!",
+      "hashtags": [
+        "#Chandigarh",
+        "#PanjabUniversity",
+        "#TrustTakesTime",
+        "#RelationshipAdvice",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 8,
+      "title": "Location dost ko bhejo",
+      "location": "sukhna_lake",
+      "lines": [
+        {
+          "say": "ओए! सुखना झील पर मेरी सहेली बोली, डेट पर जा रही हूँ, पर किसी को बताया नहीं।",
+          "text": "Oye! Sukhna Jheel par meri saheli boli, date par ja rahi hoon, par kisi ko bataya nahin.",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "मैंने कहा, पागल है क्या? पहले दोस्त को बता।",
+          "text": "Maine kaha, pagal hai kya? Pehle dost ko bata.",
+          "action": "laugh",
+          "framing": "medium"
+        },
+        {
+          "say": "जगह का नाम और टाइम भेज दो, चाहो तो लाइव लोकेशन भी।",
+          "text": "Jagah ka naam aur time bhej do, chaho toh live location bhi.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "सुरक्षा कोई शक नहीं, समझदारी है।",
+          "text": "Suraksha koi shak nahin, samajhdaari hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "आखिरी बार किसे बताकर डेट पर गए थे? कमेंट करो, फिर फॉलो, लाइक, शेयर करो!",
+        "text": "Aakhri baar kise bata kar date par gaye the? Comment karo, phir follow, like, share karo!"
+      },
+      "caption": "Date se pehle kisi apne ko jagah aur time batao. Safety is smart.",
+      "hashtags": [
+        "#Chandigarh",
+        "#DateSafety",
+        "#SukhnaLake",
+        "#DatingTips",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 9,
+      "title": "Tareef insaan ki, body ki nahin",
+      "location": "rock_garden",
+      "lines": [
+        {
+          "say": "सुनो सुनो! रॉक गार्डन में एक भाई साहब ने तारीफ करने की कोशिश की, और गड़बड़ हो गई।",
+          "text": "Suno suno! Rock Garden mein ek bhai sahab ne tareef karne ki koshish ki, aur gadbad ho gayi.",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "तारीफ करनी है तो इंसान की करो, शरीर की नहीं।",
+          "text": "Tareef karni hai toh insaan ki karo, sharir ki nahin.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "जैसे, तुम्हारी हँसी बहुत प्यारी है, या तुम्हारी बातें मज़ेदार हैं।",
+          "text": "Jaise, tumhari hansi bahut pyaari hai, ya tumhari baatein mazedaar hain.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "सच्ची तारीफ दिल छूती है, बेहूदा बात नहीं।",
+          "text": "Sachchi tareef dil chhooti hai, behooda baat nahin.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "आखिरी बार किसने तुम्हारी कौन सी बात की तारीफ की? कमेंट में बताओ, फॉलो, लाइक, शेयर करो!",
+        "text": "Aakhri baar kisne tumhari kaun si baat ki tareef ki? Comment mein batao, follow, like, share karo!"
+      },
+      "caption": "Compliment the person, not the body. Simple, kind, respectful.",
+      "hashtags": [
+        "#Chandigarh",
+        "#RockGarden",
+        "#RespectfulDating",
+        "#Compliments",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 10,
+      "title": "Pehli coffee, phone door",
+      "location": "sector17_plaza",
+      "lines": [
+        {
+          "say": "ओए सेक्टर सत्रह वालो! आज का किस्सा फोन के बारे में है।",
+          "text": "Oye Sector seventeen walo! Aaj ka kissa phone ke baare mein hai.",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "कल एक जोड़ा दिखा, दोनों फोन में, कॉफी ठंडी हो गई।",
+          "text": "Kal ek joda dikha, dono phone mein, coffee thandi ho gayi.",
+          "action": "laugh",
+          "framing": "medium"
+        },
+        {
+          "say": "पहली कॉफी पर फोन जेब में रखो, सामने वाले को पूरा ध्यान दो।",
+          "text": "Pehli coffee par phone jeb mein rakho, saamne wale ko poora dhyan do.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "ध्यान देना सबसे बड़ी तारीफ है।",
+          "text": "Dhyan dena sabse badi tareef hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम डेट पर फोन कितनी बार देखते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum date par phone kitni baar dekhte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Phone away for the first coffee. Full attention is the best compliment.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Sector17",
+        "#PhoneDown",
+        "#DatingTips",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 11,
+      "title": "Purane ki tulna nahin",
+      "location": "elante_mall",
+      "lines": [
+        {
+          "say": "एलांते मॉल में आज मैंने एक अजीब बात सुनी।",
+          "text": "Elante Mall mein aaj maine ek ajeeb baat suni.",
+          "action": "walk",
+          "framing": "wide"
+        },
+        {
+          "say": "एक बंदा बोल रहा था, मेरी एक्स तो ऐसा नहीं करती थी।",
+          "text": "Ek banda bol raha tha, meri ex toh aisa nahin karti thi.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "नए इंसान की पुराने से तुलना मत करो, यह अन्याय है।",
+          "text": "Naye insaan ki purane se tulna mat karo, yeh anyay hai.",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "हर कहानी अलग है, नए पन्ने को मौका दो।",
+          "text": "Har kahani alag hai, naye panne ko mauka do.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "पुरानी बातें भूलकर नया शुरू करना आसान है या मुश्किल? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Purani baatein bhool kar naya shuru karna aasaan hai ya mushkil? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Do not compare your date to your ex. Give the new person a fair chance.",
+      "hashtags": [
+        "#Chandigarh",
+        "#ElanteMall",
+        "#NewBeginnings",
+        "#RelationshipAdvice",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 12,
+      "title": "Bill ki baat saaf",
+      "location": "rose_garden",
+      "lines": [
+        {
+          "say": "ओए! रोज़ गार्डन में एक सवाल मिला, बिल कौन देगा?",
+          "text": "Oye! Rose Garden mein ek sawaal mila, bill kaun dega?",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "मेरा जवाब सीधा है, जो दोनों को ठीक लगे, वही सही।",
+          "text": "Mera jawab seedha hai, jo dono ko theek lage, wahi sahi.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "चाहो तो बराबर बाँट लो, या बारी-बारी से दो, बस प्यार से पूछ लो।",
+          "text": "Chaho toh barabar baant lo, ya baari-baari se do, bas pyaar se puchh lo.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "बात साफ हो तो मन भी साफ रहता है।",
+          "text": "Baat saaf ho toh man bhi saaf rehta hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारे हिसाब से बिल कैसे बँटना चाहिए? कमेंट में लड़ो मत, बताओ! फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhare hisaab se bill kaise bantna chahiye? Comment mein ladho mat, batao! Follow, like, share karo!"
+      },
+      "caption": "Split the bill, take turns, or one treats. Just agree kindly, no assumptions.",
+      "hashtags": [
+        "#Chandigarh",
+        "#RoseGarden",
+        "#DateEtiquette",
+        "#DatingTips",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 13,
+      "title": "Busy ho toh bata do",
+      "location": "sector_cafe",
+      "lines": [
+        {
+          "say": "चाय की भाप के साथ आज एक किस्सा, सेक्टर कैफे से!",
+          "text": "Chai ki bhaap ke saath aaj ek kissa, Sector cafe se!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "मेरी दोस्त को तीन दिन से जवाब नहीं मिला, और वह बैठी सोच रही है।",
+          "text": "Meri dost ko teen din se jawab nahin mila, aur woh baithi soch rahi hai.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "अगर काम में फँसे हो, तो बस लिख दो, आज बिज़ी हूँ, शाम को बात करता हूँ।",
+          "text": "Agar kaam mein phanse ho, toh bas likh do, aaj busy hoon, shaam ko baat karta hoon.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "चुप्पी से बेहतर एक सच्चा मैसेज है।",
+          "text": "Chuppi se behtar ek sachcha message hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुमने कभी जवाब देने में देर की है? सच बताओ, कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumne kabhi jawab dene mein der ki hai? Sach batao, comment karo, follow, like, share karo!"
+      },
+      "caption": "If you are busy, say so. One honest line beats days of silence.",
+      "hashtags": [
+        "#Chandigarh",
+        "#NoGhosting",
+        "#TextEtiquette",
+        "#RelationshipTips",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 14,
+      "title": "Sawaal pucho, dhyan se suno",
+      "location": "panjab_university",
+      "lines": [
+        {
+          "say": "पंजाब यूनिवर्सिटी की बेंच पर बैठकर एक राज़ बताती हूँ।",
+          "text": "Panjab University ki bench par baithkar ek raaz batati hoon.",
+          "action": "walk",
+          "framing": "wide"
+        },
+        {
+          "say": "अच्छी बातचीत का राज़ है, खुले सवाल पूछो, फिर पूरे ध्यान से सुनो।",
+          "text": "Achchhi baatcheet ka raaz hai, khule sawaal puchho, phir poore dhyan se suno.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "हाँ या ना वाले सवाल नहीं, जैसे, तुम्हें क्या करना सबसे ज़्यादा पसंद है?",
+          "text": "Haan ya na wale sawaal nahin, jaise, tumhe kya karna sabse zyada pasand hai?",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "जो सुनता है, वही दिल जीतता है।",
+          "text": "Jo sunta hai, wahi dil jeetta hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "आज तुम कौन सा सवाल पूछोगे? कमेंट में लिखो, फिर फॉलो, लाइक, शेयर करो!",
+        "text": "Aaj tum kaun sa sawaal puchhoge? Comment mein likho, phir follow, like, share karo!"
+      },
+      "caption": "Ask open questions and really listen. Listening wins hearts.",
+      "hashtags": [
+        "#Chandigarh",
+        "#PanjabUniversity",
+        "#GoodConversation",
+        "#DatingTips",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 15,
+      "title": "Green flag, red flag",
+      "location": "sukhna_lake",
+      "lines": [
+        {
+          "say": "ओए सुखना झील! आज झंडों की बात होगी, हरे और लाल!",
+          "text": "Oye Sukhna Jheel! Aaj jhandon ki baat hogi, hare aur laal!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "हरा झंडा, जो तुम्हारी ना सुनकर मान ले और तुम्हारा वक़्त माने।",
+          "text": "Hara jhanda, jo tumhari na sunkar maan le aur tumhara waqt maane.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "लाल झंडा, जो बात-बात पर चिल्लाए, झूठ बोले या तुम्हें अकेला करे।",
+          "text": "Laal jhanda, jo baat-baat par chillaye, jhooth bole ya tumhe akela kare.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "लाल झंडा दिखे तो रुको, सोचो, और ज़रूरत हो तो दूर हो जाओ।",
+          "text": "Laal jhanda dikhe toh ruko, socho, aur zaroorat ho toh door ho jao.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "एक हरा झंडा कमेंट में लिखो जो तुम्हें पसंद है! फॉलो, लाइक, शेयर भी करो!",
+        "text": "Ek hara jhanda comment mein likho jo tumhe pasand hai! Follow, like, share bhi karo!"
+      },
+      "caption": "Green flags: respect, honesty, listening. Red flags: shouting, lies, isolating you.",
+      "hashtags": [
+        "#Chandigarh",
+        "#GreenFlags",
+        "#RedFlags",
+        "#RelationshipAdvice",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 16,
+      "title": "Apni seema pehle jaano",
+      "location": "rock_garden",
+      "lines": [
+        {
+          "say": "रॉक गार्डन में एक मेहराब से गुज़रते हुए सोचा, आज सीमाओं की बात करूँ।",
+          "text": "Rock Garden mein ek mehraab se guzarte hue socha, aaj seemaon ki baat karun.",
+          "action": "walk",
+          "framing": "wide"
+        },
+        {
+          "say": "डेट से पहले खुद से पूछो, मुझे क्या ठीक लगता है और क्या नहीं?",
+          "text": "Date se pehle khud se puchho, mujhe kya theek lagta hai aur kya nahin?",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "जो ठीक न लगे, उसे साफ़ और प्यार से कह दो, यह तुम्हारा हक़ है।",
+          "text": "Jo theek na lage, use saaf aur pyaar se keh do, yeh tumhara haq hai.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "तुम्हारी सीमा तुम्हारी इज़्ज़त है।",
+          "text": "Tumhari seema tumhari izzat hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारी एक सीमा क्या है जो तुम हमेशा रखते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhari ek seema kya hai jo tum hamesha rakhte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Know your boundaries before the date and say them kindly. They are your right.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Boundaries",
+        "#RockGarden",
+        "#SelfRespect",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 17,
+      "title": "I love you ko time do",
+      "location": "sector17_plaza",
+      "lines": [
+        {
+          "say": "ओए सेक्टर सत्रह! फव्वारे के पास एक फिल्मी सीन देखा, तीसरी मुलाकात और बंदा बोला, आई लव यू!",
+          "text": "Oye Sector seventeen! Fawware ke paas ek filmi scene dekha, teesri mulaqat aur banda bola, I love you!",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "मैं भी फिल्मी हूँ, पर असली प्यार जल्दी में नहीं बोला जाता।",
+          "text": "Main bhi filmi hoon, par asli pyaar jaldi mein nahin bola jaata.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "जब तक तुम सच में समझो नहीं, तब तक यह शब्द संभालकर रखो।",
+          "text": "Jab tak tum sach mein samjho nahin, tab tak yeh shabd sambhal kar rakho.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "सच्चे शब्द देर से आएँ, तो भी कीमती होते हैं।",
+          "text": "Sachche shabd der se aayein, toh bhi keemti hote hain.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारे हिसाब से आई लव यू कब कहना चाहिए? कमेंट में बताओ, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhare hisaab se I love you kab kehna chahiye? Comment mein batao, follow, like, share karo!"
+      },
+      "caption": "Do not rush I love you. Let feelings grow honestly and say it when you mean it.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Sector17",
+        "#SlowLove",
+        "#RelationshipAdvice",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 18,
+      "title": "Parivaar se milna kab",
+      "location": "elante_mall",
+      "lines": [
+        {
+          "say": "ओए एलांते वालो! आज एक बड़ा सवाल, घरवालों से कब मिलवाएँ?",
+          "text": "Oye Elante walo! Aaj ek bada sawaal, gharwalon se kab milwayein?",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "जब रिश्ता कुछ महीने पुराना हो, और दोनों इसे गंभीर मानें, तब।",
+          "text": "Jab rishta kuch mahine purana ho, aur dono ise gambheer maanein, tab.",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "पहले बात कर लो कि सामने वाला भी तैयार है या नहीं, किसी पर दबाव मत डालो।",
+          "text": "Pehle baat kar lo ki saamne wala bhi taiyaar hai ya nahin, kisi par dabaav mat daalo.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "सही वक़्त पर मिलना, सही रिश्ते की निशानी है।",
+          "text": "Sahi waqt par milna, sahi rishte ki nishaani hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारे घर में पहली बार किसे बताओगे? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhare ghar mein pehli baar kise bataoge? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Meet family when both are ready. No pressure, only honest talk.",
+      "hashtags": [
+        "#Chandigarh",
+        "#ElanteMall",
+        "#FamilyFirst",
+        "#RelationshipTips",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 19,
+      "title": "Door ka rishta, sachchi baat",
+      "location": "rose_garden",
+      "lines": [
+        {
+          "say": "गुलाबों के बीच एक सच्ची चिट्ठी, चंडीगढ़ से परदेस तक!",
+          "text": "Gulabon ke beech ek sachchi chitthi, Chandigarh se pardes tak!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "दूर रहने वाले रिश्ते में सबसे ज़रूरी है ईमानदारी और भरोसा।",
+          "text": "Door rehne wale rishte mein sabse zaroori hai imaandaari aur bharosa.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "टाइम ज़ोन बता दो, बात का समय तय करो, और जो वादा करो, निभाओ।",
+          "text": "Time zone bata do, baat ka samay tay karo, aur jo wada karo, nibhao.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "दूरी मील की होती है, दिल की नहीं।",
+          "text": "Doori meel ki hoti hai, dil ki nahin.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "दूर के रिश्ते में तुम्हें सबसे मुश्किल क्या लगता है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Door ke rishte mein tumhe sabse mushkil kya lagta hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Long distance works with honesty, clear timings and kept promises.",
+      "hashtags": [
+        "#Chandigarh",
+        "#LongDistance",
+        "#RoseGarden",
+        "#HonestyMatters",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 20,
+      "title": "Sorry jo sachcha ho",
+      "location": "sector_cafe",
+      "lines": [
+        {
+          "say": "सेक्टर कैफे में चाय पर आज एक माफ़ी की कहानी।",
+          "text": "Sector cafe mein chai par aaj ek maafi ki kahani.",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "दोस्त बोला, सॉरी, पर अगर तुम बुरा मानो तो। यह माफ़ी नहीं, बहाना है।",
+          "text": "Dost bola, sorry, par agar tum bura maano toh. Yeh maafi nahin, bahana hai.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "सच्ची माफ़ी में बोलो, मुझसे गलती हुई, और मैं आगे ध्यान रखूँगा।",
+          "text": "Sachchi maafi mein bolo, mujhse galti hui, aur main aage dhyan rakhunga.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "दिल से माफ़ी माँगना कमज़ोरी नहीं, हिम्मत है।",
+          "text": "Dil se maafi maangna kamzori nahin, himmat hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "आखिरी बार किसे सॉरी बोला था? कमेंट में बताओ, फॉलो, लाइक, शेयर करो!",
+        "text": "Aakhri baar kise sorry bola tha? Comment mein batao, follow, like, share karo!"
+      },
+      "caption": "A real apology owns the mistake. No if, no but.",
+      "hashtags": [
+        "#Chandigarh",
+        "#SayingSorry",
+        "#RelationshipAdvice",
+        "#EmotionalMaturity",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 21,
+      "title": "Jalan ho toh baat karo",
+      "location": "panjab_university",
+      "lines": [
+        {
+          "say": "पंजाब यूनिवर्सिटी में दो दोस्तों का झगड़ा सुना, वजह थी जलन।",
+          "text": "Panjab University mein do doston ka jhagda suna, wajah thi jalan.",
+          "action": "walk",
+          "framing": "wide"
+        },
+        {
+          "say": "जलन आए तो इंसान है, पर रोक-टोक करना और हुक्म चलाना गलत है।",
+          "text": "Jalan aaye toh insaan hai, par rok-tok karna aur hukm chalana galat hai.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "शांति से कहो, मुझे ऐसा लगा, और सामने वाले की बात भी सुनो।",
+          "text": "Shanti se kaho, mujhe aisa laga, aur saamne wale ki baat bhi suno.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "बात करने से भरोसा बढ़ता है, कंट्रोल से टूटता है।",
+          "text": "Baat karne se bharosa badhta hai, control se tootta hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "जलन होने पर तुम क्या करते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Jalan hone par tum kya karte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Jealousy is a feeling, not a licence. Talk calmly, never control.",
+      "hashtags": [
+        "#Chandigarh",
+        "#PanjabUniversity",
+        "#HealthyRelationships",
+        "#TalkItOut",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 22,
+      "title": "Phone mat kholo",
+      "location": "sukhna_lake",
+      "lines": [
+        {
+          "say": "ओए सुखना झील! आज एक सीधी बात, किसी का फोन चुपके से मत देखो।",
+          "text": "Oye Sukhna Jheel! Aaj ek seedhi baat, kisi ka phone chupke se mat dekho.",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "शक हो तो पूछ लो, फोन खँगालना भरोसे की चोरी है।",
+          "text": "Shak ho toh puchh lo, phone khangalna bharose ki chori hai.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "हर किसी की अपनी प्राइवेसी होती है, उसकी इज़्ज़त करो।",
+          "text": "Har kisi ki apni privacy hoti hai, uski izzat karo.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "भरोसा माँगा नहीं जाता, कमाया जाता है।",
+          "text": "Bharosa maanga nahin jaata, kamaya jaata hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "क्या प्राइवेसी रिश्ते में ज़रूरी है? कमेंट में हाँ या ना, फिर फॉलो, लाइक, शेयर करो!",
+        "text": "Kya privacy rishte mein zaroori hai? Comment mein haan ya na, phir follow, like, share karo!"
+      },
+      "caption": "Do not read their phone. Ask, talk, and respect privacy.",
+      "hashtags": [
+        "#Chandigarh",
+        "#SukhnaLake",
+        "#Privacy",
+        "#TrustMatters",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 23,
+      "title": "Paise ki baat pyaar se",
+      "location": "rock_garden",
+      "lines": [
+        {
+          "say": "रॉक गार्डन में एक बात जो सब सोचते हैं, पर कहते नहीं, पैसे की!",
+          "text": "Rock Garden mein ek baat jo sab sochte hain, par kehte nahin, paise ki!",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "खर्च और बजट की बात जल्दी, पर प्यार से करो, ताकि कोई हैरान न हो।",
+          "text": "Kharch aur budget ki baat jaldi, par pyaar se karo, taaki koi hairaan na ho.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "और याद रखो, किसी से पैसे कभी मत माँगो, न ही किसी को भेजो।",
+          "text": "Aur yaad rakho, kisi se paise kabhi mat maango, na hi kisi ko bhejo.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "साफ़ बात, साफ़ रिश्ता।",
+          "text": "Saaf baat, saaf rishta.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "पैसे की बात पर तुम्हारी राय क्या है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Paise ki baat par tumhari raay kya hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Talk about spending kindly and early. Never ask for or send money to a date.",
+      "hashtags": [
+        "#Chandigarh",
+        "#RockGarden",
+        "#MoneyTalk",
+        "#DateSafety",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 24,
+      "title": "Dost ho toh saaf bolo",
+      "location": "sector17_plaza",
+      "lines": [
+        {
+          "say": "सेक्टर सत्रह का फव्वारा देखो, और सुनो, एक दोस्त के साथ क्या हुआ!",
+          "text": "Sector seventeen ka fawwara dekho, aur suno, ek dost ke saath kya hua!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "उसे लगा कि सामने वाली उसे पसंद करती है, पर वह सिर्फ दोस्त थी।",
+          "text": "Use laga ki saamne wali use pasand karti hai, par woh sirf dost thi.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "अगर तुम्हें सिर्फ दोस्ती चाहिए, तो प्यार से और साफ़ बता दो।",
+          "text": "Agar tumhe sirf dosti chahiye, toh pyaar se aur saaf bata do.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "सच्चा जवाब देर से भी दर्द कम देता है।",
+          "text": "Sachcha jawab der se bhi dard kam deta hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "दोस्ती और प्यार में तुम क्या चुनोगे? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Dosti aur pyaar mein tum kya chunoge? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Only friends? Say it clearly and kindly. Clear answers hurt less.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Sector17",
+        "#FriendZone",
+        "#HonestyMatters",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 25,
+      "title": "Asli photo, asli tum",
+      "location": "elante_mall",
+      "lines": [
+        {
+          "say": "एलांते मॉल की रोशनी में एक सेल्फी, पर यह असली है!",
+          "text": "Elante Mall ki roshni mein ek selfie, par yeh asli hai!",
+          "action": "wink",
+          "framing": "wide"
+        },
+        {
+          "say": "ऑनलाइन प्रोफाइल पर अपनी असली फोटो लगाओ, किसी और की नहीं।",
+          "text": "Online profile par apni asli photo lagao, kisi aur ki nahin.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "और किसी की प्रोफाइल अजीब लगे, तो रिपोर्ट करो और उससे दूर रहो।",
+          "text": "Aur kisi ki profile ajeeb lage, toh report karo aur usse door raho.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "असली तुम, असली मुलाकात।",
+          "text": "Asli tum, asli mulaqat.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारी सबसे असली फोटो कौन सी है? कमेंट में बताओ, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhari sabse asli photo kaun si hai? Comment mein batao, follow, like, share karo!"
+      },
+      "caption": "Use real photos on dating apps. Report fake profiles and stay safe online.",
+      "hashtags": [
+        "#Chandigarh",
+        "#ElanteMall",
+        "#OnlineDating",
+        "#BeReal",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 26,
+      "title": "Pehle video call",
+      "location": "rose_garden",
+      "lines": [
+        {
+          "say": "गुलाबों के बीच एक ज़रूरी टिप, ऑनलाइन मैच से मिलने से पहले!",
+          "text": "Gulabon ke beech ek zaroori tip, online match se milne se pehle!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "पहले वीडियो कॉल कर लो, ताकि पता चले कि इंसान असली है और जैसा बताया वैसा है।",
+          "text": "Pehle video call kar lo, taaki pata chale ki insaan asli hai aur jaisa bataya waisa hai.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "और कॉल पर अपना पता, बैंक या ओटीपी कभी मत बताओ।",
+          "text": "Aur call par apna pata, bank ya OTP kabhi mat batao.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "पहले स्क्रीन पर मिलो, फिर सामने।",
+          "text": "Pehle screen par milo, phir saamne.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "क्या तुमने कभी वीडियो कॉल से पहले किसी से मुलाकात की है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Kya tumne kabhi video call se pehle kisi se mulaqat ki hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Video call before meeting an online match. Never share OTP or bank details.",
+      "hashtags": [
+        "#Chandigarh",
+        "#RoseGarden",
+        "#OnlineSafety",
+        "#DatingTips",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 27,
+      "title": "Waqt par pahuncho",
+      "location": "sector_cafe",
+      "lines": [
+        {
+          "say": "ओए! सेक्टर कैफे के बाहर एक बंदा भागता हुआ आया, चालीस मिनट देर से!",
+          "text": "Oye! Sector cafe ke baahar ek banda bhagta hua aaya, chaalees minute der se!",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "डेट पर समय पर पहुँचो, यह इज़्ज़त की पहली निशानी है।",
+          "text": "Date par samay par pahuncho, yeh izzat ki pehli nishaani hai.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "और देर हो रही हो, तो पहले ही मैसेज कर दो, इंतज़ार मत करवाओ।",
+          "text": "Aur der ho rahi ho, toh pehle hi message kar do, intezaar mat karwao.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "समय देना, प्यार देना है।",
+          "text": "Samay dena, pyaar dena hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम डेट पर कितनी देर से पहुँचे हो? सच बताओ, कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum date par kitni der se pahunche ho? Sach batao, comment karo, follow, like, share karo!"
+      },
+      "caption": "Be on time, and text early if you are late. Respect starts with time.",
+      "hashtags": [
+        "#Chandigarh",
+        "#DateEtiquette",
+        "#PunctualityMatters",
+        "#DatingTips",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 28,
+      "title": "Shaam ki date, roshan jagah",
+      "location": "panjab_university",
+      "lines": [
+        {
+          "say": "पंजाब यूनिवर्सिटी की शाम, सड़कें सुनहरी, और एक ज़रूरी बात!",
+          "text": "Panjab University ki shaam, sadkein sunehri, aur ek zaroori baat!",
+          "action": "walk",
+          "framing": "wide"
+        },
+        {
+          "say": "शाम की डेट के लिए रोशनी वाली, भीड़ वाली जगह चुनो।",
+          "text": "Shaam ki date ke liye roshni wali, bheed wali jagah chuno.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "लौटने का साधन पहले से सोच लो, और अपने भरोसे की किसी को खबर दो।",
+          "text": "Lautne ka saadhan pehle se soch lo, aur apne bharose ki kisi ko khabar do.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "सुरक्षित डेट ही सबसे मज़ेदार डेट है।",
+          "text": "Surakshit date hi sabse mazedaar date hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "शाम की डेट के लिए तुम्हारी पसंदीदा जगह कौन सी है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Shaam ki date ke liye tumhari pasandida jagah kaun si hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Pick a lit, busy place for evening dates and plan your ride home.",
+      "hashtags": [
+        "#Chandigarh",
+        "#PanjabUniversity",
+        "#SafeDates",
+        "#EveningDate",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 29,
+      "title": "Apne shauk mat chhodo",
+      "location": "sukhna_lake",
+      "lines": [
+        {
+          "say": "सुखना झील पर सुबह की सैर, और मेरी एक सहेली अपना सारा शौक छोड़ बैठी थी।",
+          "text": "Sukhna Jheel par subah ki sair, aur meri ek saheli apna saara shauk chhod baithi thi.",
+          "action": "walk",
+          "framing": "wide"
+        },
+        {
+          "say": "किसी को खुश करने के लिए अपने शौक मत छोड़ो।",
+          "text": "Kisi ko khush karne ke liye apne shauk mat chhodo.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "जो तुम्हें तुम्हारे शौक के साथ अपनाए, वही सही है।",
+          "text": "Jo tumhe tumhare shauk ke saath apnaye, wahi sahi hai.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "खुद जैसे रहो, वही सबसे खूबसूरत है।",
+          "text": "Khud jaise raho, wahi sabse khoobsurat hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारा सबसे पसंदीदा शौक क्या है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhara sabse pasandida shauk kya hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Own your hobbies. The right person loves the real you.",
+      "hashtags": [
+        "#Chandigarh",
+        "#SukhnaLake",
+        "#BeYourself",
+        "#OwnYourHobbies",
+        "#ChandigarhReels"
+      ]
+    },
+    {
+      "day": 30,
+      "title": "Na sunna bhi seekho",
+      "location": "rock_garden",
+      "lines": [
+        {
+          "say": "रॉक गार्डन में एक पत्थर की मूर्ति देखी, उसकी तरह शांत रहना सीखो!",
+          "text": "Rock Garden mein ek patthar ki murti dekhi, uski tarah shaant rehna seekho!",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "अगर किसी ने मना कर दिया, तो बुरा लगना ठीक है, पर पीछा करना नहीं।",
+          "text": "Agar kisi ne mana kar diya, toh bura lagna theek hai, par peecha karna nahin.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "एक गहरी साँस लो, शुक्रिया बोलो, और आगे बढ़ो, यह तुम्हारी हार नहीं है।",
+          "text": "Ek gehri saans lo, shukriya bolo, aur aage badho, yeh tumhari haar nahin hai.",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "ना को इज़्ज़त देना, तुम्हें बड़ा बनाता है।",
+          "text": "Na ko izzat dena, tumhe bada banata hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "मना होने पर तुम खुद को कैसे संभालते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Mana hone par tum khud ko kaise sambhalte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Rejection hurts, but handle it with grace. Respect the no and move on.",
+      "hashtags": [
+        "#Chandigarh",
+        "#RockGarden",
+        "#Rejection",
+        "#EmotionalStrength",
+        "#SingleInChandigarh"
+      ]
+    },
+    {
+      "day": 31,
+      "title": "Date ke baad saaf message",
+      "location": "sector17_plaza",
+      "lines": [
+        {
+          "say": "तुम्हारी डेट अच्छी रही, फिर भी तीन दिन चुप्पी? यह ठीक नहीं!",
+          "text": "Tumhari date achchi rahi, phir bhi teen din chuppi? Yeh theek nahin!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "डेट के बाद एक छोटा मैसेज भेजो, मज़ा आया, शुक्रिया।",
+          "text": "Date ke baad ek chhota message bhejo, maza aaya, shukriya.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "दोबारा मिलना हो तो साफ़ लिखो, न मिलना हो तो भी प्यार से बता दो।",
+          "text": "Dobara milna ho toh saaf likho, na milna ho toh bhi pyaar se bata do.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "साफ़ मैसेज से दोनों का वक़्त बचता है।",
+          "text": "Saaf message se dono ka waqt bachta hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "डेट के बाद तुम कितनी देर में मैसेज करते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Date ke baad tum kitni der mein message karte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Date ke baad ek saaf, kind message. Chuppi se behtar hai.",
+      "hashtags": [
+        "#Chandigarh",
+        "#AfterTheDate",
+        "#Communication",
+        "#SectorSeventeen",
+        "#DatingTips"
+      ]
+    },
+    {
+      "day": 32,
+      "title": "Taane aur mazaak mein fark",
+      "location": "elante_mall",
+      "lines": [
+        {
+          "say": "वो मुझे सबके सामने चिढ़ाता है, और कहता है मज़ाक था!",
+          "text": "Woh mujhe sabke saamne chidhata hai, aur kehta hai mazaak tha!",
+          "action": "shrug",
+          "framing": "wide"
+        },
+        {
+          "say": "मज़ाक वो है जिस पर दोनों हँसें, ताने वो हैं जो दिल दुखाएँ।",
+          "text": "Mazaak woh hai jis par dono hansein, taane woh hain jo dil dukhayein.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "अगर बात बुरी लगे, तो उसी वक़्त शांति से बोल दो।",
+          "text": "Agar baat buri lage, toh usi waqt shaanti se bol do.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "जो माफ़ी न माँगे और फिर वही करे, उससे दूरी रखो।",
+          "text": "Jo maafi na maange aur phir wahi kare, usse doori rakho.",
+          "action": "think",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारे हिसाब से मज़ाक की हद कहाँ है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhare hisaab se mazaak ki hadd kahan hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Banter should feel fun for both. If it hurts, say so and watch how they respond.",
+      "hashtags": [
+        "#Chandigarh",
+        "#RedFlags",
+        "#Respect",
+        "#Elante",
+        "#DatingAdvice"
+      ]
+    },
+    {
+      "day": 33,
+      "title": "Ghar ka pata baad mein",
+      "location": "rose_garden",
+      "lines": [
+        {
+          "say": "नए मैच ने दूसरे ही दिन मेरा घर का पता माँग लिया, क्या करूँ?",
+          "text": "Naye match ne doosre hi din mera ghar ka pata maang liya, kya karun?",
+          "action": "think",
+          "framing": "wide"
+        },
+        {
+          "say": "बिलकुल मत दो! घर, दफ़्तर और रोज़ का रास्ता निजी बातें हैं।",
+          "text": "Bilkul mat do! Ghar, daftar aur roz ka rasta nijee baatein hain.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "पहले कुछ मुलाकातें पब्लिक जगह पर करो और भरोसा बनने दो।",
+          "text": "Pehle kuch mulaqatein public jagah par karo aur bharosa banne do.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "जो सच्चा होगा, वो इंतज़ार कर लेगा।",
+          "text": "Jo sachcha hoga, woh intezaar kar lega.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम अपनी कौन सी बात देर से बताते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum apni kaun si baat der se batate ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Keep your home and workplace address private until real trust is built.",
+      "hashtags": [
+        "#Chandigarh",
+        "#OnlineSafety",
+        "#Privacy",
+        "#RoseGarden",
+        "#SafeDating"
+      ]
+    },
+    {
+      "day": 34,
+      "title": "Paise kabhi mat bhejo",
+      "location": "sector_cafe",
+      "lines": [
+        {
+          "say": "एक अनजान ने कहा, मेरी माँ बीमार है, बस थोड़े पैसे भेज दो!",
+          "text": "Ek anjaan ne kaha, meri maa beemar hai, bas thode paise bhej do!",
+          "action": "shrug",
+          "framing": "wide"
+        },
+        {
+          "say": "ऑनलाइन मिले इंसान को कभी पैसे मत भेजो, चाहे कहानी कितनी भी भावुक हो।",
+          "text": "Online mile insaan ko kabhi paise mat bhejo, chahe kahani kitni bhi bhavuk ho.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "पहले वीडियो कॉल करो, फिर मिलो, और भरोसा परखो।",
+          "text": "Pehle video call karo, phir milo, aur bharosa parkho.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "पैसे माँगने वाला प्यार नहीं, चाल होती है।",
+          "text": "Paise maangne wala pyaar nahin, chaal hoti hai.",
+          "action": "think",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "क्या तुमने कभी ऐसा मैसेज देखा है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Kya tumne kabhi aisa message dekha hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Never send money to someone you met online. A real person will understand your no.",
+      "hashtags": [
+        "#Chandigarh",
+        "#ScamAlert",
+        "#OnlineDating",
+        "#SectorCafe",
+        "#StaySafe"
+      ]
+    },
+    {
+      "day": 35,
+      "title": "Apna glass apni nazar mein",
+      "location": "panjab_university",
+      "lines": [
+        {
+          "say": "पार्टी में किसी ने मेरे लिए ड्रिंक रखी, मैंने क्या किया, जानते हो?",
+          "text": "Party mein kisi ne mere liye drink rakhi, maine kya kiya, jaante ho?",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "अपना गिलास हमेशा अपनी नज़र में रखो, और खुद अपना ऑर्डर लो।",
+          "text": "Apna glass hamesha apni nazar mein rakho, aur khud apna order lo.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "अगर गिलास छूट गया, तो नया मँगवा लो, शरम कैसी।",
+          "text": "Agar glass chhoot gaya, toh naya mangwa lo, sharam kaisi.",
+          "action": "shrug",
+          "framing": "medium"
+        },
+        {
+          "say": "तुम्हारी सेहत तुम्हारी ज़िम्मेदारी है, और इसमें कोई मोल-भाव नहीं।",
+          "text": "Tumhari sehat tumhari zimmedari hai, aur isme koi mol-bhaav nahin.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "बाहर जाते समय तुम कौन सी सावधानी रखते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Bahar jaate samay tum kaun si saavdhaani rakhte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Order your own drink and keep it in sight. Safety first, always.",
+      "hashtags": [
+        "#Chandigarh",
+        "#SafetyFirst",
+        "#Nightout",
+        "#PanjabUniversity",
+        "#SmartDating"
+      ]
+    },
+    {
+      "day": 36,
+      "title": "Apna ghar jaane ka saadhan",
+      "location": "sukhna_lake",
+      "lines": [
+        {
+          "say": "डेट बहुत अच्छी थी, पर लौटने की गाड़ी का इंतज़ाम नहीं था!",
+          "text": "Date bahut achchi thi, par lautne ki gaadi ka intezaam nahin tha!",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "जाने से पहले ही सोच लो कि वापस कैसे आओगे।",
+          "text": "Jaane se pehle hi soch lo ki waapas kaise aaoge.",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "अपनी गाड़ी या टैक्सी खुद बुक करो, किसी पर निर्भर मत रहो।",
+          "text": "Apni gaadi ya taxi khud book karo, kisi par nirbhar mat raho.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "और घर पहुँचकर दोस्त को एक मैसेज ज़रूर भेजो।",
+          "text": "Aur ghar pahunchkar dost ko ek message zaroor bhejo.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम घर लौटने के बाद किसे मैसेज करते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum ghar lautne ke baad kise message karte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Plan your own way home. Independence is attractive and safe.",
+      "hashtags": [
+        "#Chandigarh",
+        "#SafeDate",
+        "#Independent",
+        "#SukhnaLake",
+        "#GirlsTips"
+      ]
+    },
+    {
+      "day": 37,
+      "title": "Match ko pehle jaancho",
+      "location": "rock_garden",
+      "lines": [
+        {
+          "say": "नए मैच की फ़ोटो इतनी परफ़ेक्ट थी, कहीं इंटरनेट से तो नहीं उठाई?",
+          "text": "Naye match ki photo itni perfect thi, kahin internet se toh nahin uthayi?",
+          "action": "think",
+          "framing": "wide"
+        },
+        {
+          "say": "मिलने से पहले उनका नाम, दफ़्तर और दोस्तों के बारे में थोड़ा पूछ लो।",
+          "text": "Milne se pehle unka naam, daftar aur doston ke baare mein thoda poochh lo.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "एक ही फ़ोटो बार-बार दिखे या बातें बदलें, तो संभल जाओ।",
+          "text": "Ek hi photo baar-baar dikhe ya baatein badlein, toh sambhal jao.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "थोड़ी जाँच कोई शक नहीं, समझदारी है।",
+          "text": "Thodi jaanch koi shak nahin, samajhdaari hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम मैच की क्या बात सबसे पहले जाँचते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum match ki kya baat sabse pehle jaanchte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "A little checking before meeting is just smart. Trust, then verify.",
+      "hashtags": [
+        "#Chandigarh",
+        "#VerifyFirst",
+        "#DatingApps",
+        "#RockGarden",
+        "#SmartChoices"
+      ]
+    },
+    {
+      "day": 38,
+      "title": "Har minute reply zaroori nahin",
+      "location": "sector17_plaza",
+      "lines": [
+        {
+          "say": "दो मिनट में जवाब नहीं आया, तो क्या तुम सौ बार फ़ोन देखते हो?",
+          "text": "Do minute mein jawab nahin aaya, toh kya tum sau baar phone dekhte ho?",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "हर किसी की अपनी ज़िंदगी और काम होता है, तुरंत जवाब ज़रूरी नहीं।",
+          "text": "Har kisi ki apni zindagi aur kaam hota hai, turant jawab zaroori nahin.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "हाँ, अगर कई दिन ग़ायब रहें, तो सीधे और शांति से पूछ लो।",
+          "text": "Haan, agar kai din gaayab rahein, toh seedhe aur shaanti se poochh lo.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "भरोसा रखो, वरना चैन से नहीं रह पाओगे।",
+          "text": "Bharosa rakho, warna chain se nahin reh paoge.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम जवाब का इंतज़ार कैसे करते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum jawab ka intezaar kaise karte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Do not stress over reply speed. Trust the space, ask calmly if needed.",
+      "hashtags": [
+        "#Chandigarh",
+        "#TextingTips",
+        "#Patience",
+        "#SectorSeventeen",
+        "#ChandigarhGirls"
+      ]
+    },
+    {
+      "day": 39,
+      "title": "Career date ke liye mat roko",
+      "location": "elante_mall",
+      "lines": [
+        {
+          "say": "उसने कहा, यह नौकरी छोड़ दो, मेरे लिए वक़्त निकालो। मैंने क्या कहा?",
+          "text": "Usne kaha, yeh naukri chhod do, mere liye waqt nikalo. Maine kya kaha?",
+          "action": "shrug",
+          "framing": "wide"
+        },
+        {
+          "say": "जो तुम्हारे सपनों को छोटा करे, वो तुम्हारे साथ बड़ा नहीं सोचता।",
+          "text": "Jo tumhare sapnon ko chhota kare, woh tumhare saath bada nahin sochta.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "अपना काम और पढ़ाई पहले रखो, सही इंसान समय ख़ुद निकाल लेगा।",
+          "text": "Apna kaam aur padhai pehle rakho, sahi insaan samay khud nikaal lega.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "रिश्ता साथ चलता है, रास्ता नहीं रोकता।",
+          "text": "Rishta saath chalta hai, raasta nahin rokta.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारा सबसे बड़ा सपना क्या है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhara sabse bada sapna kya hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "A good partner cheers for your goals, not against them.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Career",
+        "#Dreams",
+        "#EmpoweredWomen",
+        "#Chandigarh"
+      ]
+    },
+    {
+      "day": 40,
+      "title": "Sabke samne behas nahin",
+      "location": "rose_garden",
+      "lines": [
+        {
+          "say": "मॉल में दो लोग ज़ोर-ज़ोर से लड़ रहे थे, और सब देख रहे थे!",
+          "text": "Mall mein do log zor-zor se lad rahe the, aur sab dekh rahe the!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "बहस हो तो बाद में अकेले में करो, सबके सामने बेइज़्ज़ती मत करो।",
+          "text": "Behas ho toh baad mein akele mein karo, sabke saamne beizzati mat karo.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "कहो, यह बात हम बाद में करेंगे, और चुपचाप निकल जाओ।",
+          "text": "Kaho, yeh baat hum baad mein karenge, aur chupchaap nikal jao.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "इज़्ज़त सबसे पहले, फिर जवाब।",
+          "text": "Izzat sabse pehle, phir jawab.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम बहस के बाद पहले क्या करते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum behas ke baad pehle kya karte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Argue in private, never to embarrass. Respect before replies.",
+      "hashtags": [
+        "#Chandigarh",
+        "#HealthyRelationship",
+        "#Respect",
+        "#Elante",
+        "#CoupleGoals"
+      ]
+    },
+    {
+      "day": 41,
+      "title": "Purani kahani kab batayein",
+      "location": "sector_cafe",
+      "lines": [
+        {
+          "say": "तीसरी डेट पर उसने अपने पुराने रिश्ते की पूरी कहानी सुना दी, अरे वाह!",
+          "text": "Teesri date par usne apne purane rishte ki poori kahani suna di, arre wah!",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "पुरानी बातें बताना अच्छा है, पर जब भरोसा बन जाए, एक साथ नहीं।",
+          "text": "Purani baatein batana achcha hai, par jab bharosa ban jaye, ek saath nahin.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "दिल हल्का हो तो थोड़ा-थोड़ा बताओ और सामने वाले की भी सुनो।",
+          "text": "Dil halka ho toh thoda-thoda batao aur saamne waale ki bhi suno.",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "सच्चाई धीरे-धीरे भी पूरी हो सकती है।",
+          "text": "Sachchai dheere-dheere bhi poori ho sakti hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम अपना अतीत कब बताना सही समझते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum apna ateet kab batana sahi samajhte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Share your past slowly as trust grows. Honest, not heavy.",
+      "hashtags": [
+        "#Chandigarh",
+        "#PastRelationships",
+        "#Trust",
+        "#RoseGarden",
+        "#Honesty"
+      ]
+    },
+    {
+      "day": 42,
+      "title": "Gossip nahin, tameez",
+      "location": "panjab_university",
+      "lines": [
+        {
+          "say": "दोस्तों की सारी बातें डेट पर बताना ज़रूरी नहीं, समझे?",
+          "text": "Doston ki saari baatein date par batana zaroori nahin, samjhe?",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "किसी की बुराई करने वाला कल तुम्हारी भी करेगा, याद रखो।",
+          "text": "Kisi ki burai karne wala kal tumhari bhi karega, yaad rakho.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "दूसरों की बात की जगह अपनी पसंद, किताबें और सपनों की बात करो।",
+          "text": "Doosron ki baat ki jagah apni pasand, kitabein aur sapnon ki baat karo.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "अच्छी बातें हमेशा अच्छा असर छोड़ती हैं।",
+          "text": "Achchi baatein hamesha achcha asar chhodti hain.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम डेट पर सबसे मज़ेदार टॉपिक कौन सा चुनते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum date par sabse mazedaar topic kaun sa chunte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Skip the gossip. Talk about passions, music, food, and dreams.",
+      "hashtags": [
+        "#Chandigarh",
+        "#DateConversation",
+        "#GoodVibes",
+        "#Campus",
+        "#PositiveEnergy"
+      ]
+    },
+    {
+      "day": 43,
+      "title": "Screenshot share nahin",
+      "location": "sukhna_lake",
+      "lines": [
+        {
+          "say": "मेरी सहेली ने मेरी निजी चैट का स्क्रीनशॉट ग्रुप में डाल दिया!",
+          "text": "Meri saheli ne meri nijee chat ka screenshot group mein daal diya!",
+          "action": "shrug",
+          "framing": "wide"
+        },
+        {
+          "say": "किसी की निजी चैट या फ़ोटो बिना पूछे किसी को मत भेजो।",
+          "text": "Kisi ki nijee chat ya photo bina poochhe kisi ko mat bhejo.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "मदद चाहिए तो एक भरोसेमंद दोस्त से सीधे बात करो, पर नाम और फ़ोटो छुपाओ।",
+          "text": "Madad chahiye toh ek bharosemand dost se seedhe baat karo, par naam aur photo chhupao.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "भरोसा तोड़ना बहुत आसान है, जोड़ना मुश्किल।",
+          "text": "Bharosa todna bahut aasaan hai, jodna mushkil.",
+          "action": "think",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "क्या तुम्हारे साथ कभी ऐसा हुआ? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Kya tumhare saath kabhi aisa hua? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Private chats stay private. Respect everyone's trust.",
+      "hashtags": [
+        "#Chandigarh",
+        "#PrivacyMatters",
+        "#DigitalRespect",
+        "#SukhnaLake",
+        "#Trust"
+      ]
+    },
+    {
+      "day": 44,
+      "title": "Breakup ke baad pehle khud",
+      "location": "rock_garden",
+      "lines": [
+        {
+          "say": "पुराना रिश्ता टूटते ही नया रिश्ता ढूँढ़ने निकल पड़े, रुको तो ज़रा!",
+          "text": "Purana rishta tootte hi naya rishta dhoondhne nikal pade, ruko toh zara!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "पहले खुद को वक़्त दो, दोस्तों के साथ हँसो और अपने शौक अपनाओ।",
+          "text": "Pehle khud ko waqt do, doston ke saath hanso aur apne shauk apnao.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "दिल में गुस्सा या दुख भरा हो, तो नया रिश्ता उस पर बोझ बन जाता है।",
+          "text": "Dil mein gussa ya dukh bhara ho, toh naya rishta us par bojh ban jata hai.",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "जब तुम ख़ुश रहोगे, तब सही इंसान आएगा।",
+          "text": "Jab tum khush rahoge, tab sahi insaan aayega.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "ब्रेकअप के बाद तुमने खुद को कैसे संभाला? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Breakup ke baad tumne khud ko kaise sambhala? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Heal first, date later. Give yourself the time you deserve.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Healing",
+        "#SelfCare",
+        "#RockGarden",
+        "#BreakupAdvice"
+      ]
+    },
+    {
+      "day": 45,
+      "title": "Naukri ke baare mein jhooth nahin",
+      "location": "sector17_plaza",
+      "lines": [
+        {
+          "say": "एक बंदे ने कहा, मैं बड़ा अफ़सर हूँ, पर वो बेरोज़गार निकला!",
+          "text": "Ek bande ne kaha, main bada afsar hoon, par woh berozgaar nikla!",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "काम, कमाई और पढ़ाई के बारे में झूठ मत बोलो, सच कभी न कभी खुल जाता है।",
+          "text": "Kaam, kamaai aur padhai ke baare mein jhooth mat bolo, sach kabhi na kabhi khul jata hai.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "जैसे हो वैसे ही बताओ, सच्चे इंसान की कदर होती है।",
+          "text": "Jaise ho waise hi batao, sachche insaan ki kadar hoti hai.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "दिखावे से नहीं, सच से रिश्ता बनता है।",
+          "text": "Dikhaave se nahin, sach se rishta banta hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारे हिसाब से सबसे बड़ा झूठ कौन सा होता है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhare hisaab se sabse bada jhooth kaun sa hota hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Be real about work and income. Truth builds lasting trust.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Honesty",
+        "#RealTalk",
+        "#SectorSeventeen",
+        "#NoFakeness"
+      ]
+    },
+    {
+      "day": 46,
+      "title": "Mehengi date zaroori nahin",
+      "location": "elante_mall",
+      "lines": [
+        {
+          "say": "महँगा रेस्तराँ चाहिए? मैंने कहा, चाय और अच्छी बातें काफ़ी हैं!",
+          "text": "Mehenga restaurant chahiye? Maine kaha, chai aur achchi baatein kaafi hain!",
+          "action": "wink",
+          "framing": "wide"
+        },
+        {
+          "say": "दिखावे पर खर्च मत करो, खुद की हैसियत के हिसाब से प्लान बनाओ।",
+          "text": "Dikhaave par kharch mat karo, apni haisiyat ke hisaab se plan banao.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "पार्क की सैर, कॉफ़ी या एक किताब पर बातचीत, सब बढ़िया डेट है।",
+          "text": "Park ki sair, coffee ya ek kitaab par baatcheet, sab badhiya date hai.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "दिल की क़ीमत बिल से नहीं तौली जाती।",
+          "text": "Dil ki keemat bill se nahin tauli jaati.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारी सबसे सस्ती पर यादगार डेट कौन सी थी? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhari sabse sasti par yaadgaar date kaun si thi? Comment karo, follow, like, share karo!"
+      },
+      "caption": "The best dates are simple and honest. Budget friendly, heart rich.",
+      "hashtags": [
+        "#Chandigarh",
+        "#BudgetDate",
+        "#SimpleLove",
+        "#Elante",
+        "#DateIdeas"
+      ]
+    },
+    {
+      "day": 47,
+      "title": "Bheed mein bhi saavdhaan",
+      "location": "rose_garden",
+      "lines": [
+        {
+          "say": "बैसाखी के मेले की भीड़ में किसी ने हाथ पकड़ लिया, मैंने क्या किया?",
+          "text": "Baisakhi ke mele ki bheed mein kisi ne haath pakad liya, maine kya kiya?",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "भीड़ में अपना बैग आगे रखो और सुरक्षित जगह पर रहो।",
+          "text": "Bheed mein apna bag aage rakho aur surakshit jagah par raho.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "कोई बिना पूछे छुए, तो साफ़ और ज़ोर से बोलो, ऐसा मत करो!",
+          "text": "Koi bina poochhe chhue, toh saaf aur zor se bolo, aisa mat karo!",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "आवाज़ उठाना कोई बदतमीज़ी नहीं, तुम्हारा हक़ है।",
+          "text": "Awaaz uthana koi badtameezi nahin, tumhara haq hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "क्या तुमने कभी आवाज़ उठाई है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Kya tumne kabhi awaaz uthayi hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "In a crowd, stay alert and speak up. Your comfort comes first.",
+      "hashtags": [
+        "#Chandigarh",
+        "#CrowdSafety",
+        "#SpeakUp",
+        "#RoseGarden",
+        "#YourBoundaries"
+      ]
+    },
+    {
+      "day": 48,
+      "title": "Doosre ki tameez, apni tameez",
+      "location": "sector_cafe",
+      "lines": [
+        {
+          "say": "वेटर से बदतमीज़ी से बात करने वाला डेट, मैं तो तुरंत समझ गई!",
+          "text": "Waiter se badtameezi se baat karne wala date, main toh turant samajh gayi!",
+          "action": "shrug",
+          "framing": "wide"
+        },
+        {
+          "say": "जो दूसरों के साथ इज़्ज़त से पेश आए, वही तुम्हारे साथ भी आएगा।",
+          "text": "Jo doosron ke saath izzat se pesh aaye, wahi tumhare saath bhi aayega.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "डेट पर वेटर, ड्राइवर और दोस्तों से उसका बर्ताव ज़रूर देखो।",
+          "text": "Date par waiter, driver aur doston se uska bartaav zaroor dekho.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "बर्ताव में ही असली इंसान दिखता है।",
+          "text": "Bartaav mein hi asli insaan dikhta hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुमने किसी का कौन सा बर्ताव देखकर रिश्ता रोका? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumne kisi ka kaun sa bartaav dekhkar rishta roka? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Watch how they treat others. That is how they will treat you.",
+      "hashtags": [
+        "#Chandigarh",
+        "#GreenFlags",
+        "#Manners",
+        "#Cafe",
+        "#BehaviourMatters"
+      ]
+    },
+    {
+      "day": 49,
+      "title": "Gusse mein message nahin",
+      "location": "panjab_university",
+      "lines": [
+        {
+          "say": "गुस्से में मैंने एक मैसेज लिखा, और भेजने से पहले क्या हुआ?",
+          "text": "Gusse mein maine ek message likha, aur bhejne se pehle kya hua?",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "गुस्से में कभी जवाब मत दो, चौबीस घंटे रुक जाओ।",
+          "text": "Gusse mein kabhi jawab mat do, chaubees ghante ruk jao.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "मैसेज लिखकर ड्राफ़्ट में रख दो और फिर शांत मन से पढ़ो।",
+          "text": "Message likhkar draft mein rakh do aur phir shaant man se padho.",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "शब्द लौटते नहीं, इसलिए सोचकर भेजो।",
+          "text": "Shabd lautte nahin, isliye sochkar bhejo.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम गुस्से में पहले क्या करते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum gusse mein pehle kya karte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Pause before you press send. Calm words keep relationships strong.",
+      "hashtags": [
+        "#Chandigarh",
+        "#AngerManagement",
+        "#Pause",
+        "#PUCampus",
+        "#EmotionalMaturity"
+      ]
+    },
+    {
+      "day": 50,
+      "title": "Block karna tumhara haq",
+      "location": "sukhna_lake",
+      "lines": [
+        {
+          "say": "कोई बार-बार मैसेज करे, जबकि मैंने साफ़ मना किया, अब क्या?",
+          "text": "Koi baar-baar message kare, jabki maine saaf mana kiya, ab kya?",
+          "action": "shrug",
+          "framing": "wide"
+        },
+        {
+          "say": "एक बार साफ़ ना बोल दो, फिर भी न रुके तो ब्लॉक कर दो।",
+          "text": "Ek baar saaf na bol do, phir bhi na ruke toh block kar do.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "ब्लॉक करना बदतमीज़ी नहीं, अपनी शांति बचाना है।",
+          "text": "Block karna badtameezi nahin, apni shaanti bachana hai.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "ज़्यादा परेशान करें, तो स्क्रीनशॉट संभालकर रखो।",
+          "text": "Zyada pareshan karein, toh screenshot sambhalkar rakho.",
+          "action": "think",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम किसी से दूरी कैसे बनाते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum kisi se doori kaise banate ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Blocking is self respect, not rudeness. Keep evidence if needed.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Boundaries",
+        "#BlockAndMoveOn",
+        "#SukhnaLake",
+        "#MentalPeace"
+      ]
+    },
+    {
+      "day": 51,
+      "title": "Link aur OTP kabhi mat do",
+      "location": "rock_garden",
+      "lines": [
+        {
+          "say": "एक मैच ने कहा, यह लिंक खोलो, यहाँ मेरी फ़ोटो है, क्या यह सही है?",
+          "text": "Ek match ne kaha, yeh link kholo, yahan meri photo hai, kya yeh sahi hai?",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "अनजान लिंक पर क्लिक मत करो और ओटीपी या पासवर्ड कभी साझा मत करो।",
+          "text": "Anjaan link par click mat karo aur OTP ya password kabhi saajha mat karo.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "फ़ोटो चाहिए तो ऐप के अंदर भेजने को कहो।",
+          "text": "Photo chahiye toh app ke andar bhejne ko kaho.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "अपने डेटा की रखवाली तुम्हारे हाथ में है।",
+          "text": "Apne data ki rakhwaali tumhare haath mein hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "क्या तुम्हें कभी अजीब लिंक मिला है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Kya tumhe kabhi ajeeb link mila hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Never share OTPs or click strange links. Protect your data.",
+      "hashtags": [
+        "#Chandigarh",
+        "#CyberSafety",
+        "#OTP",
+        "#Plaza",
+        "#OnlineSafety"
+      ]
+    },
+    {
+      "day": 52,
+      "title": "Phone charge aur emergency number",
+      "location": "sector17_plaza",
+      "lines": [
+        {
+          "say": "डेट पर पहुँची और फ़ोन की बैटरी दस प्रतिशत, बहुत बड़ी गलती!",
+          "text": "Date par pahunchi aur phone ki battery das pratishat, bahut badi galti!",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "बाहर जाने से पहले फ़ोन चार्ज करो और पावर बैंक साथ रखो।",
+          "text": "Bahar jaane se pehle phone charge karo aur power bank saath rakho.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "अपने भरोसेमंद दो नंबर सबसे ऊपर रखो, ताकि फ़ौरन मदद मिले।",
+          "text": "Apne bharosemand do number sabse upar rakho, taaki fauran madad mile.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "तैयारी तुम्हारा सबसे अच्छा साथी है।",
+          "text": "Taiyaari tumhara sabse achcha saathi hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम बाहर जाते समय क्या-क्या साथ रखते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum bahar jaate samay kya-kya saath rakhte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Charge your phone and keep emergency numbers handy. Prep is power.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Preparedness",
+        "#EmergencyContacts",
+        "#Elante",
+        "#SmartGirls"
+      ]
+    },
+    {
+      "day": 53,
+      "title": "Number kab dein",
+      "location": "elante_mall",
+      "lines": [
+        {
+          "say": "ऐप पर दो दिन बात हुई और उसने नंबर माँग लिया, दूँ या नहीं?",
+          "text": "App par do din baat hui aur usne number maang liya, doon ya nahin?",
+          "action": "think",
+          "framing": "wide"
+        },
+        {
+          "say": "जब तक आराम न लगे, नंबर मत दो, पहले ऐप पर ही बात करो।",
+          "text": "Jab tak aaram na lage, number mat do, pehle app par hi baat karo.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "मिलने के बाद भी जल्दबाज़ी नहीं, अपनी रफ़्तार से चलो।",
+          "text": "Milne ke baad bhi jaldbaazi nahin, apni raftaar se chalo.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "तुम्हारा नंबर तुम्हारी मर्ज़ी है, किसी का हक़ नहीं।",
+          "text": "Tumhara number tumhari marzi hai, kisi ka haq nahin.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम किसे और कब अपना नंबर देते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tum kise aur kab apna number dete ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Share your number when you feel safe. Take your time.",
+      "hashtags": [
+        "#Chandigarh",
+        "#PhoneNumber",
+        "#TakeYourTime",
+        "#RoseGarden",
+        "#DatingApps"
+      ]
+    },
+    {
+      "day": 54,
+      "title": "Abhi taiyar nahin, yeh bhi saaf",
+      "location": "rose_garden",
+      "lines": [
+        {
+          "say": "कोई प्यार से पूछे और मन तैयार न हो, तो बहाना बनाना ज़रूरी नहीं।",
+          "text": "Koi pyaar se poochhe aur man taiyaar na ho, toh bahana banana zaroori nahin.",
+          "action": "shrug",
+          "framing": "wide"
+        },
+        {
+          "say": "सीधे कहो, मैं अभी तैयार नहीं हूँ, और कारण ज़्यादा मत बताओ।",
+          "text": "Seedhe kaho, main abhi taiyaar nahin hoon, aur kaaran zyada mat batao.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "इससे सामने वाले को भी साफ़ रास्ता मिलता है।",
+          "text": "Isse saamne waale ko bhi saaf raasta milta hai.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "ईमानदार ना, झूठी हाँ से कहीं बेहतर है।",
+          "text": "Imaandaar na, jhoothi haan se kahin behtar hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "क्या तुमने कभी साफ़ ना कहा है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Kya tumne kabhi saaf na kaha hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "An honest not now is kinder than a false yes.",
+      "hashtags": [
+        "#Chandigarh",
+        "#NotNow",
+        "#HonestNo",
+        "#Cafe",
+        "#EmotionalHonesty"
+      ]
+    },
+    {
+      "day": 55,
+      "title": "Shukriya ki aadat",
+      "location": "sector_cafe",
+      "lines": [
+        {
+          "say": "मैंने चाय वाले भैया को भी शुक्रिया कहा, और डेट को भी!",
+          "text": "Maine chai waale bhaiya ko bhi shukriya kaha, aur date ko bhi!",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "दो छोटे शब्द, शुक्रिया और माफ़ कीजिए, रिश्ते में जादू करते हैं।",
+          "text": "Do chhote shabd, shukriya aur maaf kijiye, rishte mein jaadu karte hain.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "छोटी बातों पर धन्यवाद कहो, जैसे समय पर आना या सुनना।",
+          "text": "Chhoti baaton par dhanyavaad kaho, jaise samay par aana ya sunna.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "कदर करने वाले की कदर हमेशा बढ़ती है।",
+          "text": "Kadar karne waale ki kadar hamesha badhti hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "आज तुम किसे शुक्रिया कहना चाहोगे? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Aaj tum kise shukriya kehna chahoge? Comment karo, follow, like, share karo!"
+      },
+      "caption": "A small thank you goes a long way. Gratitude is attractive.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Gratitude",
+        "#SmallThings",
+        "#PU",
+        "#KindnessWins"
+      ]
+    },
+    {
+      "day": 56,
+      "title": "Ghabrahat normal hai",
+      "location": "panjab_university",
+      "lines": [
+        {
+          "say": "पहली डेट से पहले मेरे हाथ ठंडे हो गए थे, तुम्हारे भी होते हैं?",
+          "text": "Pehli date se pehle mere haath thande ho gaye the, tumhare bhi hote hain?",
+          "action": "laugh",
+          "framing": "wide"
+        },
+        {
+          "say": "घबराना बिलकुल सामान्य है, गहरी साँस लो और ख़ुद से कहो, मैं ठीक हूँ।",
+          "text": "Ghabrana bilkul saamaanya hai, gehri saans lo aur khud se kaho, main theek hoon.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "सामने वाला भी उतना ही नर्वस हो सकता है, तो हँस के कह दो।",
+          "text": "Saamne waala bhi utna hi nervous ho sakta hai, toh hans ke keh do.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "मुस्कान सबसे आसान शुरुआत है।",
+          "text": "Muskaan sabse aasaan shuruaat hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "पहली डेट से पहले तुम क्या करते हो? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Pehli date se pehle tum kya karte ho? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Nerves are normal. Breathe, smile, be yourself.",
+      "hashtags": [
+        "#Chandigarh",
+        "#FirstDate",
+        "#NervousButReady",
+        "#SukhnaLake",
+        "#BeYourself"
+      ]
+    },
+    {
+      "day": 57,
+      "title": "Kaam baanto, bojh nahin",
+      "location": "sukhna_lake",
+      "lines": [
+        {
+          "say": "उसने कहा खाना बनाना सिर्फ़ तुम्हारा काम है, मैंने क्या जवाब दिया?",
+          "text": "Usne kaha khana banana sirf tumhara kaam hai, maine kya jawab diya?",
+          "action": "shrug",
+          "framing": "wide"
+        },
+        {
+          "say": "घर, पैसा और काम बराबर बाँटो, बराबरी ही असली रिश्ता है।",
+          "text": "Ghar, paisa aur kaam barabar baanto, barabari hi asli rishta hai.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "शुरू से ही बात कर लो, कौन क्या संभालेगा।",
+          "text": "Shuru se hi baat kar lo, kaun kya sambhalega.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "साझेदारी में कोई छोटा या बड़ा नहीं होता।",
+          "text": "Saajhedaari mein koi chhota ya bada nahin hota.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारे घर में काम कैसे बँटता है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhare ghar mein kaam kaise bantta hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "A relationship is a partnership. Share the load equally.",
+      "hashtags": [
+        "#Chandigarh",
+        "#Equality",
+        "#Partnership",
+        "#RockGarden",
+        "#HealthyRelationship"
+      ]
+    },
+    {
+      "day": 58,
+      "title": "Settle mat karo",
+      "location": "rock_garden",
+      "lines": [
+        {
+          "say": "सब कहते हैं बस मान जाओ, पर मेरा दिल कहता है, रुको!",
+          "text": "Sab kehte hain bas maan jao, par mera dil kehta hai, ruko!",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "सिर्फ़ उम्र या दबाव के कारण किसी से रिश्ता मत जोड़ो।",
+          "text": "Sirf umar ya dabaav ke kaaran kisi se rishta mat jodo.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "ख़ुद से पूछो, क्या मैं इनके साथ खुश और सुरक्षित हूँ?",
+          "text": "Khud se poochho, kya main inke saath khush aur surakshit hoon?",
+          "action": "think",
+          "framing": "medium"
+        },
+        {
+          "say": "सही इंसान के लिए इंतज़ार भी सुंदर होता है।",
+          "text": "Sahi insaan ke liye intezaar bhi sundar hota hai.",
+          "action": "wink",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारे लिए सही साथी की सबसे बड़ी निशानी क्या है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhare liye sahi saathi ki sabse badi nishaani kya hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Never settle out of pressure. Choose peace, respect, and joy.",
+      "hashtags": [
+        "#Chandigarh",
+        "#DontSettle",
+        "#KnowYourWorth",
+        "#SectorSeventeen",
+        "#TrueLove"
+      ]
+    },
+    {
+      "day": 59,
+      "title": "Ek saath kai logon se baat, saaf bolo",
+      "location": "sector17_plaza",
+      "lines": [
+        {
+          "say": "दो लोगों से एक साथ बात कर रही हूँ, क्या यह गलत है? सुनो!",
+          "text": "Do logon se ek saath baat kar rahi hoon, kya yeh galat hai? Suno!",
+          "action": "think",
+          "framing": "wide"
+        },
+        {
+          "say": "शुरुआत में कई लोगों से मिलना ठीक है, बस किसी से झूठ मत बोलो।",
+          "text": "Shuruaat mein kai logon se milna theek hai, bas kisi se jhooth mat bolo.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "जब किसी एक के साथ रिश्ता गंभीर हो, तो बाकियों को साफ़ बता दो।",
+          "text": "Jab kisi ek ke saath rishta gambheer ho, toh baakiyon ko saaf bata do.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "ईमानदारी से किसी का दिल नहीं टूटता, झूठ से टूटता है।",
+          "text": "Imaandaari se kisi ka dil nahin tootta, jhooth se tootta hai.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारे हिसाब से यह सही है या गलत? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhare hisaab se yeh sahi hai ya galat? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Meeting different people is fine if you are honest with everyone.",
+      "hashtags": [
+        "#Chandigarh",
+        "#HonestDating",
+        "#Clarity",
+        "#PUCampus",
+        "#DatingRules"
+      ]
+    },
+    {
+      "day": 60,
+      "title": "Naya saal, teen sunehri rules",
+      "location": "elante_mall",
+      "lines": [
+        {
+          "say": "साल ख़त्म होने को है, और मेरे पास तीन सुनहरे नियम हैं, सुनोगे?",
+          "text": "Saal khatam hone ko hai, aur mere paas teen sunehri niyam hain, sunoge?",
+          "action": "wave",
+          "framing": "wide"
+        },
+        {
+          "say": "पहला, सच बोलो। दूसरा, ना की इज़्ज़त करो।",
+          "text": "Pehla, sach bolo. Doosra, na ki izzat karo.",
+          "action": "talk",
+          "framing": "medium"
+        },
+        {
+          "say": "तीसरा, पब्लिक जगह और अपनी सुरक्षा हमेशा पहले रखो।",
+          "text": "Teesra, public jagah aur apni suraksha hamesha pehle rakho.",
+          "action": "point",
+          "framing": "medium"
+        },
+        {
+          "say": "इन तीनों को निभाओ, और दिल का रास्ता आसान हो जाएगा।",
+          "text": "In teeno ko nibhao, aur dil ka raasta aasaan ho jayega.",
+          "action": "heart",
+          "framing": "close"
+        }
+      ],
+      "cta": {
+        "say": "तुम्हारा अपना चौथा नियम क्या है? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+        "text": "Tumhara apna chautha niyam kya hai? Comment karo, follow, like, share karo!"
+      },
+      "caption": "Three golden rules: honesty, respect for no, safety first. What is your fourth?",
+      "hashtags": [
+        "#Chandigarh",
+        "#NewYear",
+        "#GoldenRules",
+        "#Elante",
+        "#DatingTips"
+      ]
+    }
+  ]
+}
