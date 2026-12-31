@@ -426,6 +426,26 @@ def draw_progress(c, t, total):
     c.drawRect(rect(0, 0, W * min(1, t / total), 12), fill(GOLD))
 
 
+def draw_fireworks(c, t):
+    """Bursts in the sky behind her, for occasion reels."""
+    colours = (GOLD, PINK, TEAL, CREAM)
+    for i in range(7):
+        k = ((t + i * .43) % 2.1) / 1.3
+        if k >= 1:
+            continue
+        turn = int((t + i * .43) / 2.1)
+        x = 130 + (i * 347 + turn * 211) % 820
+        y = 380 + (i * 173 + turn * 97) % 330
+        r = 150 * (1 - (1 - k) ** 3)
+        a = int(255 * (1 - k ** 2))
+        for n in range(18):
+            ang = n * math.tau / 18
+            dx, dy = math.cos(ang), math.sin(ang)
+            drop = 60 * k * k
+            c.drawLine(x + dx * r * .6, y + dy * r * .6 + drop, x + dx * r, y + dy * r + drop, line(colours[(i + turn) % 4], 7, a))
+            c.drawCircle(x + dx * r, y + dy * r + drop, 6, fill(CREAM, a))
+
+
 def draw_sparkles(c, t):
     for i in range(16):
         ph = (t * (.035 + (i % 5) * .008) + i * .137) % 1
@@ -600,6 +620,8 @@ def render_frame(c, f, tl, scene, sim, cues):
         c.restore()
     else:
         scene.draw(c, t, scroll)
+    if ep.get("fireworks"):
+        draw_fireworks(c, t)
     pose = tl.pose(t, tl.phase[f])
     c.save()
     c.translate(CHAR_X, CHAR_Y)
@@ -751,7 +773,7 @@ def render(ep, preview=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--episodes", nargs="*", default=[str(HERE / "episodes.json"), str(HERE / "students.json")])
+    ap.add_argument("--episodes", nargs="*", default=[str(HERE / f) for f in ("episodes.json", "students.json", "specials.json")])
     ap.add_argument("--day", type=int)
     ap.add_argument("--preview", help="comma-separated seconds; writes PNG stills instead of video")
     a = ap.parse_args()

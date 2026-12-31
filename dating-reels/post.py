@@ -70,6 +70,25 @@ def asset(ep):
     return f"day{ep['day']}-{h.hexdigest()[:10]}.mp4"
 
 
+def special(date, slot):
+    """A festival or occasion reel that takes a slot's place for one day (specials.json)."""
+    path = HERE / "specials.json"
+    eps = json.loads(path.read_text(encoding="utf-8"))["episodes"] if path.exists() else []
+    return next((e for e in eps if e["date"] == date and e["slot"] == slot), None)
+
+
+def episode_for(item):
+    """(script, caption) for a log entry."""
+    ep = special(item["date"], item.get("slot"))
+    pool = item.get("pool", "dating")
+    if ep is None:
+        eps = episodes(pool)
+        ep = eps[(item["n"] - 1) % len(eps)]
+    own = pool != "dating" or "date" in ep
+    tags = " ".join(ep["hashtags"][:5]) if own else HASHTAGS
+    return ep, f"{ep['caption']}\n\nSimran is an animated AI character.\n\n{tags}"
+
+
 def gh(*args):
     return subprocess.run(["gh", *args], capture_output=True, text=True)
 
@@ -92,7 +111,8 @@ def video(ep):
 
 def count(log, pool):
     """Reels of this kind already up (the first ever post was a dating one)."""
-    return sum(1 for i in log if (i.get("instagram") or i.get("facebook")) and i.get("pool", "dating") == pool)
+    return sum(1 for i in log if (i.get("instagram") or i.get("facebook")) and i.get("pool", "dating") == pool
+               and not i.get("special"))
 
 
 def stock(log):
@@ -101,6 +121,10 @@ def stock(log):
         gh("release", "create", BUFFER, "--title", BUFFER, "--notes", "Simran videos made ahead of time", "--latest=false")
     have = gh("release", "view", BUFFER, "--json", "assets", "-q", ".assets[].name").stdout.split()
     upcoming = [episodes(p)[(count(log, p) + k) % len(episodes(p))] for k in range(AHEAD) for p in FILES]
+    today = dt.datetime.now(IST).date().isoformat()
+    path = HERE / "specials.json"
+    if path.exists():
+        upcoming = [e for e in json.loads(path.read_text(encoding="utf-8"))["episodes"] if e["date"] >= today] + upcoming
     for ep in upcoming:
         if asset(ep) in have:
             continue
@@ -208,10 +232,7 @@ def verify(log):
     """Read-only: can both accounts be reached, and is the last posted reel found again? Nothing is posted."""
     from myra import instagram, settings
     last = [i for i in log if i.get("instagram") and i.get("facebook")][-1]
-    pool = last.get("pool", "dating")
-    ep = episodes(pool)[(last["n"] - 1) % len(episodes(pool))]
-    tags = HASHTAGS if pool == "dating" else " ".join(ep["hashtags"][:5])
-    caption = f"{ep['caption']}\n\nSimran is an animated AI character.\n\n{tags}"
+    ep, caption = episode_for(last)
     print("account:", instagram.verify().get("username"))
     print("token:", instagram.lifetime(settings.secret("IG_ACCESS_TOKEN")))
     print("quota:", instagram.quota())
@@ -243,10 +264,9 @@ def main():
     item = next((i for i in log if i["date"] == date and i.get("slot", SLOTS[0]) == name), None)
     if item is None:
         item = {"n": count(log, POOLS[name]) + 1, "date": date, "slot": name, "pool": POOLS[name]}
-    eps = episodes(item.get("pool", "dating"))
-    ep = eps[(item["n"] - 1) % len(eps)]
-    tags = HASHTAGS if item.get("pool", "dating") == "dating" else " ".join(ep["hashtags"][:5])
-    caption = f"{ep['caption']}\n\nSimran is an animated AI character.\n\n{tags}"
+    if special(date, name):
+        item["special"] = True
+    ep, caption = episode_for(item)
     file = video(ep)
     time.sleep(max(0, (at - dt.datetime.now(IST)).total_seconds()))
     failed = []

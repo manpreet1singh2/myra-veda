@@ -1,0 +1,148 @@
+{
+ "episodes": [
+  {
+   "day": 201,
+   "date": "2026-12-31",
+   "slot": "20:15",
+   "badge": "NEW YEAR",
+   "card": "New Year plan kya hai?",
+   "fireworks": true,
+   "title": "New Year party, safe raho",
+   "location": "sector_cafe",
+   "lines": [
+    {
+     "say": "ओए सुनो! आज रात नए साल की पार्टी है ना?",
+     "text": "Oye suno! Aaj raat New Year party hai na?",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "पहली बार किसी से मिल रहे हो तो भीड़ वाली पब्लिक जगह चुनो।",
+     "text": "Pehli baar kisi se mil rahe ho toh public jagah chuno.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "अपनी ड्रिंक पर नज़र रखो, और दोस्त को लोकेशन भेज दो।",
+     "text": "Apni drink par nazar rakho, aur dost ko location bhej do.",
+     "action": "point",
+     "framing": "close"
+    },
+    {
+     "say": "पीकर गाड़ी बिल्कुल नहीं, कैब लो। कोई मुश्किल हो तो एक सौ बारह मिलाओ।",
+     "text": "Peekar gaadi bilkul nahi, cab lo. Mushkil ho toh 112 milao.",
+     "action": "talk",
+     "framing": "medium"
+    }
+   ],
+   "cta": {
+    "say": "आज रात कहाँ जश्न है? कमेंट करो और दोस्तों को शेयर करो!",
+    "text": "Aaj raat kahan jashn hai? Comment karo aur share karo!"
+   },
+   "caption": "Aaj New Year's Eve hai! Party karo, par safe raho. Aaj raat ka plan comment karo 🎉",
+   "hashtags": [
+    "#HappyNewYear",
+    "#NewYear2027",
+    "#Chandigarh",
+    "#Tricity",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 202,
+   "date": "2027-01-01",
+   "slot": "12:45",
+   "badge": "NEW YEAR",
+   "card": "Aapka resolution kya hai?",
+   "fireworks": true,
+   "title": "Naya saal, ek nayi aadat",
+   "location": "panjab_university",
+   "lines": [
+    {
+     "say": "हैप्पी न्यू ईयर, ट्राइसिटी वाले स्टूडेंट्स!",
+     "text": "Happy New Year, Tricity students!",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "इस साल दस वादे मत करो, बस एक छोटी आदत पकड़ो।",
+     "text": "Is saal das vaade mat karo, bas ek chhoti aadat pakdo.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "रोज़ पच्चीस मिनट, फोन दूर, और एक विषय की पक्की पढ़ाई।",
+     "text": "Roz pachchis minute, phone door, aur ek subject ki pakki padhai.",
+     "action": "point",
+     "framing": "close"
+    },
+    {
+     "say": "कैलेंडर पर हर दिन टिक लगाओ, और एक दिन छूटे तो हार मत मानो।",
+     "text": "Calendar par roz tick lagao, ek din chhoote toh haar mat maano.",
+     "action": "talk",
+     "framing": "medium"
+    }
+   ],
+   "cta": {
+    "say": "आपका नए साल का वादा क्या है? कमेंट करो और क्लासमेट को शेयर करो!",
+    "text": "Aapka New Year resolution kya hai? Comment karo aur share karo!"
+   },
+   "caption": "Happy New Year, Tricity students! Is saal ek chhoti aadat. Apna resolution comment karo 📚",
+   "hashtags": [
+    "#HappyNewYear",
+    "#NewYear2027",
+    "#ChandigarhStudents",
+    "#Tricity",
+    "#ViralReels"
+   ]
+  },
+  {
+   "day": 203,
+   "date": "2027-01-01",
+   "slot": "20:15",
+   "badge": "NEW YEAR",
+   "card": "Single ho? Naya saal hai!",
+   "fireworks": true,
+   "title": "Naya saal, saaf shuruaat",
+   "location": "sukhna_lake",
+   "lines": [
+    {
+     "say": "हैप्पी न्यू ईयर, चंडीगढ़! नया साल, नई शुरुआत।",
+     "text": "Happy New Year, Chandigarh! Naya saal, nayi shuruaat.",
+     "action": "wave",
+     "framing": "wide"
+    },
+    {
+     "say": "पुराने झगड़े और अधूरी बातें पिछले साल में ही छोड़ आओ।",
+     "text": "Purane jhagde aur adhoori baatein pichhle saal mein chhod aao.",
+     "action": "talk",
+     "framing": "medium"
+    },
+    {
+     "say": "जो पसंद है, उसे साफ़ और इज़्ज़त से बताओ।",
+     "text": "Jo pasand hai, usse saaf aur izzat se batao.",
+     "action": "heart",
+     "framing": "close"
+    },
+    {
+     "say": "जवाब ना हो तो मुस्कुरा कर मान लो, आपकी कीमत कम नहीं होती।",
+     "text": "Jawab na ho toh muskura kar maan lo, aapki keemat kam nahi hoti.",
+     "action": "talk",
+     "framing": "medium"
+    }
+   ],
+   "cta": {
+    "say": "इस साल आप क्या बदलोगे? कमेंट करो, फॉलो, लाइक, शेयर करो!",
+    "text": "Is saal kya badloge? Comment karo, follow, like, share!"
+   },
+   "caption": "Happy New Year, Chandigarh! Is saal saaf baat aur izzat. Aap kya badloge? ✨",
+   "hashtags": [
+    "#HappyNewYear",
+    "#NewYear2027",
+    "#Chandigarh",
+    "#DatingTips",
+    "#ViralReels"
+   ]
+  }
+ ]
+}
