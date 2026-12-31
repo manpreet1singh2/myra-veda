@@ -1,0 +1,27 @@
+# Written by python -m myra.looks sync from the owner's own Pinterest boards (text only) and fashion/look_ideas.txt. Safe to edit by hand.
+outfits:
+- description: ivory linen kaftan
+  bands:
+  - warm
+  - hot
+  occasions:
+  - resort
+  id: idea-418b768b80
+- description: sage organza kurta set with a dupatta
+  bands:
+  - warm
+  occasions:
+  - festive
+  - day
+  id: idea-28b75595de
+- description: cream wool overcoat with a turtleneck
+  bands:
+  - cold
+  occasions:
+  - travel
+  id: idea-2f4332c988
+video_looks:
+- id: idea-f274f9d1b7
+  look: golden hour, slow push-in, warm tones, hair moving gently
+- id: idea-26765f044d
+  look: soft window light, slow pan, film grain, muted tones
